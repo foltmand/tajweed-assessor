@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-Third-party material keeps its own terms (not covered by the MIT licence above):
-
-- tajweed_assessor/data/tanzil-uthmani.xml: Tanzil Quran Text (Uthmani 1.1),
-  Copyright (C) Tanzil Project, CC BY 3.0, https://tanzil.net. Redistributed
-  verbatim; the text must not be modified.
-- obadx/muaalem-model-v3_2 (downloaded at run time, not included here): Quran
-  Muaalem License (QML) v1, see the model's LICENSE on Hugging Face. It requires
-  the AI advisory notice described in README.md.
