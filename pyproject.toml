@@ -4,6 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tajweed-assessor"
+license = { text = "MIT" }
 version = "0.1.0"
 description = "Tajweed assessment for Hafs ʿan ʿAsim (Shatibiyyah route): rules as testable context rules, forced alignment, acoustic measures, lahn jali/khafi, validated against reciters and teachers"
 requires-python = ">=3.10"

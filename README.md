@@ -60,4 +60,6 @@ See [docs/VALIDATION.md](docs/VALIDATION.md).
 
 ## Licences and sources
 
+The code is MIT-licensed (see [LICENSE](LICENSE)). The bundled Tanzil text and the Muʿallim model keep their own terms, listed below.
+
 The bundled `data/tanzil-uthmani.xml` is a verbatim copy of the Tanzil Quran Text (Uthmani 1.1), © Tanzil Project, CC BY 3.0, https://tanzil.net. QDAT on Hugging Face (obadx/qdat) is MIT-licensed and is not bundled.
