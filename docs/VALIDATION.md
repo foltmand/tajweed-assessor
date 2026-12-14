@@ -2,11 +2,54 @@
 
 Three checks were specified. Two have been run on real audio (13–14 Dec 2026). The third needs human teachers. Every number below comes from an actual run. Nothing is estimated.
 
-**Bottom line: the module still does not pass.**
-- **Learner mode** is close to the zero-false-flag target: 3 flags on 128 held-out reciter recordings, all qalqalah.
-- **Teacher mode** still raises 62 flags on those recordings. The madd timing fix cut madd-related flags from 39 to 14.
-- **On QDAT** (teacher mode), munfasil recall doubled to 0.51 at precision 0.96, and ikhfa reached precision 0.87 / recall 0.49. Ghunnah mushaddadah is still weak.
-- **Learner mode reports none of the QDAT errors**, because the catalogue classes all three as lahn khafi.
+**Bottom line: the module still does not pass, but combining it with the app's check (round 3) helped on every QDAT rule.**
+- **Round 3 (14 Dec)** adds a second detector, a rebuild of the Tajweed Mufti server's sound-by-sound check (`phonemes.py`). On QDAT in teacher mode, F1 rose from 0.667 to 0.753 (munfasil), 0.404 to 0.911 (ghunnah mushaddadah) and 0.629 to 0.760 (ikhfa).
+- **Reciter false flags** on the 128 held-out recordings: learner mode stays at 3, and teacher mode falls from 62 to 59.
+- **Learner mode** now catches 12.5% of QDAT ghunnah errors (precision 0.95), where a doubled noon is read single, which is lahn jali. Munfasil and ikhfa errors are lahn khafi, so learner mode still reports none of them.
+
+## Round 3: the app's phoneme check as a second detector
+
+**What the app does.** Tajweed Mufti sends audio to its server, which runs the same model (obadx/muaalem). It decodes what was heard in the Quran phonetic script, compares that with the expected script from `quran-transcript`, and explains each difference with `explain_error`. The server code is not in any repository, so this is a rebuild from the open sources: `quran-transcript` 0.10.0 (MIT) and `quran-muaalem` 0.4.5 (read, not used).
+
+**How it is added** (`tajweed_assessor/phonemes.py`, `Assessor(phonemes=PhonemeDetector())`):
+1. Greedy CTC decoding of the log-posteriors that the aligner already computed, so there is no second model pass.
+2. The expected script comes from `quran_phonetizer` with Hafs defaults, and `explain_error` lists the differences.
+3. Each difference is mapped to this module's rule id and word. Two problems in `quran-transcript` had to be worked around. First, `ph_pos` can point one group early, which puts an ikhfa error in «أَنتَ» on «إِنَّكَ». Second, its character mapping is not monotonic. Words are therefore carried over from this module's own phones by aligning the two scripts. This position problem is probably why the app catches only 33% of ikhfa errors.
+4. Lengths are counted in the script: one madd letter per harakah, ں ×3 for the ikhfa nasal, and a doubled noon or meem ×4 for ghunnah. They are judged against **every length the Shatibiyyah route permits for this rule instance**, not one fixed length. `--phonemes-strict` restores the server's behaviour.
+5. The lahn class comes from the rule catalogue, so jali/khafi and both modes work unchanged. Learner mode reports only jali.
+6. One error is reported per rule and word, and `LahnError.detector` says which detector found it (`acoustic`, `phonemes` or `both`).
+
+**Tuning, on the tuning ayat only** (`tajweed tune-phonemes`, `validation/phoneme_tune.py`). For each mode, each tolerance is the smallest value on a 0.5-harakah grid with zero flags on the 96 tuning recordings, fitted separately for madd and nasal counts and for the short and long side. Result: 0 everywhere, except 2 harakat on the long side of madd in teacher mode, because reciters hold «فِيهِ» longer when they pause there. Letter and vowel substitutions stay off in both modes, because they raised 12 flags on the tuning reciters (for example هِ heard as ه).
+
+**One choice used QDAT, with a speaker split.** By default either detector may report an error (union). For ghunnah mushaddadah only, an acoustic finding must be confirmed by the phonemes detector (`assess.RULE_POLICY`). The choice was made on half of QDAT's 161 speakers and tested on the other half, over 3 random splits × 2 folds. All 6 folds picked this setting. Test F1 was 0.86–0.94, against 0.70–0.84 for the union. Munfasil and ikhfa stayed on the union. The full-QDAT ghunnah number below is therefore not fully blind.
+
+**Bug found on the evaluation data.** In the first round-3 QDAT run, the letters switch also suppressed "ikhfa read as a plain noon" (no nasal), so ikhfa recall from the phonemes detector was 0.04. The switch now applies only to letter and vowel rules (`makharij`, `short_vowel`), as intended. The tuning result did not change.
+
+### Reciter false flags, evaluation ayat (128 recordings, leave-one-reciter-out)
+
+| System | Learner | Teacher |
+|---|---|---|
+| Module, round 2 (acoustic only) | 3 | 62 |
+| **Combined (round 3)** | **3** | **59** |
+| App-style rebuild, strict (one length only, letters on) | 25 (no modes) | |
+
+Teacher mode loses the 4 acoustic ghunnah flags and gains 1: Hudhaify's munfasil in 5:109 is heard as 2 counts, which this route does not permit. The phonemes detector also heard 2 counts from Husary, Minshawi and Ayman Suwayd, but those three were already flagged acoustically. Of the strict rebuild's 25 flags, 18 are madd ʿarid read as 2 or 6, which the server rejects because it accepts only 4.
+
+### QDAT, teacher mode (1,505 recordings, 0 skipped). P / R / F1
+
+| Rule | Module round 2 | Phonemes detector alone | App-style rebuild (strict) | **Combined** |
+|---|---|---|---|---|
+| madd_munfasil | 0.965 / 0.510 / 0.667 | 0.962 / 0.618 / 0.753 | 0.962 / 0.618 / 0.753 | **0.943 / 0.627 / 0.753** |
+| ghunnah_mushaddadah | 0.455 / 0.363 / 0.404 | 0.955 / 0.872 / 0.911 | 0.955 / 0.872 / 0.911 | **0.955 / 0.872 / 0.911** |
+| noon_ikhfa | 0.867 / 0.494 / 0.629 | 0.993 / 0.582 / 0.734 | 0.993 / 0.582 / 0.734 | **0.894 / 0.660 / 0.760** |
+
+Combined counts (tp / fp / fn / tn): munfasil 411 / 25 / 244 / 825, ghunnah 252 / 12 / 37 / 1203, ikhfa 463 / 55 / 238 / 749. The acoustic part reproduces round 2 exactly on these three rules.
+
+**The app's own server**, from tajweed-mufti-android `docs/stress-2026-12-12/REPORT.md`, was measured on qdat_bench: 159 clips with different labels, reported as recall / share of correct readings flagged. Its results were munfasil 68% / 3%, ghunnah 76% / 13% and ikhfa 33% / 3%. Those numbers are not directly comparable with the table. The rebuild gives the same ghunnah and munfasil results as the route-aware detector on QDAT, because QDAT's munfasil errors are 2-count readings and both reject those.
+
+**Learner mode on QDAT:** ghunnah P 0.947 / R 0.125 (36 / 2 / 253 / 1213), where it was 0 before. Munfasil and ikhfa are 0, because both are lahn khafi.
+
+**Caveats:** both the model and QDAT come from the same author, and QDAT has about 160 speakers with 9–10 takes each.
 
 ## Setup
 
@@ -86,13 +129,18 @@ This reports, per rule, teacher-teacher and system-teacher kappa (3-class and bi
 ## Reproduce
 
 ```bash
-pip install -e .[ctc,qdat,dev] safetensors huggingface_hub
+pip install -e .[ctc,qdat,phonemes,dev] safetensors huggingface_hub
 tajweed download-everyayah --ayat 1:1-7,2:1-5,5:109,112:1-4,113:1-5,114:1-6 --out data/reciters
 # calibration (already built into --aligner muaalem): fit on the tuning ayat only, with
 # validation.calibrate.fit(reference built with harakat_calibration=(1, 1))
 tajweed build-reference --audio data/reciters --aligner muaalem --out ref.json   # evaluation ayat
 tajweed false-flags --audio data/reciters --reference ref.json --aligner muaalem
 tajweed qdat --parquet data/qdat --reference ref.json --aligner muaalem --mode teacher
+# round 3: both detectors are on by default; --detectors acoustic reproduces round 2,
+# --cache keeps model outputs so a second run is fast
+tajweed tune-phonemes --audio data/reciters --aligner muaalem --ayat 1:1-7,2:1-5
+tajweed false-flags --audio data/reciters --reference ref.json --aligner muaalem --ayat 5:109,112:1-4,113:1-5,114:1-6 --cache cache/
+tajweed qdat --parquet data/qdat --reference ref.json --aligner muaalem --mode teacher --cache cache/
 ```
 
-Raw outputs are in `validation-results/` next to the zip in the project files (`round1/` and `round2/`).
+Raw outputs are in `validation-results/` next to the zip in the project files (`round1/`, `round2/` and `round3/`).

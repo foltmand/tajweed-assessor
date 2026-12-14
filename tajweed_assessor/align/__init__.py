@@ -135,6 +135,7 @@ class CTCAligner:
             raise ValueError("resample to 16 kHz first")
         idx = surface_indices(phones)
         em = np.asarray(self.emission_fn(wav), dtype=np.float32)
+        self.last_emission = em          # reused by the phoneme-mismatch detector
 
         def targets(expand):
             tokens: List[int] = []

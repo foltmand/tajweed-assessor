@@ -27,11 +27,11 @@ class FalseFlagResult:
 
 
 def run(recordings, aligner, reference: Reference, modes=("learner", "teacher"),
-        max_formant: float = 5000.0) -> List[FalseFlagResult]:
+        max_formant: float = 5000.0, phonemes=None, detectors=("acoustic", "phonemes")) -> List[FalseFlagResult]:
     """recordings: (reciter, surah, ayah, path) -- the same ones the reference was built from."""
     out = []
     for mode in modes:
-        a = Assessor(aligner, reference, mode, max_formant=max_formant)
+        a = Assessor(aligner, reference, mode, max_formant=max_formant, phonemes=phonemes, detectors=detectors)
         by_rule, by_rec = Counter(), Counter()
         ex = []
         for reciter, s, ay, path in recordings:
@@ -40,7 +40,7 @@ def run(recordings, aligner, reference: Reference, modes=("learner", "teacher"),
                 by_rule[e.rule_id] += 1
                 by_rec[reciter] += 1
                 if len(ex) < 50:
-                    ex.append(f"{reciter} {s}:{ay} {e.lahn} {e.rule_id} {e.failure} word {e.word_index + 1} "
+                    ex.append(f"{reciter} {s}:{ay} {e.lahn} {e.rule_id} {e.failure} [{e.detector}] word {e.word_index + 1} "
                               f"{e.measure}={e.value:.2f} ref={e.ref_median}")
         out.append(FalseFlagResult(mode, len(recordings), sum(by_rule.values()), dict(by_rule), dict(by_rec), ex))
     return out

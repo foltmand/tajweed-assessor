@@ -39,6 +39,11 @@ class LahnError:
     z: Optional[float]
     calibrated: bool
     variant: Optional[str] = None
+    # which detector found it: "acoustic" (measured against reciters), "phonemes" (what the
+    # model heard differs from the expected phonetic script) or "both"
+    detector: str = "acoustic"
+    heard: Optional[str] = None          # phonemes detector: heard / expected phonetic script
+    expected_ph: Optional[str] = None
 
 
 @dataclass
@@ -58,7 +63,8 @@ class Report:
     def summary(self) -> str:
         lines = [f"{self.surah}:{self.ayah} [{self.mode}] {len(self.errors)} error(s)"]
         for e in self.errors:
-            lines.append(f"  {e.lahn:5s} {e.rule_en} ({e.failure}) word {e.word_index + 1} «{e.word}» "
+            tag = "" if e.detector == "acoustic" else f" [{e.detector}]"
+            lines.append(f"  {e.lahn:5s} {e.rule_en} ({e.failure}){tag} word {e.word_index + 1} «{e.word}» "
                          f"@ {e.start:.2f}-{e.end:.2f}s  {e.measure}={e.value:.2f}"
                          + (f" ref {e.ref_median:.2f} [{e.ref_range[0]:.2f},{e.ref_range[1]:.2f}] n={e.n_reciters}"
                             if e.ref_median is not None else " (uncalibrated)"))
@@ -96,10 +102,29 @@ def _consistency(an: Analysis, measured: Dict[str, Dict[str, float]]) -> List[st
     return notes
 
 
+# How the two detectors combine, per rule (default "union": either detector may report).
+# "phonemes": the acoustic finding is reported only if the phonemes detector also finds it.
+# Ghunnah mushaddadah: on QDAT, picked on half of the speakers and tested on the other half
+# (3 random splits x 2 folds, all 6 picked "phonemes"; test F1 0.86-0.94 vs 0.70-0.84 for the
+# union), because the acoustic nasal-duration measure adds many false alarms there.
+RULE_POLICY: Dict[str, str] = {"ghunnah_mushaddadah": "phonemes"}
+
+
 class Assessor:
+    """``phonemes``: optional :class:`~tajweed_assessor.phonemes.PhonemeDetector`.  It needs a CTC
+    aligner that exposes its log-posteriors and vocabulary (``--aligner muaalem``).  Its findings
+    are merged with the acoustic ones: one error per rule and word, marked with the detector(s)
+    that found it.  ``detectors`` selects which detectors report ("acoustic", "phonemes");
+    ``policy`` overrides :data:`RULE_POLICY` (rule id -> "union" | "phonemes")."""
+
     def __init__(self, aligner, reference: Optional[Reference] = None, mode="learner",
-                 quran=None, max_formant: float = 5000.0):
+                 quran=None, max_formant: float = 5000.0, phonemes=None,
+                 detectors: Sequence[str] = ("acoustic", "phonemes"),
+                 policy: Optional[Dict[str, str]] = None):
         self.aligner = aligner
+        self.policy = dict(RULE_POLICY if policy is None else policy)
+        self.phonemes = phonemes
+        self.detectors = tuple(detectors)
         self.reference = reference or Reference()
         self.mode: Mode = get_mode(mode)
         tol = getattr(aligner, "harakat_rel_tol", None)
@@ -148,9 +173,55 @@ class Assessor:
                     sgs[0].start if sgs else float("nan"), sgs[-1].end if sgs else float("nan"),
                     f.measure, f.value, f.ref_median, [f.ref_min, f.ref_max] if f.ref_min is not None else None,
                     f.n_ref, f.z, f.calibrated, inst.variant_id))
+        if "acoustic" not in self.detectors:
+            errors = []
+        if self.phonemes is not None and "phonemes" in self.detectors:
+            errors = self._merge_phonemes(an, segs, errors, surah, ayah)
         notes = _consistency(an, measured) if "khafi" in self.mode.report else []
         errors.sort(key=lambda e: (e.start, e.lahn))
         return Report(surah, ayah, self.mode.name, an.utterance.text, norm.unit, errors, unscored, notes)
+
+
+    def _merge_phonemes(self, an: Analysis, segs: List[Segment], errors: List[LahnError],
+                        surah: int, ayah: int) -> List[LahnError]:
+        em = getattr(self.aligner, "last_emission", None)
+        inv = getattr(self.aligner, "inv_vocab", None)
+        if em is None or inv is None:
+            raise RuntimeError("the phonemes detector needs a CTC aligner with a vocabulary (--aligner muaalem)")
+        heard = self.phonemes.heard(em, inv, getattr(self.aligner, "blank", 0))
+        pos = {sg.phone_index: sg for sg in segs}
+        words = an.utterance.words
+        found = self.phonemes.judge(an, heard, self.mode.name)
+        ph_keys = {(f.rule_id, f.word) for f in found if f.lahn in self.mode.report}
+        errors = [e for e in errors if self.policy.get(e.rule_id, "union") != "phonemes"
+                  or (e.rule_id, e.word_index) in ph_keys]
+        have = {(e.rule_id, e.word_index): e for e in errors}
+        for f in found:
+            if f.lahn not in self.mode.report:
+                continue
+            e = have.get((f.rule_id, f.word))
+            if e is not None:
+                e.detector = "both"
+                e.heard, e.expected_ph = f.heard_ph, f.expected_ph
+                if f.lahn == "jali":
+                    e.lahn = "jali"
+                continue
+            rule = REGISTRY[f.rule_id]
+            sgs = [pos[i] for i in f.phone_idx if i in pos]
+            if not sgs:
+                sgs = [pos[i] for i, p in enumerate(an.phones) if p.word == f.word and i in pos]
+            letter = an.phones[f.phone_idx[0]].letter if f.phone_idx else ""
+            e = LahnError(
+                f.lahn, f.rule_id, rule.name_en, rule.name_ar, f.failure, surah, ayah, f.word,
+                words[f.word] if f.word < len(words) else "", f.char, letter,
+                sgs[0].start if sgs else float("nan"), sgs[-1].end if sgs else float("nan"),
+                "phoneme_count" if f.heard_len is not None else "phonemes",
+                f.heard_len if f.heard_len is not None else float("nan"), None,
+                [min(f.permitted), max(f.permitted)] if f.permitted else None, 0, None, False, None,
+                detector="phonemes", heard=f.heard_ph, expected_ph=f.expected_ph)
+            errors.append(e)
+            have[(f.rule_id, f.word)] = e
+        return errors
 
 
 def build_reference(recordings, aligner, quran=None, reference: Optional[Reference] = None,

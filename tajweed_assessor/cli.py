@@ -7,6 +7,7 @@
   tajweed assess learner.wav 1 2 --reference ref.json --aligner ... --mode teacher
   tajweed false-flags --audio data/reciters --reference ref.json --aligner ...
   tajweed qdat --parquet data/qdat --reference ref.json --aligner ... --mode teacher
+  tajweed tune-phonemes --audio data/reciters --aligner muaalem --ayat 1:1-7,2:1-5
   tajweed export-labeling --audio rec_dir --aligner ... --out labeling/
   tajweed kappa --key labeling/PRIVATE_key.csv --teacher A=a.csv --teacher B=b.csv [--system s.csv]
 """
@@ -18,18 +19,35 @@ import sys
 from pathlib import Path
 
 
-def _aligner(spec: str):
+def _aligner(spec: str, cache=None):
     if spec.startswith("ctc:"):
         from .align import CTCAligner
         _, model, mp = spec.split(":", 2)
         return CTCAligner.from_pretrained(model, mp)
     if spec == "muaalem" or spec.startswith("muaalem:"):
         from .align.muaalem import DEFAULT_MODEL, muaalem_aligner
-        return muaalem_aligner(spec[8:] or DEFAULT_MODEL)
+        return muaalem_aligner(spec[8:] or DEFAULT_MODEL, cache_dir=cache)
     if spec.startswith("mfa:"):
         from .align import MFAAligner
         return MFAAligner(spec[4:])
     raise SystemExit("aligner must be muaalem[:<model-dir-or-id>], ctc:<hf-model-id>:<phone_map.json> or mfa:<acoustic_model.zip>")
+
+
+def _phonemes(a):
+    """PhonemeDetector unless --detectors excludes it (needs quran-transcript: pip install -e .[phonemes])."""
+    dets = tuple(a.detectors.split(","))
+    if "phonemes" not in dets:
+        return None, dets
+    from .phonemes import PhonemeDetector
+    return PhonemeDetector(strict=a.phonemes_strict), dets
+
+
+def _detector_args(p):
+    p.add_argument("--detectors", default="acoustic,phonemes",
+                   help="comma-separated: acoustic (measured against reciters), phonemes (heard vs expected script)")
+    p.add_argument("--phonemes-strict", action="store_true",
+                   help="phonemes detector accepts only the default length (as the app server does), not every route-permitted one")
+    p.add_argument("--cache", help="folder for cached model outputs (one model pass per recording)")
 
 
 def _ayat(spec: str):
@@ -59,11 +77,15 @@ def main(argv=None):
     p.add_argument("--reference", required=True); p.add_argument("--aligner", required=True)
     p.add_argument("--mode", default="learner", choices=["learner", "teacher"])
     p.add_argument("--max-formant", type=float, default=5000.0, help="5000 adult male, 5500 female/child")
-    p.add_argument("--json", action="store_true")
+    p.add_argument("--json", action="store_true"); _detector_args(p)
     p = sub.add_parser("false-flags"); p.add_argument("--audio", required=True); p.add_argument("--reference", required=True)
-    p.add_argument("--aligner", required=True)
+    p.add_argument("--aligner", required=True); p.add_argument("--ayat", help="only these ayat, e.g. 5:109,112:1-4")
+    _detector_args(p)
     p = sub.add_parser("qdat"); p.add_argument("--parquet", required=True); p.add_argument("--reference", required=True)
     p.add_argument("--aligner", required=True); p.add_argument("--mode", default="teacher"); p.add_argument("--limit", type=int)
+    _detector_args(p)
+    p = sub.add_parser("tune-phonemes"); p.add_argument("--audio", required=True); p.add_argument("--aligner", required=True)
+    p.add_argument("--ayat", default="1:1-7,2:1-5", help="tuning ayat only"); p.add_argument("--cache")
     p = sub.add_parser("export-labeling"); p.add_argument("--audio", required=True); p.add_argument("--aligner", required=True)
     p.add_argument("--out", required=True); p.add_argument("--per-rule", type=int, default=60); p.add_argument("--seed", type=int)
     sub.add_parser("kappa", add_help=False)
@@ -114,21 +136,38 @@ def main(argv=None):
     elif a.cmd == "assess":
         from .assess import Assessor
         from .scoring import Reference
-        rep = Assessor(_aligner(a.aligner), Reference.load(a.reference), a.mode, max_formant=a.max_formant) \
-            .assess(a.audio, a.surah, a.ayah)
+        ph, dets = _phonemes(a)
+        rep = Assessor(_aligner(a.aligner, a.cache), Reference.load(a.reference), a.mode, max_formant=a.max_formant,
+                       phonemes=ph, detectors=dets).assess(a.audio, a.surah, a.ayah)
         print(rep.to_json() if a.json else rep.summary())
     elif a.cmd == "false-flags":
         from .reference import local_recordings
         from .scoring import Reference
         from .validation import false_flags
-        res = false_flags.run(local_recordings(a.audio), _aligner(a.aligner), Reference.load(a.reference))
+        recs = list(local_recordings(a.audio))
+        if a.ayat:
+            keep = set(_ayat(a.ayat))
+            recs = [r for r in recs if (r[1], r[2]) in keep]
+        ph, dets = _phonemes(a)
+        res = false_flags.run(recs, _aligner(a.aligner, a.cache), Reference.load(a.reference),
+                              phonemes=ph, detectors=dets)
         print(false_flags.format_results(res))
     elif a.cmd == "qdat":
         from .assess import Assessor
         from .scoring import Reference
         from .validation import qdat
-        asr = Assessor(_aligner(a.aligner), Reference.load(a.reference), a.mode)
+        ph, dets = _phonemes(a)
+        asr = Assessor(_aligner(a.aligner, a.cache), Reference.load(a.reference), a.mode, phonemes=ph, detectors=dets)
         print(qdat.format_results(qdat.evaluate(a.parquet, asr, a.limit), a.mode))
+    elif a.cmd == "tune-phonemes":
+        from .assess import Assessor
+        from .reference import local_recordings
+        from .validation import phoneme_tune
+        al = _aligner(a.aligner, a.cache)
+        keep = set(_ayat(a.ayat))
+        recs = [r for r in local_recordings(a.audio) if (r[1], r[2]) in keep]
+        items = phoneme_tune.heard_strings(recs, al, Assessor(al))
+        print(json.dumps(phoneme_tune.fit(items), ensure_ascii=False, indent=1, default=str))
     elif a.cmd == "export-labeling":
         from .acoustics import load_audio
         from .assess import Assessor

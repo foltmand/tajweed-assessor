@@ -13,7 +13,9 @@ Uthmani text (KFGQPC, or Tanzil as a fallback)
   -> align/                  forced alignment: CTC model (Quran Muʿallim built in, or any HF CTC model) or MFA
   -> acoustics/              durations in harakat, nasal murmur, A1-P0, F2, qalqalah burst, pauses
   -> scoring.py              robust z score against >= 5 reciters plus the reciters' own range
-  -> assess.py               Report: lahn jali / khafi, position, measurement, reference
+  -> phonemes.py             second detector: what the model heard vs the expected phonetic script
+                             (quran-transcript), judged against the route's permitted lengths
+  -> assess.py               Report: lahn jali / khafi, position, measurement, reference, detector
 ```
 
 **Strictness modes** (`config.py`) run on the same engine:
@@ -22,11 +24,17 @@ Uthmani text (KFGQPC, or Tanzil as a fallback)
 
 A value inside the range that certified reciters actually produced is **never** flagged in either mode.
 
+**Two detectors** (`--detectors acoustic,phonemes`, both on by default with `--aligner muaalem`):
+- `acoustic`: measures each rule (durations, nasal murmur, bursts, formants) against certified reciters.
+- `phonemes`: compares what the model heard, written in the Quran phonetic script, with the script the text requires. This is the check the Tajweed Mufti server runs, but it accepts every length the Shatibiyyah route permits. It needs `quran-transcript` (`.[phonemes]`).
+
+Each error says which detector found it (`acoustic`, `phonemes` or `both`). Their tolerances were fitted on reciters only. `assess.RULE_POLICY` sets, per rule, whether an acoustic finding needs confirmation from the phonemes detector (currently only ghunnah mushaddadah). See [docs/VALIDATION.md](docs/VALIDATION.md#round-3-the-apps-phoneme-check-as-a-second-detector).
+
 ## Quick start
 
 ```bash
-pip install -e .[ctc,qdat,dev]
-pytest                                   # 50 tests
+pip install -e .[ctc,qdat,phonemes,dev]
+pytest                                   # 61 tests
 tajweed phonemize 5 109                  # phonemes and every rule instance in an ayah
 tajweed rules                            # the rule catalogue (see docs/RULES.md)
 
