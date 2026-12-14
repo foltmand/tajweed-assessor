@@ -25,6 +25,16 @@ from ..text.phonemizer import Phone
 
 DEFAULT_MODEL = "obadx/muaalem-model-v3_2"
 
+# The Quran Muaalem License (QML) v1 requires this notice to be shown to end users of any
+# application that uses the model.  Show it wherever results reach a user.
+AI_ADVISORY_NOTICE = (
+    "This Quranic Teacher is an artificial-intelligence model that may make mistakes. It is intended "
+    "for assistance only and must not be relied upon. It is not a replacement for a proficient, "
+    "authorized teacher, because the Quran is only received through oral transmission (mushafahah).\n"
+    "هذا المعلّم القرآني نموذج ذكاء اصطناعي قد يخطئ؛ فهو للإعانة فقط ولا يُعتمد عليه، وليس بديلاً عن "
+    "معلّمٍ مُتقِنٍ مُجاز؛ لأنّ القرآن لا يُؤخذ إلا بالمشافهة."
+)
+
 # this module's phone symbols -> Quran phonetic script characters
 PHONE_MAP: Dict[str, str] = {
     "ʔ": "ء", "b": "ب", "t": "ت", "θ": "ث", "ʒ": "ج", "ħ": "ح", "x": "خ", "d": "د", "ð": "ذ",

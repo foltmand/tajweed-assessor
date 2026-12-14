@@ -50,6 +50,14 @@ These two checks compare independent context rules against the mushaf's own orth
 
 See [docs/VALIDATION.md](docs/VALIDATION.md).
 
+## AI advisory notice (required when using the Muʿallim aligner)
+
+`--aligner muaalem` uses [obadx/muaalem-model-v3_2](https://huggingface.co/obadx/muaalem-model-v3_2), released under the Quran Muaalem License (QML) v1: Apache 2.0 plus conditions. The model is downloaded at run time and is not included in this repository. QML v1 requires that end users be shown the following notice, available in code as `tajweed_assessor.align.muaalem.AI_ADVISORY_NOTICE` and printed by `tajweed assess`. QML v1 also requires Sharia-compliant use, no advertisements or tracking, and a free-access path where applicable. Read the model's LICENSE before you ship an app.
+
+> This Quranic Teacher is an artificial-intelligence model that may make mistakes. It is intended for assistance only and must not be relied upon. It is not a replacement for a proficient, authorized teacher, because the Quran is only received through oral transmission (mushafahah).
+>
+> هذا المعلّم القرآني نموذج ذكاء اصطناعي قد يخطئ؛ فهو للإعانة فقط ولا يُعتمد عليه، وليس بديلاً عن معلّمٍ مُتقِنٍ مُجاز؛ لأنّ القرآن لا يُؤخذ إلا بالمشافهة.
+
 ## Licences and sources
 
 The bundled `data/tanzil-uthmani.xml` is a verbatim copy of the Tanzil Quran Text (Uthmani 1.1), © Tanzil Project, CC BY 3.0, https://tanzil.net. QDAT on Hugging Face (obadx/qdat) is MIT-licensed and is not bundled.
