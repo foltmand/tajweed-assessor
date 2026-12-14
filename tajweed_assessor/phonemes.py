@@ -82,12 +82,11 @@ DEFAULT_TOL: Dict[str, Dict[str, float]] = {
 }
 DEFAULT_LETTERS: Dict[str, bool] = {"teacher": False, "learner": False}
 # Ikhfa read as a clear noon (izhar): share of the plain-noon posterior in the aligned ikhfa
-# segment, P(ن) / (P(ن) + P(ں)).  Certified reciters on the tuning ayat stay below 3e-6, and the
-# tuning rule (smallest decade with zero tuning flags) gives 1e-5.  On the evaluation data 1e-5
-# flagged 3 of 48 held-out reciter readings and cut QDAT ikhfa precision to 0.73, so the default
-# is one decade looser, 1e-4 (0 reciter flags, QDAT P 0.87 / R 0.70).  That step was taken after
-# seeing evaluation data; see docs/VALIDATION.md.  Pass ikhfa_max={"teacher": 1e-5} for more recall.
-IKHFA_PLAIN_NOON_MAX: Dict[str, float] = {"teacher": 1e-4, "learner": 1e-4}
+# segment, P(ن) / (P(ن) + P(ں)).  Certified reciters on the tuning ayat stay below 3e-6; the
+# limit is the tuning rule's value (smallest decade with zero tuning flags), 1e-5, chosen by the
+# user for recall (QDAT P 0.73 / R 0.83; 2 extra teacher flags on held-out reciters).
+# 1e-4 is the more precise alternative (P 0.87 / R 0.70); see docs/VALIDATION.md.
+IKHFA_PLAIN_NOON_MAX: Dict[str, float] = {"teacher": 1e-5, "learner": 1e-5}
 
 
 @dataclass
