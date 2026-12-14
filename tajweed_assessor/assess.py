@@ -176,14 +176,14 @@ class Assessor:
         if "acoustic" not in self.detectors:
             errors = []
         if self.phonemes is not None and "phonemes" in self.detectors:
-            errors = self._merge_phonemes(an, segs, errors, surah, ayah)
+            errors = self._merge_phonemes(an, segs, errors, surah, ayah, len(y) / sr)
         notes = _consistency(an, measured) if "khafi" in self.mode.report else []
         errors.sort(key=lambda e: (e.start, e.lahn))
         return Report(surah, ayah, self.mode.name, an.utterance.text, norm.unit, errors, unscored, notes)
 
 
     def _merge_phonemes(self, an: Analysis, segs: List[Segment], errors: List[LahnError],
-                        surah: int, ayah: int) -> List[LahnError]:
+                        surah: int, ayah: int, duration: float = 0.0) -> List[LahnError]:
         em = getattr(self.aligner, "last_emission", None)
         inv = getattr(self.aligner, "inv_vocab", None)
         if em is None or inv is None:
@@ -192,6 +192,10 @@ class Assessor:
         pos = {sg.phone_index: sg for sg in segs}
         words = an.utterance.words
         found = self.phonemes.judge(an, heard, self.mode.name)
+        if not self.phonemes.strict:
+            have_ph = {(f.rule_id, f.word) for f in found}
+            found += [f for f in self.phonemes.ikhfa_findings(an, segs, em, inv, duration, self.mode.name)
+                      if (f.rule_id, f.word) not in have_ph]
         ph_keys = {(f.rule_id, f.word) for f in found if f.lahn in self.mode.report}
         errors = [e for e in errors if self.policy.get(e.rule_id, "union") != "phonemes"
                   or (e.rule_id, e.word_index) in ph_keys]
@@ -215,7 +219,8 @@ class Assessor:
                 f.lahn, f.rule_id, rule.name_en, rule.name_ar, f.failure, surah, ayah, f.word,
                 words[f.word] if f.word < len(words) else "", f.char, letter,
                 sgs[0].start if sgs else float("nan"), sgs[-1].end if sgs else float("nan"),
-                "phoneme_count" if f.heard_len is not None else "phonemes",
+                ("plain_noon_share" if f.error_type == "posterior" else
+                 "phoneme_count" if f.heard_len is not None else "phonemes"),
                 f.heard_len if f.heard_len is not None else float("nan"), None,
                 [min(f.permitted), max(f.permitted)] if f.permitted else None, 0, None, False, None,
                 detector="phonemes", heard=f.heard_ph, expected_ph=f.expected_ph)

@@ -167,7 +167,9 @@ def main(argv=None):
         keep = set(_ayat(a.ayat))
         recs = [r for r in local_recordings(a.audio) if (r[1], r[2]) in keep]
         items = phoneme_tune.heard_strings(recs, al, Assessor(al))
-        print(json.dumps(phoneme_tune.fit(items), ensure_ascii=False, indent=1, default=str))
+        res = phoneme_tune.fit(items)
+        res["ikhfa"] = phoneme_tune.fit_ikhfa(phoneme_tune.ikhfa_shares(recs, al, Assessor(al)))
+        print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
     elif a.cmd == "export-labeling":
         from .acoustics import load_audio
         from .assess import Assessor

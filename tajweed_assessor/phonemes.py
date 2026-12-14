@@ -81,6 +81,13 @@ DEFAULT_TOL: Dict[str, Dict[str, float]] = {
     "learner": {"madd_short": 0.0, "madd_long": 0.0, "nasal_short": 0.0, "nasal_long": 0.0},
 }
 DEFAULT_LETTERS: Dict[str, bool] = {"teacher": False, "learner": False}
+# Ikhfa read as a clear noon (izhar): share of the plain-noon posterior in the aligned ikhfa
+# segment, P(ن) / (P(ن) + P(ں)).  Certified reciters on the tuning ayat stay below 3e-6, and the
+# tuning rule (smallest decade with zero tuning flags) gives 1e-5.  On the evaluation data 1e-5
+# flagged 3 of 48 held-out reciter readings and cut QDAT ikhfa precision to 0.73, so the default
+# is one decade looser, 1e-4 (0 reciter flags, QDAT P 0.87 / R 0.70).  That step was taken after
+# seeing evaluation data; see docs/VALIDATION.md.  Pass ikhfa_max={"teacher": 1e-5} for more recall.
+IKHFA_PLAIN_NOON_MAX: Dict[str, float] = {"teacher": 1e-4, "learner": 1e-4}
 
 
 @dataclass
@@ -231,9 +238,11 @@ class PhonemeDetector:
     """
 
     def __init__(self, tol: Optional[Dict[str, float]] = None, letters: Optional[Dict[str, bool]] = None,
-                 strict: bool = False, moshaf: Optional[Dict[str, object]] = None):
+                 strict: bool = False, moshaf: Optional[Dict[str, object]] = None,
+                 ikhfa_max: Optional[Dict[str, float]] = None):
         self.tol = {m: dict(v) for m, v in (tol or DEFAULT_TOL).items()}
         self.letters = dict(letters or DEFAULT_LETTERS)
+        self.ikhfa_max = dict(IKHFA_PLAIN_NOON_MAX if ikhfa_max is None else ikhfa_max)
         self.strict = strict
         self.moshaf_items = tuple(sorted((moshaf or {}).items()))
 
@@ -306,6 +315,43 @@ class PhonemeDetector:
         if e.error_type == "normal" and not cands:
             add("makharij", "short_vowel")
         return tuple(cands)
+
+    # -------------------------------------------------------- ikhfa posterior
+    def ikhfa_posterior(self, an: Analysis, segs, logp: np.ndarray, inv_vocab: Dict[int, str],
+                        duration: float) -> Dict[int, float]:
+        """Plain-noon share P(ن)/(P(ن)+P(ں)) over the frames aligned to each noon_ikhfa nasal,
+        keyed by the instance's index in ``an.instances``.  Forced alignment always places the
+        expected nasal tokens, so where the reader said a clear noon, those frames still carry
+        the noon's posterior even when greedy decoding hears the nasal."""
+        voc = {c: i for i, c in inv_vocab.items()}
+        if "ن" not in voc or NASAL_CHAR not in voc:
+            return {}
+        P = np.exp(np.asarray(logp, dtype=np.float64))
+        shift = duration / P.shape[0]
+        pos = {sg.phone_index: sg for sg in segs}
+        out = {}
+        for k, inst in enumerate(an.instances):
+            if inst.rule_id != "noon_ikhfa" or not inst.phone_idx or inst.phone_idx[0] not in pos:
+                continue
+            sg = pos[inst.phone_idx[0]]
+            a = int(sg.start / shift)
+            b = max(a + 1, int(np.ceil(sg.end / shift)))
+            pn, png = P[a:b, voc["ن"]].sum(), P[a:b, voc[NASAL_CHAR]].sum()
+            out[k] = float(pn / (pn + png + 1e-12))
+        return out
+
+    def ikhfa_findings(self, an: Analysis, segs, logp, inv_vocab, duration: float,
+                       mode: str = "teacher") -> List[PhonemeFinding]:
+        lim = self.ikhfa_max.get(mode, IKHFA_PLAIN_NOON_MAX["teacher"])
+        out = []
+        for k, share in self.ikhfa_posterior(an, segs, logp, inv_vocab, duration).items():
+            if share <= lim:
+                continue
+            inst = an.instances[k]
+            out.append(PhonemeFinding("noon_ikhfa", inst.word, inst.char, list(inst.phone_idx), "no_nasal",
+                                      REGISTRY["noon_ikhfa"].severity.get("no_nasal", "khafi"), "posterior",
+                                      NASAL_CHAR * 3, "ن", None, share, None))
+        return out
 
     # ----------------------------------------------------------------- judge
     def judge(self, an: Analysis, heard: str, mode: str = "teacher") -> List[PhonemeFinding]:

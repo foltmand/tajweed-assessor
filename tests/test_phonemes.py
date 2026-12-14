@@ -131,3 +131,23 @@ def test_policy_phonemes_drops_unconfirmed_acoustic_ghunnah(quran, monkeypatch):
     rep = fake_measure(Assessor(fake, Reference(), "teacher", quran, phonemes=PhonemeDetector(),
                                 policy={})).assess(y, 5, 109)
     assert [e.rule_id for e in rep.errors] == ["ghunnah_mushaddadah"]
+
+
+
+def test_ikhfa_posterior_flags_clear_noon_even_if_greedy_hears_nasal(quran):
+    an = _an(quran, 5, 109)
+    from tajweed_assessor.align import Segment
+    live = [i for i, p in enumerate(an.phones) if not p.deleted]
+    segs = [Segment(k, an.phones[k].sym, 0.1 * j, 0.1 * j + 0.1) for j, k in enumerate(live)]
+    inv = {1: "ں", 2: "ن"}
+    T = 2 * len(segs)                                  # 2 frames of 50 ms per segment
+    inst = next(i for i in an.instances if i.rule_id == "noon_ikhfa")
+    j = live.index(inst.phone_idx[0])
+    P = np.full((T, 3), 1e-9)
+    P[:, 0] = 1.0
+    P[2 * j:2 * j + 2] = [1e-9, 0.99, 1e-9]           # the nasal, no trace of a plain noon
+    det = PhonemeDetector()
+    assert det.ikhfa_findings(an, segs, np.log(P), inv, 0.1 * len(segs)) == []
+    P[2 * j:2 * j + 2] = [1e-9, 0.7, 0.3]             # a plain noon competes inside the nasal
+    found = det.ikhfa_findings(an, segs, np.log(P), inv, 0.1 * len(segs))
+    assert [(f.rule_id, f.word, f.failure) for f in found] == [("noon_ikhfa", 12, "no_nasal")]

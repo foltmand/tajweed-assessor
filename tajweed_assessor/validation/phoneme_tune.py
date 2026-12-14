@@ -76,3 +76,25 @@ def detector_from_fit(res: Dict[str, dict]) -> PhonemeDetector:
     keys = ("madd_short", "madd_long", "nasal_short", "nasal_long")
     return PhonemeDetector(tol={m: {k: r[k] for k in keys} for m, r in res.items()},
                            letters={m: r["letters"] for m, r in res.items()})
+
+
+IKHFA_GRID = (1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 0.1, 0.5)
+
+
+def ikhfa_shares(recordings, aligner, assessor) -> List[float]:
+    """Plain-noon share at every noon_ikhfa of the given (tuning) recordings."""
+    from ..acoustics import load_audio
+    det, out = PhonemeDetector(), []
+    for reciter, s, a, path in recordings:
+        y = load_audio(str(path), 16000)
+        an = assessor.analysis(s, a)
+        segs = assessor.align(an, y, 16000, path)
+        out += list(det.ikhfa_posterior(an, segs, aligner.last_emission, aligner.inv_vocab, len(y) / 16000).values())
+    return out
+
+
+def fit_ikhfa(shares: Sequence[float], grid: Sequence[float] = IKHFA_GRID) -> Dict[str, object]:
+    """Smallest limit on the grid with no reciter above it."""
+    counts = [sum(1 for v in shares if v > g) for g in grid]
+    return {"ikhfa_max": grid[counts.index(min(counts))], "flags_by_limit": dict(zip(grid, counts)),
+            "n": len(shares), "max_share": max(shares) if shares else None}
