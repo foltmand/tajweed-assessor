@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tajweed-assessor"
+version = "0.1.0"
+description = "Tajweed assessment for Hafs ʿan ʿAsim (Shatibiyyah route): rules as testable context rules, forced alignment, acoustic measures, lahn jali/khafi, validated against reciters and teachers"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "soundfile", "librosa", "praat-parselmouth"]
+
+[project.optional-dependencies]
+ctc = ["torch", "torchaudio", "transformers"]
+qdat = ["pyarrow"]
+dev = ["pytest"]
+
+[project.scripts]
+tajweed = "tajweed_assessor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tajweed_assessor*"]
+
+[tool.setuptools.package-data]
+tajweed_assessor = ["data/*"]

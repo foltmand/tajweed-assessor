@@ -1,0 +1,299 @@
+"""Forced alignment of audio to the expected (surface) phone sequence.
+
+Two back-ends share one output type, :class:`Segment`:
+
+* :class:`CTCAligner` -- any CTC acoustic model (e.g. a wav2vec2/w2v-BERT model
+  fine-tuned on Quran recitation).  Alignment uses Viterbi forced alignment
+  (``torchaudio.functional.forced_align``) and also yields a goodness-of-
+  pronunciation score per phone, used to detect letter/vowel substitution.
+* :class:`MFAAligner` -- Montreal Forced Aligner.  Writes the corpus and a
+  pronunciation dictionary in this module's phone set, runs ``mfa align`` and
+  reads the TextGrids back.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable, Dict, List, Optional, Sequence
+
+import numpy as np
+
+from ..text.phonemizer import Phone
+
+
+@dataclass
+class Segment:
+    phone_index: int        # index into Analysis.phones (surface phones only are aligned)
+    label: str
+    start: float            # seconds
+    end: float
+    gop: Optional[float] = None   # log P(expected) - max log P(competitor), per frame mean
+
+    @property
+    def dur(self) -> float:
+        return self.end - self.start
+
+
+class AlignmentError(RuntimeError):
+    """The audio cannot be aligned to the expected text (e.g. clipped or far too short)."""
+
+
+def surface_indices(phones: Sequence[Phone]) -> List[int]:
+    return [i for i, p in enumerate(phones) if not p.deleted]
+
+
+# Surface symbol used for alignment (geminates and nasal marks fold into the base phone)
+def align_symbol(p: Phone) -> str:
+    s = p.sym
+    if s == "ŋ":
+        return "ŋ"
+    return s
+
+
+def _voiced_until(wav: np.ndarray, sr: int, t0: float, t1: float, floor_db: float = -35.0,
+                  min_sil: float = 0.06, hop: float = 0.01) -> float:
+    """End of the voiced stretch starting at t0 (stops at >= min_sil of audio floor_db below the peak)."""
+    peak = float(np.max(np.abs(wav))) + 1e-9
+    n, h = int(0.02 * sr), int(hop * sr)
+    t, sil = t0, 0.0
+    while t < t1:
+        i = int(t * sr)
+        fr = wav[i:i + n]
+        if len(fr) == 0:
+            break
+        db = 20 * np.log10(np.sqrt(np.mean(fr.astype(np.float64) ** 2)) / peak + 1e-12)
+        if db < floor_db:
+            sil += hop
+            if sil >= min_sil:
+                return max(t0, t - sil + hop)
+        else:
+            sil = 0.0
+        t += hop
+    return t1
+
+
+def spectral_change_point(wav: np.ndarray, sr: int, t0: float, t1: float, win: float = 0.06,
+                          hop: float = 0.01, n_mels: int = 40) -> float:
+    """Time in (t0, t1) where the mean log-mel spectrum of the window before differs most from the one after."""
+    import librosa
+    pad = win
+    a, b = max(0, int((t0 - pad) * sr)), min(len(wav), int((t1 + pad) * sr))
+    x = wav[a:b].astype(np.float32)
+    h = int(hop * sr)
+    if len(x) < 4 * h:
+        return t1
+    S = np.log(librosa.feature.melspectrogram(y=x, sr=sr, n_fft=int(0.025 * sr), hop_length=h,
+                                              n_mels=n_mels, fmax=min(8000, sr // 2)) + 1e-8).T
+    w = max(2, int(round(win / hop)))
+    times = a / sr + np.arange(len(S)) * hop
+    best, best_t = -1.0, t1
+    for i in range(w, len(S) - w):
+        t = times[i]
+        if t <= t0 + hop or t >= t1 - hop:
+            continue
+        d = float(np.linalg.norm(S[i - w:i].mean(0) - S[i:i + w].mean(0)))
+        if d > best:
+            best, best_t = d, t
+    return best_t
+
+
+# ------------------------------------------------------------------- CTC
+class CTCAligner:
+    """Forced alignment with a CTC model.
+
+    ``emission_fn(waveform_16k: np.ndarray) -> np.ndarray[T, V]`` returns
+    log-posteriors.  ``phone_map`` maps each phone symbol of this module to one
+    or more token ids of the model (a list maps one phone to a token sequence,
+    e.g. a long vowel written as two tokens).  ``frame_shift`` is seconds per
+    emission frame (20 ms for wav2vec2-style models).
+    """
+
+    def __init__(self, emission_fn: Callable[[np.ndarray], np.ndarray], phone_map: Dict[str, List[int]],
+                 blank: int = 0, frame_shift: Optional[float] = 0.02,
+                 expand: Optional[Callable[[Sequence[Phone], int, List[int]], List[int]]] = None,
+                 refine: bool = False, refine_win: float = 0.06):
+        self.emission_fn = emission_fn
+        self.refine = refine            # move late CTC boundaries to the spectral change point
+        self.refine_win = refine_win
+        self.expand = expand      # optional: (phones, k, tokens) -> tokens, e.g. madd as repeated tokens
+        self.phone_map = phone_map
+        self.blank = blank
+        self.frame_shift = frame_shift
+
+    def align(self, wav: np.ndarray, sr: int, phones: Sequence[Phone]) -> List[Segment]:
+        import torch
+        import torchaudio.functional as F
+
+        if sr != 16000:
+            raise ValueError("resample to 16 kHz first")
+        idx = surface_indices(phones)
+        em = np.asarray(self.emission_fn(wav), dtype=np.float32)
+
+        def targets(expand):
+            tokens: List[int] = []
+            owner: List[int] = []
+            for k in idx:
+                sym = align_symbol(phones[k])
+                if sym not in self.phone_map:
+                    raise KeyError(f"phone {sym!r} missing from the CTC phone map")
+                toks = list(self.phone_map[sym])
+                if expand is not None:
+                    toks = expand(phones, k, toks)
+                for t in toks:
+                    tokens.append(t)
+                    owner.append(k)
+            return tokens, owner
+
+        def fits(tokens):
+            repeats = sum(1 for a, b in zip(tokens, tokens[1:]) if a == b)
+            return len(tokens) + repeats <= em.shape[0]
+
+        tokens, owner = targets(self.expand)
+        if self.expand is not None and not fits(tokens):
+            tokens, owner = targets(None)        # very fast or clipped audio: minimal targets
+        if not fits(tokens):
+            raise AlignmentError(f"audio too short for the text ({em.shape[0]} frames, {len(tokens)} tokens)")
+        shift = self.frame_shift or (len(wav) / sr / em.shape[0])
+        emission = torch.from_numpy(em).unsqueeze(0)
+        targets = torch.tensor([tokens], dtype=torch.int32)
+        labels, scores = F.forced_align(emission, targets, blank=self.blank)
+        labels = labels[0].numpy()
+        spans = F.merge_tokens(torch.from_numpy(labels), torch.from_numpy(scores[0].exp().numpy()),
+                               blank=self.blank)
+        if len(spans) != len(tokens):
+            raise RuntimeError("alignment lost tokens (repeated identical tokens need a blank between)")
+        segs: Dict[int, Segment] = {}
+        for span, k, t in zip(spans, owner, tokens):
+            st, en = span.start * shift, span.end * shift
+            frames = em[span.start:span.end]
+            comp = np.delete(frames, [t, self.blank], axis=1).max(axis=1)
+            gop = float(np.mean(frames[:, t] - comp))
+            if k in segs:
+                s = segs[k]
+                s.end = en
+                s.gop = min(s.gop, gop) if s.gop is not None else gop
+            else:
+                segs[k] = Segment(k, phones[k].sym, st, en, gop)
+        # extend each segment to the start of the next (CTC spikes are narrow)
+        out = [segs[k] for k in idx]
+        for a, b in zip(out, out[1:]):
+            gap = b.start - a.end
+            if 0 < gap < 0.25:
+                a.end = b.start
+            elif gap > 0:
+                # CTC models emit blanks through a held sound (a long madd or ghunnah):
+                # extend through the voiced part of the gap, stop at the first silence
+                v_end = _voiced_until(wav, sr, a.end, b.start)
+                if self.refine and v_end >= b.start - 0.02:
+                    # voiced all the way: the next phone's spike comes late (e.g. a final
+                    # nasal), so put the boundary at the largest spectral change instead
+                    cut = spectral_change_point(wav, sr, a.end, b.start, win=self.refine_win)
+                    a.end = b.start = cut
+                else:
+                    a.end = v_end
+        return out
+
+    @classmethod
+    def from_pretrained(cls, model_id: str, phone_map_path: os.PathLike, device: str = "cpu"):
+        """Load a Hugging Face CTC model (needs ``transformers``).
+
+        ``phone_map_path`` is a JSON file mapping this module's phone symbols to
+        strings of the model's vocabulary, e.g. ``{"aː": "اا", "ŋ": "ں"}``.
+        """
+        import torch
+        from transformers import AutoModelForCTC, AutoProcessor
+
+        proc = AutoProcessor.from_pretrained(model_id)
+        model = AutoModelForCTC.from_pretrained(model_id).to(device).eval()
+        vocab = proc.tokenizer.get_vocab()
+        raw = json.loads(Path(phone_map_path).read_text(encoding="utf-8"))
+        pm = {k: [vocab[c] for c in (v if isinstance(v, list) else list(v))] for k, v in raw.items()}
+
+        def emit(wav):
+            inp = proc(wav, sampling_rate=16000, return_tensors="pt").to(device)
+            with torch.no_grad():
+                logits = model(**inp).logits[0]
+            return torch.log_softmax(logits, -1).cpu().numpy()
+
+        blank = proc.tokenizer.pad_token_id or 0
+        return cls(emit, pm, blank=blank, frame_shift=0.02)
+
+
+# ------------------------------------------------------------------- MFA
+MFA_PHONE = {"ʔ": "Q", "θ": "TH", "ʒ": "J", "ħ": "H", "x": "X", "ð": "DH", "ʃ": "SH", "sˤ": "S",
+             "dˤ": "D", "tˤ": "T", "ðˤ": "Z", "ʕ": "E", "ɣ": "G", "ŋ": "NG", "aː": "AA", "iː": "II",
+             "uː": "UU", "eː": "EE"}
+
+
+def mfa_symbol(p: Phone) -> str:
+    s = MFA_PHONE.get(p.sym, p.sym)
+    return s + ("_G" if p.geminate else "") + ("_N" if p.nasal and p.kind == "V" else "")
+
+
+def parse_textgrid(path: os.PathLike, tier: str = "phones") -> List[tuple]:
+    """Minimal TextGrid reader returning (start, end, label) for one tier."""
+    txt = Path(path).read_text(encoding="utf-8")
+    m = re.search(r'name = "%s"(.*?)(?:item \[\d+\]:|\Z)' % re.escape(tier), txt, re.S)
+    if not m:
+        raise ValueError(f"tier {tier!r} not in {path}")
+    out = []
+    for x0, x1, lab in re.findall(r'xmin = ([\d.]+)\s+xmax = ([\d.]+)\s+text = "([^"]*)"', m.group(1)):
+        out.append((float(x0), float(x1), lab))
+    return out
+
+
+class MFAAligner:
+    """Run Montreal Forced Aligner with an acoustic model trained on this phone set.
+
+    Train once with ``mfa train corpus_dir dict.txt model.zip`` on reciter audio
+    whose dictionary comes from :meth:`write_corpus`; then align learners.
+    """
+
+    def __init__(self, acoustic_model: str, mfa_bin: str = "mfa"):
+        self.acoustic_model = acoustic_model
+        self.mfa_bin = mfa_bin
+
+    @staticmethod
+    def write_corpus(items, out_dir: os.PathLike) -> Path:
+        """items: iterable of (utt_id, wav_path, phones).  Each utt is one 'word'
+        whose pronunciation is its full phone string, so MFA aligns phones exactly."""
+        out = Path(out_dir)
+        out.mkdir(parents=True, exist_ok=True)
+        lex = {}
+        for uid, wav, phones in items:
+            shutil.copy(wav, out / f"{uid}{Path(wav).suffix}")
+            (out / f"{uid}.lab").write_text(uid, encoding="utf-8")
+            lex[uid] = " ".join(mfa_symbol(p) for p in phones if not p.deleted)
+        d = out / "dictionary.txt"
+        d.write_text("".join(f"{k}\t{v}\n" for k, v in lex.items()), encoding="utf-8")
+        return d
+
+    def align(self, wav_path: os.PathLike, phones: Sequence[Phone]) -> List[Segment]:
+        if shutil.which(self.mfa_bin) is None:
+            raise RuntimeError("Montreal Forced Aligner (mfa) is not installed")
+        idx = surface_indices(phones)
+        with tempfile.TemporaryDirectory() as td:
+            corpus, outd = Path(td) / "c", Path(td) / "o"
+            d = self.write_corpus([("utt", wav_path, phones)], corpus)
+            subprocess.run([self.mfa_bin, "align", "--clean", "--single_speaker", str(corpus), str(d),
+                            self.acoustic_model, str(outd)], check=True, capture_output=True)
+            rows = [r for r in parse_textgrid(outd / "utt.TextGrid") if r[2] not in ("", "sil", "sp")]
+        if len(rows) != len(idx):
+            raise RuntimeError(f"MFA returned {len(rows)} phones, expected {len(idx)}")
+        return [Segment(k, phones[k].sym, a, b) for k, (a, b, _) in zip(idx, rows)]
+
+
+def segments_from_textgrid(path: os.PathLike, phones: Sequence[Phone], tier: str = "phones") -> List[Segment]:
+    """Use a hand-corrected TextGrid as the alignment (for gold-standard checks)."""
+    idx = surface_indices(phones)
+    rows = [r for r in parse_textgrid(path, tier) if r[2] not in ("", "sil", "sp")]
+    if len(rows) != len(idx):
+        raise ValueError(f"{path}: {len(rows)} labelled intervals, expected {len(idx)}")
+    return [Segment(k, phones[k].sym, a, b) for k, (a, b, _) in zip(idx, rows)]
