@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
-from typing import Dict, List, Sequence
+from typing import Dict, List, Optional, Sequence
 
 import numpy as np
 
@@ -73,7 +73,10 @@ def _expander(vocab: Dict[str, int]):
 
 
 class MuaalemCTC:
-    def __init__(self, model: str = DEFAULT_MODEL, device: str = "cpu"):
+    """``cache_dir``: optional folder of saved log-posteriors keyed by a hash of the audio, so
+    repeated validation runs (and both detectors) need only one model pass per recording."""
+
+    def __init__(self, model: str = DEFAULT_MODEL, device: str = "cpu", cache_dir: Optional[str] = None):
         import torch
         from huggingface_hub import snapshot_download
         from safetensors.torch import load_file
@@ -93,8 +96,26 @@ class MuaalemCTC:
         self.fe = AutoFeatureExtractor.from_pretrained(str(d))
         self.vocab: Dict[str, int] = json.loads((d / "vocab.json").read_text())["phonemes"]
         self.device = device
+        self.inv_vocab: Dict[int, str] = {i: c for c, i in self.vocab.items()}
+        self.cache_dir = Path(cache_dir) if cache_dir else None
+        if self.cache_dir:
+            self.cache_dir.mkdir(parents=True, exist_ok=True)
 
     def __call__(self, wav: np.ndarray) -> np.ndarray:
+        if self.cache_dir is None:
+            return self._run(wav)
+        import hashlib
+        key = hashlib.sha1(np.ascontiguousarray(wav, dtype=np.float32).tobytes()).hexdigest()
+        f = self.cache_dir / f"{key}.npy"
+        if f.exists():
+            return np.load(f)
+        out = self._run(wav)
+        tmp = f.with_suffix(f".{os.getpid()}.tmp.npy")
+        np.save(tmp, out)
+        os.replace(tmp, f)                  # atomic: parallel runs never read a half-written file
+        return out
+
+    def _run(self, wav: np.ndarray) -> np.ndarray:
         import torch
         inp = self.fe(wav, sampling_rate=16000, return_tensors="pt").to(self.device)
         with torch.no_grad():
@@ -111,10 +132,12 @@ HARAKAT_CALIBRATION = (1.2891, 0.5155)
 HARAKAT_REL_TOL = {"teacher": 0.164, "learner": 0.196}
 
 
-def muaalem_aligner(model: str = DEFAULT_MODEL, device: str = "cpu", refine: bool = True) -> CTCAligner:
-    m = MuaalemCTC(model, device)
+def muaalem_aligner(model: str = DEFAULT_MODEL, device: str = "cpu", refine: bool = True,
+                    cache_dir: Optional[str] = None) -> CTCAligner:
+    m = MuaalemCTC(model, device, cache_dir)
     pm = {k: [m.vocab[c] for c in v] for k, v in PHONE_MAP.items()}
     al = CTCAligner(m, pm, blank=0, frame_shift=None, expand=_expander(m.vocab), refine=refine)
     al.harakat_calibration = HARAKAT_CALIBRATION
     al.harakat_rel_tol = HARAKAT_REL_TOL
+    al.inv_vocab = m.inv_vocab           # for the phoneme-mismatch detector (phonemes.py)
     return al

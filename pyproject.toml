@@ -13,6 +13,7 @@ dependencies = ["numpy", "scipy", "soundfile", "librosa", "praat-parselmouth"]
 [project.optional-dependencies]
 ctc = ["torch", "torchaudio", "transformers"]
 qdat = ["pyarrow"]
+phonemes = ["quran-transcript>=0.10.0"]
 dev = ["pytest"]
 
 [project.scripts]
