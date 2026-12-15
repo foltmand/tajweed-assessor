@@ -61,6 +61,8 @@ def test_norms_round_trip_keeps_verdicts_and_confidence():
     for x in (0.2, 0.5, 0.9, 2.0):
         a, b = nm.decide("seconds", "madd_munfasil", x, "both", "", U0), back.decide("seconds", "madd_munfasil", x, "both", "", U0)
         assert a.status == b.status and abs(a.z - b.z) < 1e-3     # the table is stored rounded
+    # ... so a table read back from its file is the one to judge with: saving it again changes nothing
+    assert N.Norms.from_dict(back.to_dict()).to_dict() == back.to_dict()
     assert back.p_error("madd_munfasil", "too_short", -3.0) == pytest.approx(0.5)
     assert back.p_error("madd_munfasil", "too_long", 3.0) is None
     assert back.p_error("shaddah", "not_geminated", -3.0) is None

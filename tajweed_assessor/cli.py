@@ -232,6 +232,7 @@ def main(argv=None):
                 print(H.format_result(H.judge(meas, asr_for, mode, set(held), eval_ay, ref, routes=rts, abstain=ab), label))
     elif a.cmd == "zero-flags":
         from .assess import Assessor
+        from .norms import Norms
         from .phonemes import PhonemeDetector
         from .reference import local_recordings
         from .validation import zero_flags as Z
@@ -253,7 +254,9 @@ def main(argv=None):
         def asr_for(mode, norms, route):
             return Assessor(al, mode=mode, phonemes=ph, norms=norms, route=route, abstain=None)
         rts = Z.routes(recs, tune)
-        nm = Z.fit_norms(recs, tune, tune_ay, rts)
+        # judged with the norms as the file holds them (pool values are rounded when saved, and a
+        # length that equals a pool percentile falls on one side or the other of the unsure line)
+        nm = Norms.from_dict(Z.fit_norms(recs, tune, tune_ay, rts).to_dict())
         route = None if a.route == "detected" else a.route
         print(f"norms from {len(tune)} reciters, {nm.meta.get('n_recordings')} recordings, {len(nm.pools)} pools; "
               f"Z {nm.z_flag}, margin {nm.kappa}")
