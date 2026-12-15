@@ -235,8 +235,10 @@ class SpeakerNorm:
 
 
 def speaker_norm(y, sr, segments, phones, max_formant: float = 5000.0,
-                 calibration: Tuple[float, float] = (1.0, 1.0)) -> SpeakerNorm:
-    unit = harakah_unit(segments, phones)
+                 calibration: Tuple[float, float] = (1.0, 1.0), unit: Optional[float] = None) -> SpeakerNorm:
+    """``unit``: seconds per harakah to use instead of this recording's own estimate (e.g. the
+    median over a whole session of the same reciter, which is steadier on short ayat)."""
+    unit = unit or harakah_unit(segments, phones)
     by_q: Dict[str, List[float]] = {}
     for k, s in enumerate(segments):
         p = phones[s.phone_index]

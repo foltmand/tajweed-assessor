@@ -94,9 +94,10 @@ class Report:
 
 
 def measure_all(an: Analysis, y: np.ndarray, sr: int, segments: List[Segment], max_formant: float = 5000.0,
-                calibration: Optional[Tuple[float, float]] = None):
-    """calibration: (a, b) duration->harakat mapping fitted for the aligner (default identity)."""
-    norm = speaker_norm(y, sr, segments, an.phones, max_formant, calibration or (1.0, 1.0))
+                calibration: Optional[Tuple[float, float]] = None, unit: Optional[float] = None):
+    """calibration: (a, b) duration->harakat mapping fitted for the aligner (default identity).
+    unit: seconds per harakah to use instead of the recording's own estimate."""
+    norm = speaker_norm(y, sr, segments, an.phones, max_formant, calibration or (1.0, 1.0), unit)
     out = {}
     for inst in an.instances:
         out[inst.key(an.utterance.surah, an.utterance.ayah)] = measure_instance(
@@ -181,9 +182,11 @@ class Assessor:
             return self.aligner(an, y, sr)
         return self.aligner.align(y, sr, an.phones)
 
-    def measure(self, wav, surah: int, ayah: int, sr: int = 16000, pause_after: Sequence[int] = ()) -> "Measurement":
+    def measure(self, wav, surah: int, ayah: int, sr: int = 16000, pause_after: Sequence[int] = (),
+                harakah_unit: Optional[float] = None) -> "Measurement":
         """Everything that does not depend on the mode or the reference: span check and crop,
-        alignment, pauses, acoustic measures and the heard phonetic script."""
+        alignment, pauses, acoustic measures and the heard phonetic script.
+        ``harakah_unit``: the reader's seconds per harakah over a session (see session_unit)."""
         wav_path = wav if isinstance(wav, (str, bytes)) or hasattr(wav, "__fspath__") else None
         y = load_audio(wav, sr) if wav_path is not None else np.asarray(wav, dtype=np.float32)
         an = self.analysis(surah, ayah, pause_after)
@@ -219,7 +222,8 @@ class Assessor:
                 notes.append("stopped after " + ", ".join(f"«{words[w]}»" for w in pauses)
                              + ": judged in waqf/ibtida form")
         an = self._routed(an)
-        norm, measured = measure_all(an, y, sr, segs, self.max_formant, getattr(self.aligner, "harakat_calibration", None))
+        norm, measured = measure_all(an, y, sr, segs, self.max_formant, getattr(self.aligner, "harakat_calibration", None),
+                                     harakah_unit)
         heard = None
         if self.phonemes is not None and getattr(self.aligner, "last_emission", None) is not None and inv is not None:
             heard = self.phonemes.heard(self.aligner.last_emission, inv, getattr(self.aligner, "blank", 0))
