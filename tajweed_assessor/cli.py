@@ -10,6 +10,9 @@
   tajweed tune-phonemes --audio data/reciters --aligner muaalem --ayat 1:1-7,2:1-5
   tajweed export-labeling --audio rec_dir --aligner ... --out labeling/
   tajweed kappa --key labeling/PRIVATE_key.csv --teacher A=a.csv --teacher B=b.csv [--system s.csv]
+  tajweed heldout --audio data/reciters --aligner muaalem --out abstain.json
+  tajweed export-gold --audio data/reciters --aligner muaalem --out gold/ --n 200
+  tajweed boundary-error --gold gold/ --pred gold/_aligner/
 """
 from __future__ import annotations
 
@@ -48,6 +51,18 @@ def _detector_args(p):
     p.add_argument("--phonemes-strict", action="store_true",
                    help="phonemes detector accepts only the default length (as the app server does), not every route-permitted one")
     p.add_argument("--cache", help="folder for cached model outputs (one model pass per recording)")
+    p.add_argument("--route", default="shatibiyyah", help="shatibiyyah (default) or qasr_munfasil")
+    p.add_argument("--abstain", default="default",
+                   help="abstain table (JSON), 'default' for the bundled one, or 'none' to flag every finding")
+
+
+def _abstain(spec):
+    if spec == "none":
+        return None
+    if spec == "default":
+        return "default"
+    from .abstain import Abstain
+    return Abstain.load(spec)
 
 
 def _ayat(spec: str):
@@ -86,6 +101,19 @@ def main(argv=None):
     _detector_args(p)
     p = sub.add_parser("tune-phonemes"); p.add_argument("--audio", required=True); p.add_argument("--aligner", required=True)
     p.add_argument("--ayat", default="1:1-7,2:1-5", help="tuning ayat only"); p.add_argument("--cache")
+    p = sub.add_parser("heldout", help="zero-false-flag test on reciters never used for tuning")
+    p.add_argument("--audio", required=True); p.add_argument("--aligner", required=True); p.add_argument("--cache")
+    p.add_argument("--tune-ayat", default="1:1-7,2:1-5"); p.add_argument("--eval-ayat", default="5:109,112:1-4,113:1-5,114:1-6")
+    p.add_argument("--fixed-tuning", default=",".join([
+        "Husary_128kbps", "Minshawy_Murattal_128kbps", "Alafasy_128kbps", "Abdul_Basit_Murattal_192kbps",
+        "Muhammad_Ayyoub_128kbps", "Ayman_Sowaid_64kbps", "Hudhaify_128kbps", "Abdullah_Basfar_192kbps"]),
+        help="reciters always in the tuning set (the 8 used since round 1)")
+    p.add_argument("--n-extra", type=int, default=9); p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--out", help="write the fitted abstain table here")
+    p = sub.add_parser("export-gold", help="TextGrids for hand-correcting phone boundaries")
+    p.add_argument("--audio", required=True); p.add_argument("--aligner", required=True)
+    p.add_argument("--out", required=True); p.add_argument("--n", type=int, default=200); p.add_argument("--seed", type=int, default=0)
+    p = sub.add_parser("boundary-error"); p.add_argument("--gold", required=True); p.add_argument("--pred", required=True)
     p = sub.add_parser("export-labeling"); p.add_argument("--audio", required=True); p.add_argument("--aligner", required=True)
     p.add_argument("--out", required=True); p.add_argument("--per-rule", type=int, default=60); p.add_argument("--seed", type=int)
     sub.add_parser("kappa", add_help=False)
@@ -138,11 +166,8 @@ def main(argv=None):
         from .scoring import Reference
         ph, dets = _phonemes(a)
         rep = Assessor(_aligner(a.aligner, a.cache), Reference.load(a.reference), a.mode, max_formant=a.max_formant,
-                       phonemes=ph, detectors=dets).assess(a.audio, a.surah, a.ayah)
+                       phonemes=ph, detectors=dets, abstain=_abstain(a.abstain), route=a.route).assess(a.audio, a.surah, a.ayah)
         print(rep.to_json() if a.json else rep.summary())
-        if a.aligner.startswith("muaalem"):
-            from .align.muaalem import AI_ADVISORY_NOTICE
-            print("\n" + AI_ADVISORY_NOTICE, file=sys.stderr if a.json else sys.stdout)
     elif a.cmd == "false-flags":
         from .reference import local_recordings
         from .scoring import Reference
@@ -155,6 +180,49 @@ def main(argv=None):
         res = false_flags.run(recs, _aligner(a.aligner, a.cache), Reference.load(a.reference),
                               phonemes=ph, detectors=dets)
         print(false_flags.format_results(res))
+    elif a.cmd == "heldout":
+        from .assess import Assessor
+        from .phonemes import PhonemeDetector
+        from .reference import local_recordings
+        from .validation import heldout as H
+        al = _aligner(a.aligner, a.cache)
+        ph = PhonemeDetector()
+        tune_ay, eval_ay = set(_ayat(a.tune_ayat)), set(_ayat(a.eval_ayat))
+        recs = [r for r in local_recordings(a.audio) if (r[1], r[2]) in tune_ay | eval_ay]
+        meas = H.measure_recordings(recs, Assessor(al, phonemes=ph, abstain=None),
+                                    on_error=lambda *x: print("  FAIL", *x))
+        reciters = sorted({r for r, *_ in meas})
+        tune, held = H.split_reciters(reciters, a.fixed_tuning.split(","), a.n_extra, a.seed)
+        routes = {r: H.route_of(meas, r, tune_ay) for r in reciters}
+        print(f"tuning reciters ({len(tune)}): {', '.join(tune)}\nheld-out ({len(held)}): {', '.join(held)}")
+        print("qasr al-munfasil (from tuning ayat):", ", ".join(r for r in reciters if routes[r] != "shatibiyyah") or "none")
+
+        def asr_for(mode, ref, route, abst):
+            return Assessor(al, ref, mode, phonemes=ph, abstain=abst, route=route)
+        ab, _ = H.fit_abstain(meas, asr_for, set(tune), tune_ay, routes)
+        if a.out:
+            ab.save(a.out)
+        ref = H.build_reference(meas, set(tune), eval_ay)
+        for mode in ("learner", "teacher"):
+            for label, rts in (("route-aware", routes), ("Shatibiyyah for all", None)):
+                print(H.format_result(H.judge(meas, asr_for, mode, set(held), eval_ay, ref, routes=rts, abstain=ab), label))
+    elif a.cmd == "export-gold":
+        from .acoustics import load_audio
+        from .assess import Assessor
+        from .reference import local_recordings
+        from .validation.boundaries import export_gold
+        asr = Assessor(_aligner(a.aligner), abstain=None)
+
+        def items():
+            for rec, s, ay, path in local_recordings(a.audio):
+                ms = asr.measure(str(path), s, ay)
+                if ms.status == "ok":
+                    y = load_audio(path)[int(ms.offset * 16000):]
+                    yield f"{rec}/{path.stem}", y, 16000, ms.an, ms.segs
+        print(f"{export_gold(items(), a.out, a.n, a.seed)} recordings written to {a.out}")
+    elif a.cmd == "boundary-error":
+        from .validation.boundaries import boundary_error
+        print(boundary_error(a.gold, a.pred).format())
     elif a.cmd == "qdat":
         from .assess import Assessor
         from .scoring import Reference

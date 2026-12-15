@@ -65,10 +65,18 @@ def register(rule: Rule) -> Rule:
 
 
 # ------------------------------------------------------------- phone helpers
+def _paused_between(ph: Sequence[Phone], a: int, b: int) -> bool:
+    """True if the reciter stops between phones a < b (a mid-ayah pause after a's word):
+    no rule links two words across a stop."""
+    return ph[a].word != ph[b].word and "pause_word" in ph[a].tags
+
+
 def nxt(ph: Sequence[Phone], i: int, skip_deleted: bool = True) -> Optional[int]:
     j = i + 1
     while j < len(ph) and skip_deleted and ph[j].deleted:
         j += 1
+    if j < len(ph) and _paused_between(ph, i, j):
+        return None
     return j if j < len(ph) else None
 
 
@@ -76,6 +84,8 @@ def prv(ph: Sequence[Phone], i: int, skip_deleted: bool = True) -> Optional[int]
     j = i - 1
     while j >= 0 and skip_deleted and ph[j].deleted:
         j -= 1
+    if j >= 0 and _paused_between(ph, j, i):
+        return None
     return j if j >= 0 else None
 
 

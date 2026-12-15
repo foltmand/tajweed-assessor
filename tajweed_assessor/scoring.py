@@ -76,6 +76,10 @@ class Finding:
     z: Optional[float]
     calibrated: bool
     reported: bool             # False when the mode does not report this lahn class
+    # how far past the acceptance boundary the value lies (0 = on it), in units of the
+    # measure's spread (or relative length for calibrated madd); None when uncalibrated.
+    # abstain.py compares it with what certified reciters produce to decide flag vs unsure.
+    excursion: Optional[float] = None
 
 
 def _robust(vals: Sequence[float], floor: float):
@@ -128,6 +132,7 @@ def score_instance(inst: RuleInstance, measured: Dict[str, float], ref: Optional
         options = inst.expected.get("harakat") if measure in ("harakat", "nasal_harakat") else None
         calibrated = len(vals) >= mode.min_reciters
         failure = None
+        excursion = None
         z = med = lo = hi = None
         if calibrated:
             med, spread, lo, hi, _ = _robust(vals, floor)
@@ -135,13 +140,17 @@ def score_instance(inst: RuleInstance, measured: Dict[str, float], ref: Optional
             if options and len(options) > 1 and measure == "harakat":
                 if not _harakat_variant_ok(x, vals, options, mode, floor):
                     failure = "too_short" if x < med else "too_long"
+                    rel = min(abs(x - o) / o for o in options)
+                    excursion = rel - (mode.harakat_rel_tol or 0.0)
             else:
                 lo_ok = x >= lo - mode.range_margin * spread
                 hi_ok = x <= hi + mode.range_margin * spread
                 if direction in ("low", "both") and z < -mode.z and not lo_ok:
                     failure = fail.split("|")[0]
+                    excursion = min(-z - mode.z, (lo - mode.range_margin * spread - x) / spread)
                 elif direction in ("high", "both") and z > mode.z and not hi_ok:
                     failure = fail.split("|")[-1]
+                    excursion = min(z - mode.z, (x - hi - mode.range_margin * spread) / spread)
                 if measure == "gop" and failure and mode.gop_needs_competitor and x >= mode.gop_min:
                     # being less confident than the reciters is not a substitution: a wrong
                     # phone needs a competing phone to out-score the expected one
@@ -167,7 +176,8 @@ def score_instance(inst: RuleInstance, measured: Dict[str, float], ref: Optional
         if lahn is None:
             continue
         findings.append(Finding(inst.rule_id, failure, lahn, measure, float(x), med, lo, hi, len(vals), z,
-                                calibrated, lahn in mode.report))
+                                calibrated, lahn in mode.report,
+                                None if excursion is None else max(0.0, float(excursion))))
     return findings
 
 

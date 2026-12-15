@@ -57,6 +57,16 @@ MADD_LENGTHS = {
     "ghunnah": [2],
 }
 
+# Opt-in routes beyond the Shatibiyyah (``Assessor(route=...)``).  The default stays the
+# Shatibiyyah, so qasr al-munfasil is flagged unless the teacher selects a route that has it.
+# "qasr_munfasil": Hafs by Tayyibah routes that shorten the separated madd (e.g. tariq al-Fil
+# ʿan ʿAmr ibn al-Sabbah; al-Nashr 1/321ff), common among Gulf imams.  Each value is added
+# to the permitted lengths.
+ROUTE_LENGTHS: Dict[str, Dict[str, List[int]]] = {
+    "shatibiyyah": {},
+    "qasr_munfasil": {"madd_munfasil": [2], "madd_silah_kubra": [2]},
+}
+
 VARIANTS: List[RouteVariant] = [
     RouteVariant("farq_tashil", "Hamza of question before the article's wasl hamza: ibdal with "
                  "madd lazim (6) or tashil", [(10, 51, None), (10, 91, None), (6, 143, None),

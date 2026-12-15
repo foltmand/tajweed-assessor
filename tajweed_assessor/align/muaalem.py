@@ -25,16 +25,6 @@ from ..text.phonemizer import Phone
 
 DEFAULT_MODEL = "obadx/muaalem-model-v3_2"
 
-# The Quran Muaalem License (QML) v1 requires this notice to be shown to end users of any
-# application that uses the model.  Show it wherever results reach a user.
-AI_ADVISORY_NOTICE = (
-    "This Quranic Teacher is an artificial-intelligence model that may make mistakes. It is intended "
-    "for assistance only and must not be relied upon. It is not a replacement for a proficient, "
-    "authorized teacher, because the Quran is only received through oral transmission (mushafahah).\n"
-    "هذا المعلّم القرآني نموذج ذكاء اصطناعي قد يخطئ؛ فهو للإعانة فقط ولا يُعتمد عليه، وليس بديلاً عن "
-    "معلّمٍ مُتقِنٍ مُجاز؛ لأنّ القرآن لا يُؤخذ إلا بالمشافهة."
-)
-
 # this module's phone symbols -> Quran phonetic script characters
 PHONE_MAP: Dict[str, str] = {
     "ʔ": "ء", "b": "ب", "t": "ت", "θ": "ث", "ʒ": "ج", "ħ": "ح", "x": "خ", "d": "د", "ð": "ذ",
@@ -102,10 +92,17 @@ class MuaalemCTC:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
 
     def __call__(self, wav: np.ndarray) -> np.ndarray:
-        if self.cache_dir is None:
-            return self._run(wav)
         import hashlib
         key = hashlib.sha1(np.ascontiguousarray(wav, dtype=np.float32).tobytes()).hexdigest()
+        if getattr(self, "_memo", (None,))[0] == key:      # re-alignment of the same audio (pauses)
+            return self._memo[1]
+        out = self._cached(wav, key)
+        self._memo = (key, out)
+        return out
+
+    def _cached(self, wav: np.ndarray, key: str) -> np.ndarray:
+        if self.cache_dir is None:
+            return self._run(wav)
         f = self.cache_dir / f"{key}.npy"
         if f.exists():
             return np.load(f)

@@ -9,8 +9,11 @@ import numpy as np
 
 from .acoustics import load_audio, measure_instance, speaker_norm
 from .align import Segment
+from . import gate as gate_mod
+from .abstain import Abstain, group_of
 from .config import Mode, get_mode
 from .rules import REGISTRY, Analysis, analyse
+from .rules.variants import ROUTE_LENGTHS
 from .scoring import Finding, Reference, score_instance
 from .text.loader import load_quran
 from .text.phonemizer import phonemize
@@ -44,6 +47,14 @@ class LahnError:
     detector: str = "acoustic"
     heard: Optional[str] = None          # phonemes detector: heard / expected phonetic script
     expected_ph: Optional[str] = None
+    # abstain.py: how far past the acceptance boundary, and the conformal confidence that this
+    # is not something certified reciters also do (1 - p-value against their findings)
+    excursion: Optional[float] = None
+    confidence: Optional[float] = None
+    ph_failure: Optional[str] = None     # phonemes detector's own failure, count and excursion
+    ph_len: Optional[float] = None
+    ph_excursion: Optional[float] = None
+    ph_group: Optional[str] = None
 
 
 @dataclass
@@ -56,19 +67,29 @@ class Report:
     errors: List[LahnError]
     unscored: List[str] = field(default_factory=list)       # instance keys with no measurement
     consistency: List[str] = field(default_factory=list)    # cross-instance notes (khafi)
+    # findings a human should check: unusual, but certified reciters produce values as unusual
+    unsure: List[LahnError] = field(default_factory=list)
+    # "ok", or "unassessable" when the model cannot follow the recording (see gate.py)
+    status: str = "ok"
+    notes: List[str] = field(default_factory=list)          # crop, pauses, route
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, indent=1)
 
     def summary(self) -> str:
-        lines = [f"{self.surah}:{self.ayah} [{self.mode}] {len(self.errors)} error(s)"]
+        if self.status != "ok":
+            return f"{self.surah}:{self.ayah} [{self.mode}] {self.status}: " + "; ".join(self.notes)
+        lines = [f"{self.surah}:{self.ayah} [{self.mode}] {len(self.errors)} error(s), {len(self.unsure)} unsure"]
         for e in self.errors:
             tag = "" if e.detector == "acoustic" else f" [{e.detector}]"
             lines.append(f"  {e.lahn:5s} {e.rule_en} ({e.failure}){tag} word {e.word_index + 1} «{e.word}» "
                          f"@ {e.start:.2f}-{e.end:.2f}s  {e.measure}={e.value:.2f}"
                          + (f" ref {e.ref_median:.2f} [{e.ref_range[0]:.2f},{e.ref_range[1]:.2f}] n={e.n_reciters}"
                             if e.ref_median is not None else " (uncalibrated)"))
-        lines += [f"  note: {c}" for c in self.consistency]
+        for e in self.unsure:
+            lines.append(f"  unsure {e.rule_en} ({e.failure}) word {e.word_index + 1} «{e.word}» "
+                         f"{e.measure}={e.value:.2f} confidence={e.confidence if e.confidence is None else round(e.confidence, 2)}")
+        lines += [f"  note: {c}" for c in self.consistency + self.notes]
         return "\n".join(lines)
 
 
@@ -120,7 +141,8 @@ class Assessor:
     def __init__(self, aligner, reference: Optional[Reference] = None, mode="learner",
                  quran=None, max_formant: float = 5000.0, phonemes=None,
                  detectors: Sequence[str] = ("acoustic", "phonemes"),
-                 policy: Optional[Dict[str, str]] = None):
+                 policy: Optional[Dict[str, str]] = None, abstain="default", route: str = "shatibiyyah",
+                 gate: bool = True, detect_pauses: bool = True):
         self.aligner = aligner
         self.policy = dict(RULE_POLICY if policy is None else policy)
         self.phonemes = phonemes
@@ -132,9 +154,25 @@ class Assessor:
             self.mode = get_mode(self.mode, harakat_rel_tol=tol[self.mode.name])
         self.quran = quran or load_quran()
         self.max_formant = max_formant   # 5000 for adult male voices, 5500 for female/child
+        # abstain: Abstain table, None (flag every finding, as before) or "default" (bundled table)
+        self.abstain: Optional[Abstain] = Abstain.load() if abstain == "default" else abstain
+        if route not in ROUTE_LENGTHS:
+            raise ValueError(f"route must be one of {sorted(ROUTE_LENGTHS)}")
+        self.route = route
+        self.gate = gate                 # crop extra speech, refuse recordings the model cannot follow
+        self.detect_pauses = detect_pauses
 
     def analysis(self, surah: int, ayah: int, pause_after: Sequence[int] = ()) -> Analysis:
         return analyse(phonemize(self.quran[(surah, ayah)].text, surah, ayah, pause_after=pause_after))
+
+    def _routed(self, an: Analysis) -> Analysis:
+        extra = ROUTE_LENGTHS[self.route]
+        if extra:
+            for inst in an.instances:
+                if inst.rule_id in extra and "harakat" in inst.expected:
+                    inst.expected = dict(inst.expected,
+                                         harakat=sorted(set(inst.expected["harakat"]) | set(extra[inst.rule_id])))
+        return an
 
     def align(self, an: Analysis, y, sr, wav_path=None) -> List[Segment]:
         if hasattr(self.aligner, "acoustic_model"):           # MFA works from files
@@ -143,13 +181,61 @@ class Assessor:
             return self.aligner(an, y, sr)
         return self.aligner.align(y, sr, an.phones)
 
-    def assess(self, wav, surah: int, ayah: int, sr: int = 16000, pause_after: Sequence[int] = (),
-               exclude_reciter: Optional[str] = None) -> Report:
+    def measure(self, wav, surah: int, ayah: int, sr: int = 16000, pause_after: Sequence[int] = ()) -> "Measurement":
+        """Everything that does not depend on the mode or the reference: span check and crop,
+        alignment, pauses, acoustic measures and the heard phonetic script."""
         wav_path = wav if isinstance(wav, (str, bytes)) or hasattr(wav, "__fspath__") else None
         y = load_audio(wav, sr) if wav_path is not None else np.asarray(wav, dtype=np.float32)
         an = self.analysis(surah, ayah, pause_after)
         segs = self.align(an, y, sr, wav_path)
+        notes: List[str] = []
+        offset = 0.0
+        em = getattr(self.aligner, "last_emission", None)
+        inv = getattr(self.aligner, "inv_vocab", None)
+        span = None
+        if self.gate and em is not None and inv is not None:
+            exp = gate_mod.expected_script(an)
+            if exp:
+                dur = len(y) / sr
+                span = gate_mod.locate_span(em, inv, exp, dur, getattr(self.aligner, "blank", 0))
+                if not span.assessable:
+                    return Measurement(surah, ayah, an, segs, None, {}, None, span, [], 0.0, "unassessable",
+                                       [f"the model could not follow this recording (heard script differs from "
+                                        f"the ayah by {span.cer:.0%}); nothing was judged"])
+                if gate_mod.needs_crop(span, dur):
+                    t0, t1 = gate_mod.crop_bounds(span, dur)
+                    y = y[int(t0 * sr):int(t1 * sr)]
+                    offset, wav_path = t0, None
+                    segs = self.align(an, y, sr)
+                    notes.append(f"judged only {t0:.2f}-{t1:.2f}s: extra speech before/after the ayah was cut off")
+        pauses: List[int] = []
+        if self.detect_pauses:
+            last = max((p.word for p in an.phones if not p.deleted), default=0)
+            pauses = [w for w in gate_mod.word_pauses(y, sr, segs, an.phones) if w < last and w not in pause_after]
+            if pauses:
+                an = self.analysis(surah, ayah, sorted(set(pause_after) | set(pauses)))
+                segs = self.align(an, y, sr, wav_path)
+                words = an.utterance.words
+                notes.append("stopped after " + ", ".join(f"«{words[w]}»" for w in pauses)
+                             + ": judged in waqf/ibtida form")
+        an = self._routed(an)
         norm, measured = measure_all(an, y, sr, segs, self.max_formant, getattr(self.aligner, "harakat_calibration", None))
+        heard = None
+        if self.phonemes is not None and getattr(self.aligner, "last_emission", None) is not None and inv is not None:
+            heard = self.phonemes.heard(self.aligner.last_emission, inv, getattr(self.aligner, "blank", 0))
+        return Measurement(surah, ayah, an, segs, norm, measured, heard, span, pauses, offset, "ok", notes,
+                           getattr(self.aligner, "last_emission", None), len(y) / sr)
+
+    def assess(self, wav, surah: int, ayah: int, sr: int = 16000, pause_after: Sequence[int] = (),
+               exclude_reciter: Optional[str] = None) -> Report:
+        return self.judge(self.measure(wav, surah, ayah, sr, pause_after), exclude_reciter)
+
+    def judge(self, ms: "Measurement", exclude_reciter: Optional[str] = None) -> Report:
+        surah, ayah, an, segs = ms.surah, ms.ayah, ms.an, ms.segs
+        if ms.status != "ok":
+            return Report(surah, ayah, self.mode.name, an.utterance.text, float("nan"), [], [], [], [],
+                          ms.status, list(ms.notes))
+        measured = ms.measured
         pos = {sg.phone_index: sg for sg in segs}
         words = an.utterance.words
         errors: List[LahnError] = []
@@ -172,23 +258,66 @@ class Assessor:
                     words[inst.word] if inst.word < len(words) else "", inst.char, p0.letter,
                     sgs[0].start if sgs else float("nan"), sgs[-1].end if sgs else float("nan"),
                     f.measure, f.value, f.ref_median, [f.ref_min, f.ref_max] if f.ref_min is not None else None,
-                    f.n_ref, f.z, f.calibrated, inst.variant_id))
+                    f.n_ref, f.z, f.calibrated, inst.variant_id, excursion=f.excursion))
         if "acoustic" not in self.detectors:
             errors = []
         if self.phonemes is not None and "phonemes" in self.detectors:
-            errors = self._merge_phonemes(an, segs, errors, surah, ayah, len(y) / sr)
+            errors = self._merge_phonemes(an, segs, errors, surah, ayah, ms.duration,
+                                          heard=ms.heard, emission=ms.emission)
+        for e in errors:
+            e.start += ms.offset
+            e.end += ms.offset
         notes = _consistency(an, measured) if "khafi" in self.mode.report else []
         errors.sort(key=lambda e: (e.start, e.lahn))
-        return Report(surah, ayah, self.mode.name, an.utterance.text, norm.unit, errors, unscored, notes)
+        unsure: List[LahnError] = []
+        if self.abstain is not None:
+            keep = []
+            for e in errors:
+                verdict = self._verdict(e)
+                (keep if verdict == "flag" else unsure).append(e)
+            errors = keep
+        return Report(surah, ayah, self.mode.name, an.utterance.text, ms.norm.unit, errors, unscored, notes,
+                      unsure, "ok", list(ms.notes))
 
+    def _verdict(self, e: LahnError) -> str:
+        """flag | unsure.  A finding both detectors report is flagged if either is confident."""
+        mode = self.mode.name
+        verdicts = []
+        if e.detector in ("acoustic", "both"):
+            verdicts.append(self.abstain.decide(mode, group_of("acoustic", e.measure), e.excursion))
+        if e.detector in ("phonemes", "both"):
+            verdicts.append(self.abstain.decide(mode, e.ph_group or group_of("phonemes", "phonemes", e.rule_id,
+                                                                             e.ph_failure or e.failure),
+                                                e.ph_excursion))
+        e.confidence = max(c for _, c in verdicts)
+        return "flag" if any(v == "flag" for v, _ in verdicts) else "unsure"
+
+    def _ph_excursion(self, f):
+        """(excursion, abstain group) of a phonemes finding: relative distance of a heard count
+        from the permitted range, log10 of the plain-noon share over its limit, or 1.0 for a
+        heard / missing symbol."""
+        if f.error_type == "posterior":
+            lim = getattr(self.phonemes, "ikhfa_max", {}).get(self.mode.name) or 1e-5
+            return float(np.log10(max(f.heard_len, 1e-12) / lim)), "phonemes:plain_noon_share"
+        grp = group_of("phonemes", "phoneme_count" if f.heard_len is not None else "phonemes", f.rule_id, f.failure)
+        if f.heard_len is None or not f.permitted:
+            return 1.0, grp
+        lo, hi = min(f.permitted), max(f.permitted)
+        if f.heard_len < lo:
+            return (lo - f.heard_len) / lo, grp
+        if f.heard_len > hi:
+            return (f.heard_len - hi) / hi, grp
+        return 0.0, grp
 
     def _merge_phonemes(self, an: Analysis, segs: List[Segment], errors: List[LahnError],
-                        surah: int, ayah: int, duration: float = 0.0) -> List[LahnError]:
-        em = getattr(self.aligner, "last_emission", None)
+                        surah: int, ayah: int, duration: float = 0.0, heard: Optional[str] = None,
+                        emission=None) -> List[LahnError]:
+        em = getattr(self.aligner, "last_emission", None) if emission is None else emission
         inv = getattr(self.aligner, "inv_vocab", None)
-        if em is None or inv is None:
-            raise RuntimeError("the phonemes detector needs a CTC aligner with a vocabulary (--aligner muaalem)")
-        heard = self.phonemes.heard(em, inv, getattr(self.aligner, "blank", 0))
+        if heard is None:
+            if em is None or inv is None:
+                raise RuntimeError("the phonemes detector needs a CTC aligner with a vocabulary (--aligner muaalem)")
+            heard = self.phonemes.heard(em, inv, getattr(self.aligner, "blank", 0))
         pos = {sg.phone_index: sg for sg in segs}
         words = an.utterance.words
         found = self.phonemes.judge(an, heard, self.mode.name)
@@ -207,6 +336,8 @@ class Assessor:
             if e is not None:
                 e.detector = "both"
                 e.heard, e.expected_ph = f.heard_ph, f.expected_ph
+                e.ph_failure, e.ph_len = f.failure, f.heard_len
+                e.ph_excursion, e.ph_group = self._ph_excursion(f)
                 if f.lahn == "jali":
                     e.lahn = "jali"
                 continue
@@ -223,23 +354,42 @@ class Assessor:
                  "phoneme_count" if f.heard_len is not None else "phonemes"),
                 f.heard_len if f.heard_len is not None else float("nan"), None,
                 [min(f.permitted), max(f.permitted)] if f.permitted else None, 0, None, False, None,
-                detector="phonemes", heard=f.heard_ph, expected_ph=f.expected_ph)
+                detector="phonemes", heard=f.heard_ph, expected_ph=f.expected_ph,
+                ph_failure=f.failure, ph_len=f.heard_len)
+            e.ph_excursion, e.ph_group = self._ph_excursion(f)
             errors.append(e)
             have[(f.rule_id, f.word)] = e
         return errors
 
 
+@dataclass
+class Measurement:
+    """Output of :meth:`Assessor.measure`: independent of the mode and the reference."""
+    surah: int
+    ayah: int
+    an: Analysis
+    segs: List[Segment]
+    norm: object
+    measured: Dict[str, Dict[str, float]]
+    heard: Optional[str]
+    span: object
+    pauses: List[int]
+    offset: float
+    status: str
+    notes: List[str]
+    emission: Optional[np.ndarray] = None
+    duration: float = 0.0
+
+
 def build_reference(recordings, aligner, quran=None, reference: Optional[Reference] = None,
                     max_formant: float = 5000.0, sr: int = 16000) -> Reference:
-    """recordings: iterable of (reciter_id, surah, ayah, wav_path)."""
+    """recordings: iterable of (reciter_id, surah, ayah, wav_path).  Each recording goes through
+    the same span check, crop and pause handling as a learner's (:meth:`Assessor.measure`)."""
     quran = quran or load_quran()
     ref = reference or Reference()
-    helper = Assessor(aligner, ref, "teacher", quran, max_formant)
+    helper = Assessor(aligner, ref, "teacher", quran, max_formant, abstain=None)
     for reciter, s, a, path in recordings:
-        y = load_audio(path, sr)
-        an = helper.analysis(s, a)
-        segs = helper.align(an, y, sr, path)
-        _, measured = measure_all(an, y, sr, segs, max_formant, getattr(aligner, "harakat_calibration", None))
-        for key, m in measured.items():
+        ms = helper.measure(path, s, a, sr)
+        for key, m in ms.measured.items():
             ref.add(key, reciter, m)
     return ref
