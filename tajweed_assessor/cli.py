@@ -168,6 +168,9 @@ def main(argv=None):
         rep = Assessor(_aligner(a.aligner, a.cache), Reference.load(a.reference), a.mode, max_formant=a.max_formant,
                        phonemes=ph, detectors=dets, abstain=_abstain(a.abstain), route=a.route).assess(a.audio, a.surah, a.ayah)
         print(rep.to_json() if a.json else rep.summary())
+        if a.aligner.startswith("muaalem"):
+            from .align.muaalem import AI_ADVISORY_NOTICE
+            print("\n" + AI_ADVISORY_NOTICE, file=sys.stderr if a.json else sys.stdout)
     elif a.cmd == "false-flags":
         from .reference import local_recordings
         from .scoring import Reference
