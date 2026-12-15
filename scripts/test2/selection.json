@@ -1,0 +1,1413 @@
+{
+ "source": "mp3quran.net API v3 (ayat_timing/reads, reciters, ayat_timing)",
+ "seed": 20261216,
+ "surahs": [
+  1,
+  2,
+  5,
+  112,
+  113,
+  114
+ ],
+ "counts": {
+  "reads": 138,
+  "hafs": 104,
+  "hafs_murattal": 97,
+  "new": 65,
+  "eligible": 65
+ },
+ "test": [
+  {
+   "read": 13,
+   "slug": "zain-ahmad",
+   "server": "https://cdn.mp3quran.net/audio/zain-ahmad/r1/",
+   "name": "Alzain Mohammad Ahmad",
+   "name_ar": "الزين محمد أحمد",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 295,
+   "slug": "khalid-mohammadi",
+   "server": "https://cdn.mp3quran.net/audio/khalid-mohammadi/r1/",
+   "name": "Khalid Mohammadi",
+   "name_ar": "خالد كريم محمدي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 259,
+   "slug": "ahmad-nufais",
+   "server": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/",
+   "name": "Ahmad Al Nufais",
+   "name_ar": "أحمد النفيس",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 229,
+   "slug": "muhammad-khalil",
+   "server": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/",
+   "name": "Mohammad Khalil Al-Qari",
+   "name_ar": "محمد خليل القارئ",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 282,
+   "slug": "abdulaziz-turki",
+   "server": "https://cdn.mp3quran.net/audio/abdulaziz-turki/r1/",
+   "name": "Abdulaziz Alturki",
+   "name_ar": "عبدالعزيز التركي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 69,
+   "slug": "abdulmohsen-obaikan",
+   "server": "https://cdn.mp3quran.net/audio/abdulmohsen-obaikan/r1/",
+   "name": "Abdulmohsin Al-Obaikan",
+   "name_ar": "عبدالمحسن العبيكان",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 299,
+   "slug": "hassan-saleh",
+   "server": "https://cdn.mp3quran.net/audio/hassan-saleh/r1/",
+   "name": "Hasan Saleh",
+   "name_ar": "حسن صالح",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 258,
+   "slug": "abdulrasheed-sufi",
+   "server": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/",
+   "name": "Abdulrasheed Soufi",
+   "name_ar": "عبدالرشيد صوفي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 221,
+   "slug": "raad-kurdi",
+   "server": "https://cdn.mp3quran.net/audio/raad-kurdi/r1/",
+   "name": "Raad Al Kurdi",
+   "name_ar": "رعد محمد الكردي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 39,
+   "slug": "saber-abdulhakam",
+   "server": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/",
+   "name": "Saber Abdulhakm",
+   "name_ar": "صابر عبدالحكم",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 232,
+   "slug": "ibrahim-dosari",
+   "server": "https://cdn.mp3quran.net/audio/ibrahim-dosari/r2/",
+   "name": "Ibrahim Aldosari",
+   "name_ar": "إبراهيم الدوسري",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 265,
+   "slug": "ahmad-deeban",
+   "server": "https://cdn.mp3quran.net/audio/ahmad-deeban/r1/",
+   "name": "Ahmad Deban",
+   "name_ar": "أحمد ديبان",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 3,
+   "slug": "ibrahim-asiri",
+   "server": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/",
+   "name": "Ibrahim Al-Asiri",
+   "name_ar": "إبراهيم العسيري",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 17,
+   "slug": "tawfeeq-sayegh",
+   "server": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/",
+   "name": "Tawfeeq As-Sayegh",
+   "name_ar": "توفيق الصايغ",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 71,
+   "slug": "abdulwadood-haneef",
+   "server": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/",
+   "name": "Abdulwadood Haneef",
+   "name_ar": "عبدالودود حنيف",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 40,
+   "slug": "saleh-sahood",
+   "server": "https://cdn.mp3quran.net/audio/saleh-sahood/r1/",
+   "name": "Saleh Alsahood",
+   "name_ar": "صالح الصاهود",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 294,
+   "slug": "sayed-hashemi",
+   "server": "https://cdn.mp3quran.net/audio/sayed-hashemi/r1/",
+   "name": "Sayed Ahmad Hashemi",
+   "name_ar": "سيد أحمد هاشمي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 236,
+   "slug": "abdulrahman-majed",
+   "server": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/",
+   "name": "Abdulrahman Al-Majed",
+   "name_ar": "عبدالرحمن الماجد",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 22,
+   "slug": "khalid-abdulkafi",
+   "server": "https://cdn.mp3quran.net/audio/khalid-abdulkafi/r1/",
+   "name": "Khalid Abdulkafi",
+   "name_ar": "خالد عبدالكافي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 44,
+   "slug": "salah-hashim",
+   "server": "https://cdn.mp3quran.net/audio/salah-hashim/r1/",
+   "name": "Salah Alhashim",
+   "name_ar": "صلاح الهاشم",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 61,
+   "slug": "abdullah-khayyat",
+   "server": "https://cdn.mp3quran.net/audio/abdullah-khayyat/r1/",
+   "name": "Abdullah Khayyat",
+   "name_ar": "عبدالله خياط",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 340,
+   "slug": "muhammad-burhaji",
+   "server": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/",
+   "name": "Muhammad Burhaji",
+   "name_ar": "محمد برهجي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 6,
+   "slug": "ahmad-hawashi",
+   "server": "https://cdn.mp3quran.net/audio/ahmad-hawashi/r1/",
+   "name": "Ahmad Al-Hawashi",
+   "name_ar": "أحمد الحواشي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 314,
+   "slug": "anas-emadi",
+   "server": "https://cdn.mp3quran.net/audio/anas-emadi/r1/",
+   "name": "Anas Alemadi",
+   "name_ar": "أنس العمادي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 55,
+   "slug": "abdulaziz-ahmad",
+   "server": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/",
+   "name": "Abdul Aziz Al-Ahmad",
+   "name_ar": "عبدالعزيز الأحمد",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 201,
+   "slug": "ahmad-tarabulsi",
+   "server": "https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r2/",
+   "name": "Ahmed Al-trabulsi",
+   "name_ar": "أحمد الطرابلسي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 70,
+   "slug": "abdulhadi-kanakeri",
+   "server": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/",
+   "name": "Abdulhadi Kanakeri",
+   "name_ar": "عبدالهادي أحمد كناكري",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 181,
+   "slug": "jamaan-osaimi",
+   "server": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/",
+   "name": "Jamaan Alosaimi",
+   "name_ar": "جمعان العصيمي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 50,
+   "slug": "abdulbari-muhammad",
+   "server": "https://cdn.mp3quran.net/audio/abdulbari-muhammad/r1/",
+   "name": "Abdulbari Mohammad",
+   "name_ar": "عبدالبارئ محمد",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 20,
+   "slug": "khalid-jalil",
+   "server": "https://cdn.mp3quran.net/audio/khalid-jalil/r1/",
+   "name": "Khalid Al-Jileel",
+   "name_ar": "خالد الجليل",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  }
+ ],
+ "reserve": [
+  {
+   "read": 48,
+   "slug": "adel-rayyan",
+   "server": "https://cdn.mp3quran.net/audio/adel-rayyan/r1/",
+   "name": "Adel Ryyan",
+   "name_ar": "عادل ريان",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 88,
+   "slug": "neama-hassan",
+   "server": "https://cdn.mp3quran.net/audio/neama-hassan/r1/",
+   "name": "Neamah Al-Hassan",
+   "name_ar": "نعمة الحسان",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 10905,
+   "slug": "hassan-daghriri",
+   "server": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/",
+   "name": "Hassan Aldaghriri",
+   "name_ar": "حسن الدغريري",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 300,
+   "slug": "saleh-shamrani",
+   "server": "https://cdn.mp3quran.net/audio/saleh-shamrani/r1/",
+   "name": "Saleh Alshamrani",
+   "name_ar": "صالح الشمراني",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 113,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 66,
+   "slug": "abdulmohsen-harthi",
+   "server": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/",
+   "name": "Abdulmohsin Al-Harthy",
+   "name_ar": "عبدالمحسن الحارثي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 25,
+   "slug": "dawood-hamza",
+   "server": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/",
+   "name": "Dawood Hamza",
+   "name_ar": "داود حمزة",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 303,
+   "slug": "issa-sanankoua",
+   "server": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/",
+   "name": "Issa Omar Sanankoua",
+   "name_ar": "عيسى عمر سناكو",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 244,
+   "slug": "abdullah-khalaf",
+   "server": "https://cdn.mp3quran.net/audio/abdullah-khalaf/r1/",
+   "name": "Abdullah Al-Khalaf",
+   "name_ar": "عبدالله الخلف",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 78,
+   "slug": "imad-hafez",
+   "server": "https://cdn.mp3quran.net/audio/imad-hafez/r1/",
+   "name": "Emad Hafez",
+   "name_ar": "عماد زهير حافظ",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 8,
+   "slug": "ahmad-saber",
+   "server": "https://cdn.mp3quran.net/audio/ahmad-saber/r1/",
+   "name": "Ahmad Saber",
+   "name_ar": "أحمد صابر",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 58,
+   "slug": "abdullah-buaijan",
+   "server": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/",
+   "name": "Abdullah Albuajan",
+   "name_ar": "عبدالله البعيجان",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 72,
+   "slug": "abdulwali-arkani",
+   "server": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/",
+   "name": "Abdulwali Al-Arkani",
+   "name_ar": "عبدالولي الأركاني",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 198,
+   "slug": "muhammad-shareef",
+   "server": "https://cdn.mp3quran.net/audio/muhammad-shareef/r1/",
+   "name": "Mohammad Rashad Alshareef",
+   "name_ar": "محمد رشاد الشريف",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 56,
+   "slug": "abdulaziz-zahrani",
+   "server": "https://cdn.mp3quran.net/audio/abdulaziz-zahrani/r1/",
+   "name": "Abdulaziz Az-Zahrani",
+   "name_ar": "عبدالعزيز الزهراني",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 139,
+   "slug": "majed-zamil",
+   "server": "https://cdn.mp3quran.net/audio/majed-zamil/r1/",
+   "name": "Majed Al-Zamil",
+   "name_ar": "ماجد الزامل",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 110,
+   "slug": "muhammad-shah",
+   "server": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/",
+   "name": "Mohammad Saleh Alim Shah",
+   "name_ar": "محمد صالح عالم شاه",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 250,
+   "slug": "muhammad-bukhait",
+   "server": "https://cdn.mp3quran.net/audio/muhammad-bukhait/r1/",
+   "name": "Mohammad Albukheet",
+   "name_ar": "محمد البخيت",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 225,
+   "slug": "abdulrahman-oosi",
+   "server": "https://cdn.mp3quran.net/audio/abdulrahman-oosi/r1/",
+   "name": "Abdulrahman Aloosi",
+   "name_ar": "عبدالرحمن العوسي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 203,
+   "slug": "ahmad-amer",
+   "server": "https://cdn.mp3quran.net/audio/ahmad-amer/r1/",
+   "name": "Ahmed Amer",
+   "name_ar": "أحمد عامر",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 12,
+   "slug": "idrees-abkar",
+   "server": "https://cdn.mp3quran.net/audio/idrees-abkar/r1/",
+   "name": "Idrees Abkr",
+   "name_ar": "إدريس أبكر",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 49,
+   "slug": "abdulbari-thubaiti",
+   "server": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/",
+   "name": "Abdelbari Al-Toubayti",
+   "name_ar": "عبدالبارئ الثبيتي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 217,
+   "slug": "bandar-baleela",
+   "server": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/",
+   "name": "Bandar Balilah",
+   "name_ar": "بندر بليله",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 38,
+   "slug": "shirzad-taher",
+   "server": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/",
+   "name": "Shirazad Taher",
+   "name_ar": "شيرزاد عبدالرحمن طاهر",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 135,
+   "slug": "abdulrahman-suwayid",
+   "server": "https://cdn.mp3quran.net/audio/abdulrahman-suwayid/r1/",
+   "name": "Abdulrahman Alsuwayid",
+   "name_ar": "عبدالرحمن السويّد",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 113,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 268,
+   "slug": "peshawa-kurdi",
+   "server": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/",
+   "name": "Peshawa Qadr Al-Kurdi",
+   "name_ar": "بيشه وا قادر الكردي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 137,
+   "slug": "ahmad-humaid",
+   "server": "https://cdn.mp3quran.net/audio/ahmad-humaid/r1/",
+   "name": "Ahmad Talib bin Humaid",
+   "name_ar": "أحمد طالب بن حميد",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 107,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 243,
+   "slug": "abdullah-mousa",
+   "server": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/",
+   "name": "Abdullah Al-Mousa",
+   "name_ar": "عبدالله الموسى",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 256,
+   "slug": "ahmad-shaheen",
+   "server": "https://cdn.mp3quran.net/audio/ahmad-shaheen/r1/",
+   "name": "Ahmad Shaheen",
+   "name_ar": "أحمد خليل شاهين",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 219,
+   "slug": "wadee-yamani",
+   "server": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/",
+   "name": "Wadeea Al-Yamani",
+   "name_ar": "وديع اليمني",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 159,
+   "slug": "khalid-mohanna",
+   "server": "https://cdn.mp3quran.net/audio/khalid-mohanna/r1/",
+   "name": "Khalid Almohana",
+   "name_ar": "خالد المهنا",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 193,
+   "slug": "yousef-ahmad",
+   "server": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/",
+   "name": "Yousef Bin Noah Ahmad",
+   "name_ar": "يوسف بن نوح أحمد",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 245,
+   "slug": "mansour-salimi",
+   "server": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/",
+   "name": "Mansour Al-Salemi",
+   "name_ar": "منصور السالمي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 42,
+   "slug": "saleh-habdan",
+   "server": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/",
+   "name": "Saleh Al-Habdan",
+   "name_ar": "صالح الهبدان",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 289,
+   "slug": "ahmad-masarawi",
+   "server": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/",
+   "name": "Ahmad Issa Al Maasaraawi",
+   "name_ar": "أحمد عيسى المعصراوي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 33,
+   "slug": "zaki-daghistani",
+   "server": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/",
+   "name": "Zaki Daghistani",
+   "name_ar": "زكي داغستاني",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  }
+ ],
+ "rehearsal_known_reciters": [
+  {
+   "read": 106,
+   "slug": "muhammad-tablawi",
+   "server": "https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/",
+   "name": "Mohammad Al-Tablaway",
+   "name_ar": "محمد الطبلاوي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 59,
+   "slug": "abdullah-matrood",
+   "server": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/",
+   "name": "Abdullah Al-Mattrod",
+   "name_ar": "عبدالله المطرود",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 54,
+   "slug": "abdulrahman-sudais",
+   "server": "https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/",
+   "name": "Abdulrahman Alsudaes",
+   "name_ar": "عبدالرحمن السديس",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 10,
+   "slug": "akram-alaqmi",
+   "server": "https://cdn.mp3quran.net/audio/akram-alaqmi/r1/",
+   "name": "Akram Alalaqmi",
+   "name_ar": "أكرم العلاقمي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 89,
+   "slug": "hani-rifai",
+   "server": "https://cdn.mp3quran.net/audio/hani-rifai/r1/",
+   "name": "Hani Arrifai",
+   "name_ar": "هاني الرفاعي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 86,
+   "slug": "nasser-qatami",
+   "server": "https://cdn.mp3quran.net/audio/nasser-qatami/r1/",
+   "name": "Nasser Alqatami",
+   "name_ar": "ناصر القطامي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 77,
+   "slug": "ali-souissi",
+   "server": "https://cdn.mp3quran.net/audio/ali-souissi/r1/",
+   "name": "Ali Hajjaj Alsouasi",
+   "name_ar": "علي حجاج السويسي",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  },
+  {
+   "read": 1,
+   "slug": "ibrahim-akhdar",
+   "server": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/",
+   "name": "Ibrahim Al-Akdar",
+   "name_ar": "إبراهيم الأخضر",
+   "rewaya": "حفص عن عاصم",
+   "moshaf": "Rewayat Hafs A'n Assem - Murattal",
+   "surahs": 114,
+   "timed_ayat": {
+    "1": 7,
+    "2": 286,
+    "5": 120,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   },
+   "complete": true
+  }
+ ],
+ "not_complete": []
+}
