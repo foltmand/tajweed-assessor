@@ -178,3 +178,45 @@ def test_two_detectors_need_half_the_margin(analyses, quran):
     assert tier(rep) == "unsure" and rep.unsure[0].detector == "both"
     # far beyond the reciters the length alone is enough
     assert tier(_ghunnah_report(analyses, quran, lowest * float(np.exp(-2.0 * spread)), False)[0]) == "flag"
+
+
+# ------------------------------------------------------------------ a boundary in a blank stretch
+def test_a_length_flag_must_hold_wherever_the_loose_boundary_is(munfasil):
+    nm = _norms()
+    mode = get_mode("teacher")
+    st = lambda m, **kw: [(f.failure, f.status) for f in score_norms(munfasil, m, nm, mode, U0, "shatibiyyah", **kw)[0]]
+    # too short as measured, and still too short at the longest its loose boundary allows: an error
+    assert st({"seconds": 0.33, "seconds_max": 0.40, "seconds_min": 0.33}) == [("too_short_severe", "flag")]
+    # as long as reciters make it if the boundary lies later in the blank stretch: unsure
+    assert st({"seconds": 0.33, "seconds_max": 0.90, "seconds_min": 0.33}) == [("too_short_severe", "unsure")]
+    # too long as measured, as reciters make it if the boundary lies earlier: unsure
+    assert st({"seconds": 4.0, "seconds_max": 4.0, "seconds_min": 0.90}) == [("too_long", "unsure")]
+    assert st({"seconds": 4.0, "seconds_max": 4.0, "seconds_min": 3.9}) == [("too_long", "flag")]
+    # the check can be switched off, and a sound with firm boundaries is judged as before
+    assert st({"seconds": 0.33, "seconds_max": 0.90, "seconds_min": 0.33}, loose_boundary=False) == [("too_short_severe", "flag")]
+    assert st({"seconds": 0.33}) == [("too_short_severe", "flag")]
+    v = score_norms(munfasil, {"seconds": 0.33, "seconds_max": 0.90}, nm, mode, U0, "shatibiyyah")[1]["seconds"]
+    assert v.loose and not v.can_flag and v.status == "unsure"
+
+
+def test_lengths_at_the_ends_of_a_blank_stretch(munfasil):
+    from tajweed_assessor.acoustics import SpeakerNorm, measure_instance
+    from tajweed_assessor.align import Segment
+    from tajweed_assessor.rules import analyse_text
+    an = analyse_text("قُلْ هُوَ ٱللَّهُ أَحَدٌ", 112, 1)
+    inst = next(i for i in an.instances if "duration" in i.measures)
+    k = inst.phone_idx[0]
+    surf = [j for j, p in enumerate(an.phones) if not p.deleted]
+    segs = [Segment(j, an.phones[j].sym, 0.2 * n, 0.2 * n + 0.2) for n, j in enumerate(surf)]
+    y = np.zeros(int(16000 * (0.2 * len(surf) + 0.5)), dtype=np.float32)
+    norm = SpeakerNorm(unit=0.15, max_formant=5000.0)
+    plain = measure_instance(inst, y, 16000, segs, an.phones, norm)
+    assert "seconds_max" not in plain and "seconds_min" not in plain
+    n = surf.index(k)
+    t1 = segs[n].end
+    segs[n].loose_end = (t1 - 0.05, t1 + 0.60)            # this sound ends somewhere in here
+    segs[n + 1].loose_start = (t1 - 0.05, t1 + 0.60)
+    m = measure_instance(inst, y, 16000, segs, an.phones, norm)
+    assert abs(m["seconds"] - plain["seconds"]) < 1e-9
+    assert abs(m["seconds_max"] - (plain["seconds"] + 0.60)) < 1e-6
+    assert abs(m["seconds_min"] - (plain["seconds"] - 0.05)) < 1e-6

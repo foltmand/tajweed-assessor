@@ -21,7 +21,7 @@ import subprocess
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Sequence
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -39,6 +39,11 @@ class Segment:
     # peaky (one frame per token, blanks around it), so the mean over a segment mostly measures
     # the blank frames; the peak says whether the model ever heard the expected sound there.
     peak: Optional[float] = None
+    # (earliest, latest) time of this segment's start / end when that boundary was placed inside
+    # a long stretch in which the model wrote nothing (see CTCAligner.align); None otherwise.
+    # A length that is only wrong for some boundary in that stretch is not a confident error.
+    loose_start: Optional[Tuple[float, float]] = None
+    loose_end: Optional[Tuple[float, float]] = None
 
     @property
     def dur(self) -> float:
@@ -203,19 +208,36 @@ class CTCAligner:
                 segs[k] = Segment(k, phones[k].sym, st, en, gop, peak)
         # extend each segment to the start of the next (CTC spikes are narrow)
         out = [segs[k] for k in idx]
+        wrote = np.flatnonzero(em.argmax(-1) != self.blank)     # frames where the model itself wrote a letter
         for a, b in zip(out, out[1:]):
             gap = b.start - a.end
+            marks = (a.end, b.start)                            # last mark of a, first mark of b
             if 0 < gap < 0.25:
                 a.end = b.start
+                if self.refine:
+                    # b's mark was forced onto a frame where the model wrote nothing (it did not
+                    # hear b as written): b really starts somewhere before the next letter the
+                    # model did write.  If the voice holds until then, the boundary is loose.
+                    k = int(np.searchsorted(wrote, int(round(marks[1] / shift))))
+                    nxt = wrote[k] * shift if k < len(wrote) else None
+                    if nxt is not None and nxt > marks[1] + 0.5 * shift and nxt - marks[0] >= 0.25 \
+                            and _voiced_until(wav, sr, marks[0], nxt) >= nxt - 0.02:
+                        a.loose_end = b.loose_start = (marks[0], nxt)
             elif gap > 0:
                 # CTC models emit blanks through a held sound (a long madd or ghunnah):
                 # extend through the voiced part of the gap, stop at the first silence
                 v_end = _voiced_until(wav, sr, a.end, b.start)
                 if self.refine and v_end >= b.start - 0.02:
                     # voiced all the way: the next phone's spike comes late (e.g. a final
-                    # nasal), so put the boundary at the largest spectral change instead
+                    # nasal), so put the boundary at the largest spectral change instead.
+                    # On a very long vowel the model writes its madd letters within the first
+                    # second and nothing after, so this stretch can be a second or two long and
+                    # its largest change need not be the boundary: the stretch is kept with both
+                    # segments, and a length flag has to hold wherever in it the boundary is.
+                    stretch = (a.end, b.start)
                     cut = spectral_change_point(wav, sr, a.end, b.start, win=self.refine_win)
                     a.end = b.start = cut
+                    a.loose_end = b.loose_start = stretch
                 else:
                     a.end = v_end
         if out:

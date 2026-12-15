@@ -458,6 +458,15 @@ def measure_instance(inst, y, sr, segments: List[Segment], phones: Sequence[Phon
         # in the last syllable before a pause or dies away into one (its own context), and whether
         # it is in the last syllable of its word
         out["seconds"] = t1 - t0
+        # the longest and shortest this stretch can be when one of its boundaries lies in a
+        # stretch the model left blank (Segment.loose_start / loose_end)
+        ls = getattr(segments[ks[0]], "loose_start", None)
+        le = getattr(segments[ks[-1]], "loose_end", None)
+        if ls or le:
+            t0a, t0b = (min(t0, ls[0]), max(t0, ls[1])) if ls else (t0, t0)
+            t1a, t1b = (min(t1, le[0]), max(t1, le[1])) if le else (t1, t1)
+            out["seconds_max"] = t1b - t0a
+            out["seconds_min"] = max(0.0, t1a - t0b)
         out["before_pause"] = 1.0 if pp else 0.0
         if word_final(phones, inst.phone_idx[-1]):
             out["word_final"] = 1.0

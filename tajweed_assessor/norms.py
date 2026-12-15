@@ -130,6 +130,7 @@ class Verdict:
     excess: float = 0.0         # how far past the flag bound, in spreads (0 when not a flag)
     beyond: float = 0.0         # how far past the most extreme certified value, in spreads (0 when inside)
     can_flag: bool = False      # the pool is large enough to carry a flag
+    loose: bool = False         # a flag given as unsure: it does not hold for every place its boundary can be
 
 
 @dataclass

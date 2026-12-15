@@ -225,11 +225,13 @@ QASR_RULES = ("madd_munfasil", "madd_silah_kubra")
 
 
 def score_norms(inst: RuleInstance, measured: Dict[str, float], norms, mode: Mode, unit: float,
-                route: str = "shatibiyyah") -> Tuple[List[Finding], Dict[str, object]]:
+                route: str = "shatibiyyah", loose_boundary: bool = True) -> Tuple[List[Finding], Dict[str, object]]:
     """Judge one rule instance against the pooled norms of certified reciters.
 
     Returns the findings (status "flag" or "unsure") and every verdict by measure (also the
-    "ok" ones; the phonemes detector uses them to tell when its count is contradicted)."""
+    "ok" ones; the phonemes detector uses them to tell when its count is contradicted).
+    ``loose_boundary``: give a length flag as unsure when it does not hold for every place its
+    boundary can be (``seconds_max`` / ``seconds_min`` of the measurement)."""
     from .norms import context
     rule = REGISTRY[inst.rule_id]
     findings: List[Finding] = []
@@ -240,10 +242,12 @@ def score_norms(inst: RuleInstance, measured: Dict[str, float], norms, mode: Mod
             continue
         ctx = context(measure, inst.rule_id, measured.get("before_pause"))
         v = norms.decide(measure, inst.rule_id, x, side, ctx, unit)
+        pool_of = (inst.rule_id, side, ctx)
         if route == "qasr_munfasil" and inst.rule_id in QASR_RULES and measure == "seconds" and v.side == "low":
             # the reader's route shortens the separated madd: it may be as short as a natural madd,
             # and where it ends in the hamza is too uncertain for more than a note
             v = norms.decide(measure, "madd_tabii", x, "low", "", unit)
+            pool_of = ("madd_tabii", "low", "")
             if v.status == "flag":
                 v = replace(v, status="unsure")
         elif route == "unknown" and inst.rule_id in QASR_RULES and measure == "seconds" and v.side == "low":
@@ -261,6 +265,15 @@ def score_norms(inst: RuleInstance, measured: Dict[str, float], norms, mode: Mod
             # a stop is permitted after any word and reciters linger there: lengthening at the end
             # of a word is a note for the teacher, not an error
             v = replace(v, status="unsure")
+        if loose_boundary and measure == "seconds" and v.status == "flag":
+            # one end of this sound lies in a stretch where the model wrote nothing (a very long
+            # vowel running into a voiced consonant): the flag stands only if the sound is still
+            # too short at its longest, or still too long at its shortest, that the stretch allows
+            alt = measured.get("seconds_max" if v.side == "low" else "seconds_min")
+            if alt is not None and np.isfinite(alt) and alt != x:
+                w = norms.decide(measure, pool_of[0], alt, pool_of[1], pool_of[2], unit)
+                if not (w.status == "flag" and w.side == v.side):
+                    v = replace(v, status="unsure", can_flag=False, loose=True)
         verdicts[measure] = v
         if v.status not in ("flag", "unsure"):
             continue

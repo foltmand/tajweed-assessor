@@ -21,6 +21,11 @@ from .text.loader import load_quran
 from .text.phonemizer import phonemize
 
 
+# Seconds of silence tried, in this order, around a recording whose first or last word the
+# model did not find (see Assessor._edge_retry)
+EDGE_PADS = (0.24, 0.48)
+
+
 @dataclass
 class LahnError:
     lahn: str                    # "jali" | "khafi"
@@ -158,7 +163,8 @@ class Assessor:
                  quran=None, max_formant: float = 5000.0, phonemes=None,
                  detectors: Sequence[str] = ("acoustic", "phonemes"),
                  policy: Optional[Dict[str, str]] = None, abstain="default", route: str = "shatibiyyah",
-                 gate: bool = True, detect_pauses: bool = True, norms="auto"):
+                 gate: bool = True, detect_pauses: bool = True, norms="auto",
+                 edge_pads: Sequence[float] = EDGE_PADS, loose_boundary: bool = True):
         self.aligner = aligner
         self.policy = dict(RULE_POLICY if policy is None else policy)
         self.phonemes = phonemes
@@ -177,6 +183,12 @@ class Assessor:
         self.route = route
         self.gate = gate                 # crop extra speech, refuse recordings the model cannot follow
         self.detect_pauses = detect_pauses
+        # edge_pads: lengths of silence to try around a recording whose first or last word was
+        # not found; () reads every recording once, as cut
+        self.edge_pads = tuple(edge_pads or ())
+        # loose_boundary: a length flag whose boundary lies in a stretch the model left blank is
+        # given as unsure unless it holds wherever in that stretch the boundary is
+        self.loose_boundary = loose_boundary
         # norms: pooled norms of certified reciters fitted for this aligner (norms.py).  "auto"
         # takes the aligner's own (the Quran Muʿallim aligner carries the bundled table); None
         # scores against the per-instance reference as before.
@@ -217,11 +229,16 @@ class Assessor:
             em = self.aligner.emit(y)
             blank = getattr(self.aligner, "blank", 0)
             fs = len(y) / sr / max(1, em.shape[0])
-            plan = reading.plan_reading(y, sr, reading.heard_chars(em, inv, blank), fs,
-                                        reading.expected_chars(full), len(full.utterance.words),
-                                        min_pause=reading.MIN_PAUSE_SEC if self.detect_pauses else 1e9,
-                                        script_with_stop=lambda w: reading.expected_chars(
-                                            self.analysis(surah, ayah, sorted(set(pause_after) | {w}))))
+
+            def plan_for(e: np.ndarray) -> reading.Plan:
+                return reading.plan_reading(y, sr, reading.heard_chars(e, inv, blank), fs,
+                                            reading.expected_chars(full), len(full.utterance.words),
+                                            min_pause=reading.MIN_PAUSE_SEC if self.detect_pauses else 1e9,
+                                            script_with_stop=lambda w: reading.expected_chars(
+                                                self.analysis(surah, ayah, sorted(set(pause_after) | {w}))))
+
+            plan = plan_for(em)
+            em, plan = self._edge_retry(y, sr, em, plan, plan_for)
             if not plan.assessable:
                 why = (f"heard script differs from the ayah by {plan.cer:.0%}" if plan.cer > reading.MAX_CER
                        else f"only {plan.coverage:.0%} of the ayah's words were found")
@@ -257,6 +274,52 @@ class Assessor:
         return Measurement(surah, ayah, an, segs, norm, measured, heard, plan, pauses, 0.0, "ok", notes,
                            em, len(y) / sr, parts)
 
+    def _edge_retry(self, y: np.ndarray, sr: int, em: np.ndarray, plan, plan_for):
+        """The model output and reading plan to go on with.
+
+        The model does not hear the first or last word of a recording that is cut right at the
+        speech: with no silence before the first sound or after the last one, it writes that
+        word incompletely or not at all, and the reading plan then leaves the word out ("not
+        found in the recording").  When that happens, or the recording could not be followed
+        at all, the recording is read again with silence added at both ends (``edge_pads``, in
+        that order).  The model output of such a reading, cut back to the recording's own
+        frames, replaces the first one if its plan can be judged and finds more of the ayah's
+        words.  A recording whose first and last words were found is never read twice, so its
+        result is the same with and without this step."""
+
+        def lacking(p) -> Tuple[int, bool]:
+            found = set(p.judged_words())
+            missing = sum(1 for w in range(p.first_word, p.last_word + 1) if w not in found)
+            return missing, (not p.assessable) or p.first_word not in found or p.last_word not in found
+
+        missing, again = lacking(plan)
+        if not again or not self.edge_pads:
+            return em, plan
+        T = em.shape[0]
+        used = None
+        for pad in self.edge_pads:
+            n = int(round(pad * sr))
+            if n <= 0:
+                continue
+            silence = np.zeros(n, dtype=np.float32)
+            wide = self.aligner.emit(np.concatenate([silence, np.asarray(y, dtype=np.float32), silence]))
+            j0 = int(round(n / (len(y) + 2 * n) * wide.shape[0]))
+            cut = wide[j0:j0 + T]
+            if cut.shape[0] != T:
+                continue
+            p2 = plan_for(cut)
+            m2, a2 = lacking(p2)
+            if p2.assessable and (not plan.assessable or m2 < missing):
+                em, plan, missing, again, used = cut, p2, m2, a2, pad
+            if not again:
+                break
+        if hasattr(self.aligner, "last_emission"):
+            self.aligner.last_emission = em
+        if used is not None:
+            plan.notes.append(f"read with {used:.2f} s of silence added at both ends: without it the model "
+                              "missed a word at the start or end of the recording")
+        return em, plan
+
     def _align_parts(self, an: Analysis, parts, y: np.ndarray, sr: int, em: np.ndarray, fs: float) -> List[Segment]:
         """Align every breath group on its own stretch of audio and model output."""
         from .align import AlignmentError
@@ -278,6 +341,10 @@ class Assessor:
                 g.phone_index += part.offset
                 g.start += a / sr
                 g.end += a / sr
+                for side in ("loose_start", "loose_end"):
+                    rng = getattr(g, side, None)
+                    if rng is not None:
+                        setattr(g, side, (rng[0] + a / sr, rng[1] + a / sr))
             segs += got
         return segs
 
@@ -365,9 +432,13 @@ class Assessor:
             if not m:
                 unscored.append(key)
                 continue
-            fs, vs = score_norms(inst, m, self.norms, self.mode, unit, self.route)
+            fs, vs = score_norms(inst, m, self.norms, self.mode, unit, self.route, self.loose_boundary)
             if "seconds" in vs:
                 length_verdict[(inst.rule_id, inst.word)] = vs["seconds"]
+                if vs["seconds"].loose and any(f.measure == "seconds" and f.reported for f in fs):
+                    route_notes.append(
+                        f"word {inst.word + 1}: where this sound ends is not clear in the recording (a long held "
+                        "sound runs into the next one), so its length is listed as unsure")
             if "acoustic" not in self.detectors:
                 continue
             for f in fs:
