@@ -74,7 +74,8 @@ def decode_audio(audio) -> tuple:
     else:
         raise ValueError("unrecognised audio field")
     if y.ndim > 1:
-        y = y.mean(1)
+        from ..acoustics import mix_down
+        y = mix_down(y)
     if sr != 16000:
         import librosa
         y = librosa.resample(y, orig_sr=sr, target_sr=16000)

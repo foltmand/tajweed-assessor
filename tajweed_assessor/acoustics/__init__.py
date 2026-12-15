@@ -55,13 +55,55 @@ def _ffmpeg_decode(path, sr: int) -> Optional[np.ndarray]:
     return np.frombuffer(r.stdout, dtype=np.float32).copy()
 
 
+ANTIPHASE = -0.5      # correlation of two channels below which their mean is not the voice
+
+
+def antiphase(y: np.ndarray) -> bool:
+    """True when the first two channels of a (samples, channels) array carry the same sound in
+    opposite phase, so that their mean is close to silence."""
+    if y.ndim != 2 or y.shape[1] < 2 or not len(y):
+        return False
+    a, b = y[:, 0].astype(np.float64), y[:, 1].astype(np.float64)
+    den = float(np.sqrt((a * a).sum() * (b * b).sum()))
+    return den > 0 and float((a * b).sum()) / den < ANTIPHASE
+
+
+def mix_down(y: np.ndarray) -> np.ndarray:
+    """One channel from a (samples, channels) array: the mean of the channels, or half the
+    difference of the first two when they are in opposite phase (:func:`antiphase`).  One
+    EveryAyah reciter's whole set is published like that, and its plain mono mix is noise."""
+    if y.ndim == 1:
+        return y
+    if antiphase(y):
+        return ((y[:, 0].astype(np.float64) - y[:, 1].astype(np.float64)) / 2).astype(y.dtype)
+    return y.mean(axis=1).astype(y.dtype)
+
+
+def _antiphase_mix(path, sr: int) -> Optional[np.ndarray]:
+    """The difference mix of a file whose two channels are in opposite phase, at ``sr``; None for
+    any other file (and for one that cannot be read channel by channel)."""
+    try:
+        import soundfile as sf
+        y, sr0 = sf.read(str(path), dtype="float32", always_2d=True)
+    except Exception:
+        return None
+    if not antiphase(y):
+        return None
+    m = mix_down(y)
+    if sr0 == sr:
+        return m
+    import librosa
+    return librosa.resample(m, orig_sr=sr0, target_sr=sr).astype(np.float32)
+
+
 def load_audio(path, sr: int = 16000) -> np.ndarray:
     """Mono float32 audio at ``sr``.
 
     One of the 1,919 EveryAyah mp3 files used in validation makes libmpg123 stop
     after its first frame (16 ms out of 4.2 s).  A decode shorter than
     ``MIN_DECODE_SEC`` is therefore tried again with ffmpeg when it is installed,
-    and the longer result is kept.
+    and the longer result is kept.  A stereo file with its channels in opposite
+    phase is mixed as their difference (see :func:`mix_down`).
     """
     import librosa
     try:
@@ -75,6 +117,9 @@ def load_audio(path, sr: int = 16000) -> np.ndarray:
             y = z
     if y is None:
         raise ValueError(f"could not decode audio: {path}")
+    z = _antiphase_mix(path, sr)
+    if z is not None and len(z) >= 0.9 * len(y):     # every other file keeps the plain mono mix
+        y = z
     return y
 
 
