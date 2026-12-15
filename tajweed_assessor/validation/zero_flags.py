@@ -13,6 +13,7 @@ modes and the held-out test are cheap to rerun.
   Any flag here is a false flag; the margins in norms.py were set so that there
   are none, before the held-out reciters were looked at.
 * :func:`judge` -- held-out reciters on the evaluation ayat against the frozen norms.
+* :func:`p_calibration` -- whether ``p_reciters`` is honest on reciters outside the pools.
 """
 from __future__ import annotations
 
@@ -143,14 +144,18 @@ class Result:
 
 
 def judge(recs: Iterable[Rec], assessor_for: Callable, mode: str, reciters: Set[str], ayat: Set[Tuple[int, int]],
-          norms: Norms, rts: Optional[Dict] = None, result: Optional[Result] = None) -> Result:
-    """assessor_for(mode, norms, route) -> Assessor (the caller supplies aligner and phonemes detector)."""
+          norms: Norms, rts: Optional[Dict] = None, result: Optional[Result] = None,
+          route: Optional[str] = None) -> Result:
+    """assessor_for(mode, norms, route) -> Assessor (the caller supplies aligner and phonemes detector).
+    ``route``: judge every recording by this route ("unknown": the reciters' routes are not declared;
+    "shatibiyyah": strictly) instead of the routes in ``rts``."""
     res = result or Result(mode)
     cache: Dict[str, object] = {}
+    fixed = route
     for r, s, a, ms in recs:
         if r not in reciters or (s, a) not in ayat or ms is None:
             continue
-        route = route_for(rts, r, s)
+        route = fixed or route_for(rts, r, s)
         if route not in cache:
             cache[route] = assessor_for(mode, norms, route)
         asr = cache[route]
@@ -166,10 +171,55 @@ def judge(recs: Iterable[Rec], assessor_for: Callable, mode: str, reciters: Set[
 
 
 def loro(recs: Sequence[Rec], assessor_for: Callable, mode: str, reciters: Set[str], fit_ayat: Set[Tuple[int, int]],
-         test_ayat: Set[Tuple[int, int]], rts: Optional[Dict] = None, **kw) -> Result:
-    """Leave one reciter out: norms from the others on ``fit_ayat``, the reciter judged on ``test_ayat``."""
+         test_ayat: Set[Tuple[int, int]], rts: Optional[Dict] = None, route: Optional[str] = None, **kw) -> Result:
+    """Leave one reciter out: norms from the others on ``fit_ayat``, the reciter judged on ``test_ayat``.
+    ``rts`` always cleans the pools; ``route`` (see :func:`judge`) replaces it for the judging."""
     res = Result(mode)
     for r in sorted(reciters):
         nm = fit_norms(recs, set(reciters) - {r}, fit_ayat, rts, **kw)
-        judge(recs, assessor_for, mode, {r}, test_ayat, nm, rts, res)
+        judge(recs, assessor_for, mode, {r}, test_ayat, nm, rts, res, route)
     return res
+
+
+def p_values(recs: Iterable[Rec], reciters: Set[str], ayat: Set[Tuple[int, int]], norms: Norms,
+             rts: Optional[Dict] = None):
+    """(reciter, pool, side, p_reciters) of every measured value of the chosen recordings.  A separated
+    madd read by a route that shortens it (``rts``) is left out, as it is from the pools."""
+    for r, s, a, ms in _ok(recs):
+        if r not in reciters or (s, a) not in ayat:
+            continue
+        unit = norms.unit(ms.norm.unit, getattr(ms.norm, "unit_n", 0) or 1e9)
+        short_route = route_for(rts, r, s) == "qasr_munfasil"
+        for inst in ms.an.instances:
+            m = ms.measured.get(inst.key(s, a), {})
+            if not m or m.get("cut"):
+                continue
+            for measure, _, _, _ in _norm_specs(inst):
+                x = m.get(measure)
+                if x is None or not np.isfinite(x):
+                    continue
+                if short_route and inst.rule_id in QASR_RULES and measure == "seconds":
+                    continue
+                v = norms.decide(measure, inst.rule_id, float(x), "both",
+                                 context(measure, inst.rule_id, m.get("before_pause")), unit)
+                if v.p is not None and v.z is not None:
+                    yield r, v.group, "low" if v.z < 0 else "high", float(v.p)
+
+
+def p_calibration(recs: Iterable[Rec], reciters: Set[str], ayat: Set[Tuple[int, int]], norms: Norms,
+                  rts: Optional[Dict] = None, alphas: Sequence[float] = (0.001, 0.005, 0.01, 0.025, 0.05, 0.1)):
+    """Is ``p_reciters`` honest on reciters who are not in the pools?  Returns the number of values
+    and, per alpha, the share of values on the low side with p <= alpha and the same on the high
+    side.  Each share should be about alpha."""
+    P = list(p_values(recs, reciters, ayat, norms, rts))
+    n = max(1, len(P))
+    rows = [(a, sum(1 for _, _, side, p in P if side == "low" and p <= a) / n,
+             sum(1 for _, _, side, p in P if side == "high" and p <= a) / n) for a in alphas]
+    return len(P), rows
+
+
+def format_p_calibration(n: int, rows) -> str:
+    lines = [f"p_reciters on {n} values of reciters outside the pools (each share should be about alpha)"]
+    lines += [f"    alpha {a:.3f}   short side {lo:.4f}   long side {hi:.4f}" for a, lo, hi in rows]
+    return "\n".join(lines)
+

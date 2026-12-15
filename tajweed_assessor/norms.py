@@ -10,7 +10,10 @@ pool:
 
 * **flag**   -- beyond anything a certified reciter produced, by a margin:
   below ``min - KAPPA * spread`` and below ``median - Z_FLAG * spread`` (or the
-  mirror image on the high side);
+  mirror image on the high side).  Where the phonemes detector reports the
+  same fault, half the margin is enough (``KAPPA_BOTH``), but only for the
+  rules whose teacher-labelled learner recordings show that such an agreement
+  is a real error (confidence.LABELLED; 95 to 99.7 % on QDAT);
 * **unsure** -- in the outer 2.5 % of what certified reciters do, but not
   beyond it: a teacher should listen;
 * **ok**     -- anything else.
@@ -32,8 +35,10 @@ The elasticity fitted on the reciters themselves is kept per pool (``b_fit``)
 for the report.
 
 The pools are aligner-specific (they contain its boundary behaviour), so the
-table is stored next to the aligner it was fitted with (``data/norms.json`` for
-the Quran Muʿallim aligner) and rebuilt with ``validation/zero_flags.py``.
+table is stored next to the aligner it was fitted with
+(``data/muaalem_norms.json`` for the Quran Muʿallim aligner) and rebuilt with
+``validation/zero_flags.py``.  The same file carries the confidence curves of
+:mod:`tajweed_assessor.confidence`, which are functions of the pool z.
 """
 from __future__ import annotations
 
@@ -48,6 +53,7 @@ import numpy as np
 
 Z_FLAG = 3.5          # tolerance bound, in robust one-sided standard deviations from the median
 KAPPA = 1.5           # margin beyond the most extreme certified-reciter value, in the same units
+KAPPA_BOTH = 0.75     # ... when the phonemes detector reports the same fault (labelled rules only; None: never)
 UNSURE_Q = 2.5        # widest outer percentile of the reciters' pool that is reported as "unsure"
 UNSURE_MIN = 0.1      # narrowest
 UNSURE_BUDGET = 0.02  # "unsure" notes a certified reciter should get per recording, pool and side
@@ -123,6 +129,7 @@ class Verdict:
     hi_flag: Optional[float] = None
     excess: float = 0.0         # how far past the flag bound, in spreads (0 when not a flag)
     beyond: float = 0.0         # how far past the most extreme certified value, in spreads (0 when inside)
+    can_flag: bool = False      # the pool is large enough to carry a flag
 
 
 @dataclass
@@ -194,6 +201,12 @@ class Norms:
     meta: Dict = field(default_factory=dict)
     z_flag: float = Z_FLAG
     kappa: float = KAPPA
+    confidence: Optional[object] = None      # confidence.ErrorModel, when one was fitted
+    kappa_both: Optional[float] = KAPPA_BOTH
+
+    def p_error(self, rule_id: str, failure: str, z: Optional[float], both: bool = False) -> Optional[float]:
+        """Probability that a teacher marks this wrong (confidence.py); None where it is not calibrated."""
+        return None if self.confidence is None else self.confidence.p_error(rule_id, failure, z, both)
 
     # ------------------------------------------------------------ tempo
     @property
@@ -256,7 +269,7 @@ class Norms:
         slack = (1.0 - pool.b) * max(0.0, math.log(u / self.u0)) if measure in LOG_MEASURES else 0.0
         un = lambda t: self.unscale(measure, t, pool, u)
         v = Verdict("ok", "", k, pool.n, None, None, x, un(b["median"]), un(b["lo_unsure"]), un(b["hi_unsure"] + slack),
-                    un(b["lo_flag"]), un(b["hi_flag"] + slack))
+                    un(b["lo_flag"]), un(b["hi_flag"] + slack), can_flag=can_flag)
         if x < b["median"]:
             v.z = (x - b["median"]) / b["s_lo"]
             v.p = pool.p_low(x)
@@ -282,7 +295,8 @@ class Norms:
 
     # ------------------------------------------------------------ storage
     def to_dict(self) -> Dict:
-        return {"meta": self.meta, "z_flag": self.z_flag, "kappa": self.kappa,
+        return {"meta": self.meta, "z_flag": self.z_flag, "kappa": self.kappa, "kappa_both": self.kappa_both,
+                "confidence": None if self.confidence is None else self.confidence.to_dict(),
                 "pools": {k: dict(n=p.n, reciters=p.reciters, b=round(p.b, 4),
                                   b_fit=None if p.b_fit is None else round(p.b_fit, 4), rate=round(p.rate, 5),
                                   q=[round(x, 5) for x in p.q], lo=[round(x, 5) for x in p.lo],
@@ -293,14 +307,16 @@ class Norms:
 
     @classmethod
     def from_dict(cls, d: Dict) -> "Norms":
+        from .confidence import ErrorModel
         return cls({k: Pool(**v) for k, v in d["pools"].items()}, d.get("meta", {}),
-                   d.get("z_flag", Z_FLAG), d.get("kappa", KAPPA))
+                   d.get("z_flag", Z_FLAG), d.get("kappa", KAPPA), ErrorModel.from_dict(d.get("confidence")),
+                   d.get("kappa_both"))
 
     @classmethod
     def load(cls, path=None) -> Optional["Norms"]:
         if path is None:
             try:
-                text = resources.files("tajweed_assessor").joinpath("data/norms.json").read_text(encoding="utf-8")
+                text = resources.files("tajweed_assessor").joinpath("data/muaalem_norms.json").read_text(encoding="utf-8")
             except (FileNotFoundError, OSError):
                 return None
         else:
@@ -322,7 +338,8 @@ def elasticity(values: Sequence[float], units: Sequence[float]) -> Optional[floa
 
 
 def fit(observations: Iterable[Obs], meta: Optional[Dict] = None, u0: Optional[float] = None,
-        z_flag: float = Z_FLAG, kappa: float = KAPPA, n_recordings: Optional[int] = None) -> Norms:
+        z_flag: float = Z_FLAG, kappa: float = KAPPA, n_recordings: Optional[int] = None,
+        kappa_both: Optional[float] = KAPPA_BOTH) -> Norms:
     """Build the pools.  Every observation goes into its rule's pool and its family's pool.
     ``unit`` is the reader's (shrunk) seconds per short vowel for that recording;
     ``n_recordings`` (how many recordings the observations come from) sets each pool's rate."""
@@ -341,7 +358,7 @@ def fit(observations: Iterable[Obs], meta: Optional[Dict] = None, u0: Optional[f
         m["U_range"] = [float(np.min(uu)), float(np.max(uu))]
     if n_recordings:
         m["n_recordings"] = int(n_recordings)
-    nm = Norms({}, m, z_flag, kappa)
+    nm = Norms({}, m, z_flag, kappa, kappa_both=kappa_both)
     for k, rows in by.items():
         measure, name, ctx = k.split("|")
         vals = np.asarray([r[1] for r in rows])

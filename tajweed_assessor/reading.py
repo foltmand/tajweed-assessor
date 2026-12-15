@@ -39,6 +39,9 @@ FLOOR_CAP_DB = -15.0     # the floor rule never calls anything louder than this 
 MAX_CHUNK_CER = 0.45     # a chunk further than this from every part of the ayah is extra speech
 MAX_CER = 0.30           # the ayah chunks together: beyond this the model cannot follow the recording
 MIN_COVERAGE = 0.5       # share of the ayah's words that must be found
+STOPS = set("ءبتجدطقكض")   # letters made with a closure: a silence is part of the sound
+CLOSURE_MAX_COST = 1     # letters by which the script around a closure may differ from the word
+CLOSURE_MARGIN = 2       # ... and by how many more it must differ from a stop and a fresh start
 
 _DROP = set("َُِ۪اۦۥڇـ")
 
@@ -187,6 +190,76 @@ def _dist(a: str, b: str) -> int:
     return prev[-1]
 
 
+def _collapsed(chars) -> List[Tuple[str, int]]:
+    """(char, payload) with spaces left out and a repeated letter kept once: the script writes a
+    doubled or lengthened sound as a run of one letter, and the model may hear the run or not."""
+    out: List[Tuple[str, int]] = []
+    for c, w in chars:
+        if c.isspace() or (out and out[-1][0] == c):
+            continue
+        out.append((c, w))
+    return out
+
+
+def _text(chars) -> str:
+    return "".join(c for c, _ in chars)
+
+
+def _stop_forms(expected, script_with_stop) -> Tuple[List[str], List[str]]:
+    """How the ayah's words end when the reader stops on them, and how the words after a stop
+    begin (the ayah's own end and beginning included)."""
+    straight = _text(_collapsed(expected))
+    tails, heads = [straight], [straight]
+    words = sorted({w for _, w in expected})
+    for w in words[:-1]:
+        s = script_with_stop(w) if script_with_stop is not None else expected
+        tails.append(_text(_collapsed((c, ww) for c, ww in s if ww <= w)))
+        heads.append(_text(_collapsed((c, ww) for c, ww in s if ww > w)))
+    return tails, heads
+
+
+def stop_closures(cuts: Sequence[Tuple[float, float]], raw: Sequence[Tuple[str, float]],
+                  expected: Sequence[Tuple[str, int]], script_with_stop=None,
+                  t0: float = 0.0, t1: float = float("inf")) -> List[int]:
+    """Indices of the cuts that are the closure of a stop inside a word, not pauses.
+
+    A slow reader holds the closure of a doubled stop (تَزَكَّىٰ, ثَجَّاجًا) for longer than
+    ``MIN_PAUSE_SEC``, and the word goes on after the silence.  The script heard on the two
+    sides shows which of the two it is: the inside of one word of the ayah with a stop letter at
+    the silence, or a word ended the way a stop ends it followed by a word begun afresh.  A cut
+    is a closure only when the first reading fits within ``CLOSURE_MAX_COST`` letters and fits
+    better than the second by ``CLOSURE_MARGIN``; anything less clear stays a pause, which the
+    later steps check against the words.
+
+    raw: (char, seconds) of the heard script; expected: (char, word) read straight through."""
+    X = _collapsed(expected)
+    xs, xw = _text(X), [w for _, w in X]
+    inside = [p for p in range(1, len(X)) if xw[p - 1] == xw[p] and (xs[p - 1] in STOPS or xs[p] in STOPS)]
+    if not inside or not cuts:
+        return []
+    forms = None
+    out: List[int] = []
+    for k, (a, b) in enumerate(cuts):
+        mid = 0.5 * (a + b)
+        left = _text(_collapsed((c, 0) for c, t in raw if t0 <= t < mid))[-TAIL_CHARS:]
+        right = _text(_collapsed((c, 0) for c, t in raw if mid <= t <= t1))
+        # a doubled letter heard on both sides of its own closure is one letter of the word
+        cont = (right[1:] if left and right[:1] == left[-1:] else right)[:TAIL_CHARS]
+        right = right[:TAIL_CHARS]
+        if len(left) < 2 or not cont:
+            continue
+        c_in = min(_dist(left, xs[max(0, p - len(left)):p]) + _dist(cont, xs[p:p + len(cont)]) for p in inside)
+        if c_in > CLOSURE_MAX_COST:
+            continue
+        if forms is None:
+            forms = _stop_forms(expected, script_with_stop)
+        c_stop = (min(_dist(left, t[-len(left):]) for t in forms[0])
+                  + min(_dist(right, h[:len(right)]) for h in forms[1]))
+        if c_stop >= c_in + CLOSURE_MARGIN:
+            out.append(k)
+    return out
+
+
 @dataclass
 class Chunk:
     t0: float                 # seconds: the breath group in the audio
@@ -287,7 +360,11 @@ def plan_reading(y: np.ndarray, sr: int, heard: Sequence[Tuple[str, int, int]], 
             notes.append(f"judged only {T0:.2f}-{T1:.2f}s: extra speech before/after the ayah was left out")
     ht = [f * frame_sec for _, f, _ in hs]
     # 1. cut at silences
+    #    (a silence that is the closure of a stop inside a word is not a cut)
+    raw = [(c, f * frame_sec) for c, f, _ in heard if not c.isspace()]
     cuts = [(a, b) for a, b in pauses(y, sr, min_pause) if a > T0 and b < T1]
+    closures = set(stop_closures(cuts, raw, expected, script_with_stop, T0, T1))
+    cuts = [ab for k, ab in enumerate(cuts) if k not in closures]
     bounds = [T0 - 1.0] + [0.5 * (a + b) for a, b in cuts] + [T1 + 1.0]
     edges = [T0] + [x for ab in cuts for x in ab] + [T1]
     groups: List[Tuple[float, float, List[int]]] = []
@@ -308,7 +385,9 @@ def plan_reading(y: np.ndarray, sr: int, heard: Sequence[Tuple[str, int, int]], 
             if d_anc <= d_free + 1:
                 best = (d_anc, prev_end, prev_end + b_anc)
         d, a, b = best
-        if b <= a or d / max(1, len(H)) > MAX_CHUNK_CER:
+        # (one letter is no evidence of a word read again, unless that letter is the whole word)
+        stray = len(H) == 1 and b > a and a < prev_end and ew.count(ew[a]) > 1
+        if b <= a or d / max(1, len(H)) > MAX_CHUNK_CER or stray:
             chunks.append(Chunk(t0, t1, n=len(H), dist=d))
             spans.append((-1, -1))
             continue
@@ -346,7 +425,6 @@ def plan_reading(y: np.ndarray, sr: int, heard: Sequence[Tuple[str, int, int]], 
     #        the closure of a doubled stop (حَتّـ ... ـىٰ).  Either way the two chunks are one
     #        phrase with a silence inside.
     if script_with_stop is not None:
-        raw = [(c, f * frame_sec) for c, f, _ in heard if not c.isspace()]
         vowels = _DROP
         k = 0
         while k + 1 < len(chunks):

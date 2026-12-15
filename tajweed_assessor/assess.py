@@ -12,10 +12,11 @@ from .align import Segment
 from . import gate as gate_mod
 from . import reading
 from .abstain import Abstain, group_of, rule_group
+from .confidence import LABELLED, side_of
 from .config import Mode, get_mode
 from .rules import REGISTRY, Analysis, analyse
 from .rules.variants import ROUTE_LENGTHS
-from .scoring import Finding, Reference, score_instance, score_norms
+from .scoring import QASR_RULES, Finding, Reference, score_instance, score_norms
 from .text.loader import load_quran
 from .text.phonemizer import phonemize
 
@@ -48,9 +49,11 @@ class LahnError:
     detector: str = "acoustic"
     heard: Optional[str] = None          # phonemes detector: heard / expected phonetic script
     expected_ph: Optional[str] = None
-    # abstain.py: how far past the acceptance boundary, and the conformal confidence that this
-    # is not something certified reciters also do (1 - p-value against their findings)
+    # how far past the acceptance boundary the value lies (norms path: past the flag bound, in spreads)
     excursion: Optional[float] = None
+    # norms path: the probability that a teacher marks this wrong, for the rules with labelled
+    # learner recordings (confidence.py), else None.  Per-instance reference path (abstain.py):
+    # 1 - p-value against what certified reciters also do.
     confidence: Optional[float] = None
     ph_failure: Optional[str] = None     # phonemes detector's own failure, count and excursion
     ph_len: Optional[float] = None
@@ -90,10 +93,17 @@ class Report:
             lines.append(f"  {e.lahn:5s} {e.rule_en} ({e.failure}){tag} word {e.word_index + 1} «{e.word}» "
                          f"@ {e.start:.2f}-{e.end:.2f}s  {e.measure}={e.value:.2f}"
                          + (f" ref {e.ref_median:.2f} [{e.ref_range[0]:.2f},{e.ref_range[1]:.2f}] n={e.n_reciters}"
-                            if e.ref_median is not None else " (uncalibrated)"))
+                            if e.ref_median is not None else " (uncalibrated)")
+                         + (f"  P(teacher marks it wrong)={e.confidence:.2f}"
+                            if e.confidence is not None and e.p_reciters is not None else ""))
         for e in self.unsure:
-            lines.append(f"  unsure {e.rule_en} ({e.failure}) word {e.word_index + 1} «{e.word}» "
-                         f"{e.measure}={e.value:.2f} confidence={e.confidence if e.confidence is None else round(e.confidence, 2)}")
+            how = []
+            if e.p_reciters is not None:
+                how.append(f"{100 * e.p_reciters:.1f}% of certified-reciter values are as extreme")
+            if e.confidence is not None:
+                how.append(f"P(teacher marks it wrong)={e.confidence:.2f}")
+            lines.append(f"  unsure {e.lahn:5s} {e.rule_en} ({e.failure}) word {e.word_index + 1} «{e.word}» "
+                         f"@ {e.start:.2f}-{e.end:.2f}s  {e.measure}={e.value:.2f}" + ("  " + "; ".join(how) if how else ""))
         lines += [f"  note: {c}" for c in self.consistency + self.notes]
         return "\n".join(lines)
 
@@ -347,6 +357,7 @@ class Assessor:
         errors: List[LahnError] = []
         unsure: List[LahnError] = []
         unscored: List[str] = []
+        route_notes: List[str] = []
         length_verdict = {}
         for inst in an.instances:
             key = inst.key(surah, ayah)
@@ -371,7 +382,14 @@ class Assessor:
                     sgs[0].start if sgs else float("nan"), sgs[-1].end if sgs else float("nan"),
                     f.measure, f.value, f.ref_median, [f.ref_min, f.ref_max] if f.ref_min is not None else None,
                     f.n_ref, f.z, True, inst.variant_id, excursion=f.excursion,
-                    confidence=None if f.p is None else 1.0 - f.p, p_reciters=f.p, group=f.group)
+                    p_reciters=f.p, group=f.group)
+                if (self.route == "unknown" and inst.rule_id in QASR_RULES and f.measure == "seconds"
+                        and f.failure.startswith("too_short")):
+                    e.variant = "qasr_munfasil"
+                    route_notes.append(
+                        f"word {inst.word + 1}: the separated madd is short.  That is correct by the routes of Hafs "
+                        "that shorten it (qasr al-munfasil, Tayyibah) and too short by the Shatibiyyah; the route "
+                        "was not declared, so it is listed as unsure")
                 (errors if f.status == "flag" else unsure).append(e)
         if self.phonemes is not None and "phonemes" in self.detectors and ms.parts:
             have = {(e.rule_id, e.word_index): e for e in errors + unsure}
@@ -406,16 +424,37 @@ class Assessor:
                         [min(f.permitted), max(f.permitted)] if f.permitted else None, 0, None, False, None,
                         detector="phonemes", heard=f.heard_ph, expected_ph=f.expected_ph,
                         ph_failure=f.failure, ph_len=f.heard_len)
+                    if v is not None and f.failure not in ("too_long", "extra_nasal"):
+                        # the sound was not heard as the rule makes it (too short, no nasal, another
+                        # letter), at a length the acoustic path did not report: the confidence curve
+                        # of "the phonemes detector reports it", at that length
+                        e.confidence = self.norms.p_error(f.rule_id, "low", v.z, True)
                     unsure.append(e)
                     have[(f.rule_id, f.word)] = e
+        if self.norms.kappa_both is not None:
+            # Two detectors, one fault.  For the rules with teacher-labelled learner recordings, a
+            # length shorter than every certified reciter's that the model also did not hear as the
+            # rule makes it was a real error 95 to 99.7 % of the time (QDAT), so it needs a smaller
+            # margin beyond the reciters than a length standing alone.
+            for e in list(unsure):
+                v = length_verdict.get((e.rule_id, e.word_index))
+                if (e.detector == "both" and e.measure == "seconds" and LABELLED.get(e.rule_id) == "low"
+                        and side_of(e.failure) == "low" and e.ph_failure not in ("too_long", "extra_nasal")
+                        and v is not None and v.status == "unsure" and v.can_flag and v.z is not None
+                        and v.z < -self.norms.z_flag and v.beyond >= self.norms.kappa_both
+                        and not (self.route != "shatibiyyah" and e.rule_id in QASR_RULES)):
+                    unsure.remove(e)
+                    errors.append(e)
         for e in errors + unsure:
             e.start += ms.offset
             e.end += ms.offset
+            if e.measure == "seconds":
+                e.confidence = self.norms.p_error(e.rule_id, e.failure, e.z, e.detector == "both")
         notes = _consistency(an, ms.measured) if "khafi" in self.mode.report else []
         errors.sort(key=lambda e: (e.start, e.lahn))
         unsure.sort(key=lambda e: (e.start, e.lahn))
         return Report(surah, ayah, self.mode.name, an.utterance.text, ms.norm.unit, errors, unscored, notes,
-                      unsure, "ok", list(ms.notes))
+                      unsure, "ok", list(ms.notes) + route_notes)
 
     def _mark_contradicted(self, an: Analysis, measured, errors: List[LahnError], surah: int, ayah: int):
         """A madd length that only the phonemes detector reports, at a madd whose calibrated

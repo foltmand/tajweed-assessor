@@ -62,9 +62,15 @@ MADD_LENGTHS = {
 # "qasr_munfasil": Hafs by Tayyibah routes that shorten the separated madd (e.g. tariq al-Fil
 # ʿan ʿAmr ibn al-Sabbah; al-Nashr 1/321ff), common among Gulf imams.  Each value is added
 # to the permitted lengths.
+# "unknown": the reader's route was not declared, as for a published recitation.  Reciters with
+# ijazah read the separated madd short in one recording and medium in the next, so its length
+# cannot be an error by itself: a short one is listed as "unsure" with a note and never
+# flagged.  Use this for anyone whose route you do not know; a learner who is being taught the
+# Shatibiyyah should be assessed with the default.
 ROUTE_LENGTHS: Dict[str, Dict[str, List[int]]] = {
     "shatibiyyah": {},
     "qasr_munfasil": {"madd_munfasil": [2], "madd_silah_kubra": [2]},
+    "unknown": {"madd_munfasil": [2], "madd_silah_kubra": [2]},
 }
 
 VARIANTS: List[RouteVariant] = [

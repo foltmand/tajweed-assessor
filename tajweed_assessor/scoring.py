@@ -246,6 +246,11 @@ def score_norms(inst: RuleInstance, measured: Dict[str, float], norms, mode: Mod
             v = norms.decide(measure, "madd_tabii", x, "low", "", unit)
             if v.status == "flag":
                 v = replace(v, status="unsure")
+        elif route == "unknown" and inst.rule_id in QASR_RULES and measure == "seconds" and v.side == "low":
+            # the route was not declared: a short separated madd is right by the Tayyibah routes and
+            # wrong by the Shatibiyyah, and the recording cannot say which the reader follows
+            if v.status == "flag":
+                v = replace(v, status="unsure")
         if measured.get("cut") and (measure != "seconds" or v.side == "low"):
             # the recording starts or stops inside this stretch: nothing can be said about it
             v = replace(v, status="none", z=0.0, excess=0.0, beyond=0.0)
