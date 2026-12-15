@@ -27,6 +27,18 @@ Three checks were specified. Two have been run on real audio (13–14 Dec 2026).
 
 **Ikhfa follow-up: plain-noon posterior, tried and switched off** (`PhonemeDetector.ikhfa_posterior`, `ikhfa_max`). Greedy decoding often hears the nasal ں even when the reader pronounced a clear noon. This check measured how much plain-noon probability was left in the aligned nasal, P(ن) / (P(ن) + P(ں)), and flagged values above a limit. The tuning reciters (8 voices) all stayed below 2.6e-6, so the tuning rule gave a limit of 1e-5. On QDAT that raised ikhfa recall from 0.660 to 0.832, but precision fell from 0.894 to 0.726. **On 20 EveryAyah reciters never used for tuning, it wrongly flagged 47 of 113 correct ikhfa readings** at 1e-5. It still flagged 21 at 1e-4 and 8 at 1e-3, mostly noon before shin («مِن شَرِّ»). Only 0.1 spared them, and at that limit it adds nothing on QDAT. **It is off by default**, so ikhfa results are the ones in the table below. Data: `validation-results/unseen-reciters/ikhfa_shares.csv` in the project files.
 
+**Ikhfa, round 4: three more checks, none worth switching on.** QDAT has 701 ikhfa errors. The merged module catches 463 of them (0.894 / 0.660). In 235 of the 238 it misses, greedy decoding hears a perfect hidden noon (ںںں). Three further checks were tried. Each limit was fitted on 17 EveryAyah reciters, then tested on 20 reciters never used for tuning (189 correct ikhfa readings, evaluation ayat) and on QDAT:
+
+| Check | Limit (fitted on 17 reciters) | Unseen-expert flags (of 189) | QDAT ikhfa P / R |
+|---|---|---|---|
+| None (merged module) | | 0 | 0.894 / 0.660 |
+| Noon residue P(ن)/(P(ن)+P(ں)) | 0.0155 | 1 | 0.894 / 0.660 |
+| Ghunnah head of the model, "not nasal" share | 0.379 | 2 | 0.892 / 0.669 |
+| Same, per following letter (ت: 0.329) | per letter | 9 | 0.887 / 0.672 |
+| Clear-noon vs hidden-noon CTC likelihood ratio | | (experts all at most −29 nats) | no gain: the missed errors score like correct readings |
+
+Fitting the residue limit on 17 voices instead of 8 moves it from 1e-5 to 0.0155. That spares the unseen experts but removes all of its QDAT gain. The model does not hear the remaining errors: its phoneme head, its ghunnah head and the likelihood ratio all score them like correct readings. 132 of them are in clips whose munfasil and ghunnah are both labelled correct. More recall needs either human relabelling of those clips, to check whether they are audible errors, or a different acoustic model. `MuaalemCTC.sifat()` now exposes the model's attribute heads (ghunnah, tafkhim, qalqalah and others) for such work. Features: `validation-results/ikhfa-round4/` in the project files.
+
 ### Reciter false flags, evaluation ayat (128 recordings, leave-one-reciter-out)
 
 | System | Learner | Teacher |

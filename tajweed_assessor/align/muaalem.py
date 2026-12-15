@@ -93,6 +93,16 @@ class MuaalemCTC:
         self.head = torch.nn.Linear(w.shape[1], w.shape[0])
         self.head.load_state_dict({"weight": w, "bias": b})
         self.enc.to(device).eval(); self.head.to(device).eval()
+        # attribute (sifat) heads, e.g. "ghonna": [PAD], nasalised, not nasalised
+        self.sifat_heads = {}
+        for k in sd:
+            if k.startswith("level_to_lm_head.") and k.endswith(".weight") and ".phonemes." not in k:
+                name = k.split(".")[1]
+                lin = torch.nn.Linear(sd[k].shape[1], sd[k].shape[0])
+                lin.load_state_dict({"weight": sd[k], "bias": sd[k[:-6] + "bias"]})
+                self.sifat_heads[name] = lin.to(device).eval()
+        self.sifat_vocab: Dict[str, Dict[str, int]] = {
+            k: v for k, v in json.loads((d / "vocab.json").read_text()).items() if k != "phonemes"}
         self.fe = AutoFeatureExtractor.from_pretrained(str(d))
         self.vocab: Dict[str, int] = json.loads((d / "vocab.json").read_text())["phonemes"]
         self.device = device
@@ -101,27 +111,49 @@ class MuaalemCTC:
         if self.cache_dir:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
 
+    def _key(self, wav: np.ndarray) -> str:
+        import hashlib
+        return hashlib.sha1(np.ascontiguousarray(wav, dtype=np.float32).tobytes()).hexdigest()
+
+    def _save(self, f: Path, write) -> None:
+        tmp = f.with_name(f"{f.stem}.{os.getpid()}.tmp{f.suffix}")
+        write(tmp)
+        os.replace(tmp, f)                  # atomic: parallel runs never read a half-written file
+
     def __call__(self, wav: np.ndarray) -> np.ndarray:
         if self.cache_dir is None:
-            return self._run(wav)
-        import hashlib
-        key = hashlib.sha1(np.ascontiguousarray(wav, dtype=np.float32).tobytes()).hexdigest()
-        f = self.cache_dir / f"{key}.npy"
+            return self._run(wav)[0]
+        f = self.cache_dir / f"{self._key(wav)}.npy"
         if f.exists():
             return np.load(f)
-        out = self._run(wav)
-        tmp = f.with_suffix(f".{os.getpid()}.tmp.npy")
-        np.save(tmp, out)
-        os.replace(tmp, f)                  # atomic: parallel runs never read a half-written file
+        out, sif = self._run(wav)
+        self._save(f, lambda t: np.save(t, out))
+        self._save(f.with_suffix(".sifat.npz"), lambda t: np.savez(t, **sif))
         return out
 
-    def _run(self, wav: np.ndarray) -> np.ndarray:
+    def sifat(self, wav: np.ndarray) -> Dict[str, np.ndarray]:
+        """Log-posteriors of every attribute head (e.g. ``ghonna``), frames aligned with the phonemes."""
+        if self.cache_dir is None:
+            return self._run(wav)[1]
+        f = self.cache_dir / f"{self._key(wav)}.sifat.npz"
+        if f.exists():
+            with np.load(f) as z:
+                return {k: z[k] for k in z.files}
+        out, sif = self._run(wav)
+        g = self.cache_dir / f"{self._key(wav)}.npy"
+        if not g.exists():
+            self._save(g, lambda t: np.save(t, out))
+        self._save(f, lambda t: np.savez(t, **sif))
+        return sif
+
+    def _run(self, wav: np.ndarray):
         import torch
         inp = self.fe(wav, sampling_rate=16000, return_tensors="pt").to(self.device)
         with torch.no_grad():
             h = self.enc(inp["input_features"], attention_mask=inp.get("attention_mask")).last_hidden_state
-            return torch.log_softmax(self.head(h)[0], -1).cpu().numpy()
-
+            ph = torch.log_softmax(self.head(h)[0], -1).cpu().numpy()
+            sif = {k: torch.log_softmax(m(h)[0], -1).cpu().numpy() for k, m in self.sifat_heads.items()}
+        return ph, sif
 
 # duration -> harakat calibration for this aligner: harakat = a * (duration / short-vowel unit) ** b.
 # Fitted with validation/calibrate.py on 8 EveryAyah reciters x 12 TUNING ayat (1:1-7, 2:1-5)
@@ -140,4 +172,5 @@ def muaalem_aligner(model: str = DEFAULT_MODEL, device: str = "cpu", refine: boo
     al.harakat_calibration = HARAKAT_CALIBRATION
     al.harakat_rel_tol = HARAKAT_REL_TOL
     al.inv_vocab = m.inv_vocab           # for the phoneme-mismatch detector (phonemes.py)
+    al.model = m                         # attribute heads (m.sifat) for the ghunnah check
     return al
