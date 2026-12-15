@@ -118,24 +118,37 @@ class CTCAligner:
     def __init__(self, emission_fn: Callable[[np.ndarray], np.ndarray], phone_map: Dict[str, List[int]],
                  blank: int = 0, frame_shift: Optional[float] = 0.02,
                  expand: Optional[Callable[[Sequence[Phone], int, List[int]], List[int]]] = None,
-                 refine: bool = False, refine_win: float = 0.06):
+                 refine: bool = False, refine_win: float = 0.06, boundary_params: Optional[Dict] = None):
         self.emission_fn = emission_fn
         self.refine = refine            # move late CTC boundaries to the spectral change point
         self.refine_win = refine_win
+        # refine.py: per class pair, how every boundary is moved to the acoustic landmark
+        # (None: boundaries stay on the model's frame grid)
+        self.boundary_params = boundary_params
         self.expand = expand      # optional: (phones, k, tokens) -> tokens, e.g. madd as repeated tokens
         self.phone_map = phone_map
         self.blank = blank
         self.frame_shift = frame_shift
 
-    def align(self, wav: np.ndarray, sr: int, phones: Sequence[Phone]) -> List[Segment]:
+    def emit(self, wav: np.ndarray) -> np.ndarray:
+        """Log-posteriors of the whole recording (kept in ``last_emission``)."""
+        em = np.asarray(self.emission_fn(wav), dtype=np.float32)
+        self.last_emission = em          # reused by the phoneme-mismatch detector
+        return em
+
+    def align(self, wav: np.ndarray, sr: int, phones: Sequence[Phone],
+              emission: Optional[np.ndarray] = None) -> List[Segment]:
+        """``emission``: log-posteriors for exactly this stretch of audio (a slice of the whole
+        recording's), so a breath group can be aligned on its own without a second model pass."""
         import torch
         import torchaudio.functional as F
 
         if sr != 16000:
             raise ValueError("resample to 16 kHz first")
         idx = surface_indices(phones)
-        em = np.asarray(self.emission_fn(wav), dtype=np.float32)
-        self.last_emission = em          # reused by the phoneme-mismatch detector
+        if not idx:
+            return []
+        em = self.emit(wav) if emission is None else np.asarray(emission, dtype=np.float32)
 
         def targets(expand):
             tokens: List[int] = []
@@ -199,6 +212,15 @@ class CTCAligner:
                     a.end = b.start = cut
                 else:
                     a.end = v_end
+        if out:
+            # the last sound runs on until the silence (CTC marks only where it starts)
+            last = out[-1]
+            last.end = max(last.end, _voiced_until(wav, sr, last.end, len(wav) / sr))
+        self.raw_bounds = [(s.start, s.end) for s in out]     # before the landmark correction
+        if out and self.boundary_params is not None:
+            from .refine import phone_class, refine_segments
+            refine_segments(wav, sr, out, [phone_class(phones[s.phone_index].sym, phones[s.phone_index].kind)
+                                           for s in out], self.boundary_params)
         return out
 
     @classmethod
