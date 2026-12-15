@@ -58,15 +58,21 @@ def harakah_unit(segments: Sequence[Segment], phones: Sequence[Phone]) -> float:
     vowels and does not depend on how the reciter treats madd (which is what
     is being assessed).  Vowels before a pause are excluded (final lengthening).
     """
+    d = short_vowel_durations(segments, phones)
+    if not d:
+        return 0.12
+    return float(np.clip(np.median(d), 0.05, 0.40))
+
+
+def short_vowel_durations(segments: Sequence[Segment], phones: Sequence[Phone]) -> List[float]:
+    """Durations of the short vowels that are not before a pause (all of them if fewer than 3)."""
     d = [s.dur for k, s in enumerate(segments)
          if phones[s.phone_index].kind == "V" and not phones[s.phone_index].is_long
          and k + 1 < len(segments) and (segments[k + 1].start - s.end) < 0.05]
     if len(d) < 3:
         d = [s.dur for s in segments if phones[s.phone_index].kind == "V"
              and not phones[s.phone_index].is_long]
-    if not d:
-        return 0.12
-    return float(np.clip(np.median(d), 0.05, 0.40))
+    return d
 
 
 # ------------------------------------------------------------ nasality
@@ -228,6 +234,7 @@ class SpeakerNorm:
     # "n short vowels" (madd lazim is ~20 short-vowel lengths, not 6), so a linear unit
     # over-measures; (a, b) is fitted per aligner on tuning ayat (see validation/calibrate.py).
     calibration: Tuple[float, float] = (1.0, 1.0)
+    unit_n: int = 0                                    # short vowels the unit was taken from (0: given)
 
     def harakat(self, seconds: float) -> float:
         a, b = self.calibration
@@ -238,6 +245,7 @@ def speaker_norm(y, sr, segments, phones, max_formant: float = 5000.0,
                  calibration: Tuple[float, float] = (1.0, 1.0), unit: Optional[float] = None) -> SpeakerNorm:
     """``unit``: seconds per harakah to use instead of this recording's own estimate (e.g. the
     median over a whole session of the same reciter, which is steadier on short ayat)."""
+    unit_n = 0 if unit else len(short_vowel_durations(segments, phones))
     unit = unit or harakah_unit(segments, phones)
     by_q: Dict[str, List[float]] = {}
     for k, s in enumerate(segments):
@@ -251,7 +259,7 @@ def speaker_norm(y, sr, segments, phones, max_formant: float = 5000.0,
         if np.isfinite(v):
             by_q.setdefault(p.sym[0], []).append(v)
     ref = {q: (float(np.mean(v)), float(max(np.std(v), 80.0))) for q, v in by_q.items() if len(v) >= 2}
-    return SpeakerNorm(unit, ref, max_formant, tuple(calibration))
+    return SpeakerNorm(unit, ref, max_formant, tuple(calibration), unit_n)
 
 
 def _vowel_next_to(segments, k, phones):
@@ -273,6 +281,12 @@ def measure_instance(inst, y, sr, segments: List[Segment], phones: Sequence[Phon
         return out
     t0 = segments[ks[0]].start
     t1 = segments[ks[-1]].end
+    if {"duration", "nasal_duration", "gemination"} & set(inst.measures):
+        # plain seconds (judged against the reciters' pooled norms, norms.py) and whether the
+        # sound is followed by a pause (a sound held into a stop is its own context)
+        out["seconds"] = t1 - t0
+        nxt_start = segments[ks[-1] + 1].start if ks[-1] + 1 < len(segments) else None
+        out["before_pause"] = 1.0 if (nxt_start is None or nxt_start - t1 >= 0.05) else 0.0
     for m in inst.measures:
         if m == "duration":
             out["harakat"] = norm.harakat(t1 - t0)

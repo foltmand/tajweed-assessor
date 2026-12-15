@@ -15,7 +15,7 @@ from .abstain import Abstain, group_of, rule_group
 from .config import Mode, get_mode
 from .rules import REGISTRY, Analysis, analyse
 from .rules.variants import ROUTE_LENGTHS
-from .scoring import Finding, Reference, score_instance
+from .scoring import Finding, Reference, score_instance, score_norms
 from .text.loader import load_quran
 from .text.phonemizer import phonemize
 
@@ -56,6 +56,10 @@ class LahnError:
     ph_len: Optional[float] = None
     ph_excursion: Optional[float] = None
     ph_group: Optional[str] = None
+    # norms path: share of certified-reciter values at least as extreme as this one, and the
+    # pool it was judged against (e.g. "seconds|ghunnah_mushaddadah|")
+    p_reciters: Optional[float] = None
+    group: Optional[str] = None
 
 
 @dataclass
@@ -144,7 +148,7 @@ class Assessor:
                  quran=None, max_formant: float = 5000.0, phonemes=None,
                  detectors: Sequence[str] = ("acoustic", "phonemes"),
                  policy: Optional[Dict[str, str]] = None, abstain="default", route: str = "shatibiyyah",
-                 gate: bool = True, detect_pauses: bool = True):
+                 gate: bool = True, detect_pauses: bool = True, norms="auto"):
         self.aligner = aligner
         self.policy = dict(RULE_POLICY if policy is None else policy)
         self.phonemes = phonemes
@@ -163,6 +167,10 @@ class Assessor:
         self.route = route
         self.gate = gate                 # crop extra speech, refuse recordings the model cannot follow
         self.detect_pauses = detect_pauses
+        # norms: pooled norms of certified reciters fitted for this aligner (norms.py).  "auto"
+        # takes the aligner's own (the Quran Muʿallim aligner carries the bundled table); None
+        # scores against the per-instance reference as before.
+        self.norms = getattr(aligner, "norms", None) if isinstance(norms, str) and norms == "auto" else norms
 
     def analysis(self, surah: int, ayah: int, pause_after: Sequence[int] = ()) -> Analysis:
         return analyse(phonemize(self.quran[(surah, ayah)].text, surah, ayah, pause_after=pause_after))
@@ -270,6 +278,8 @@ class Assessor:
         if ms.status != "ok":
             return Report(surah, ayah, self.mode.name, an.utterance.text, float("nan"), [], [], [], [],
                           ms.status, list(ms.notes))
+        if self.norms is not None:
+            return self._judge_norms(ms)
         measured = ms.measured
         pos = {sg.phone_index: sg for sg in segs}
         words = an.utterance.words
@@ -312,6 +322,96 @@ class Assessor:
                 verdict = self._verdict(e)
                 (keep if verdict == "flag" else unsure).append(e)
             errors = keep
+        return Report(surah, ayah, self.mode.name, an.utterance.text, ms.norm.unit, errors, unscored, notes,
+                      unsure, "ok", list(ms.notes))
+
+    # a phonemes-detector length that the measured length contradicts by this much is dropped:
+    # the model's letter count collapses on long held vowels, the measured seconds do not
+    CONTRADICTED_Z = 1.0
+
+    def reader_unit(self, ms: "Measurement") -> float:
+        """The reader's seconds per short vowel as the norms use it (shrunk towards the reciters'
+        median when the recording has few short vowels; a given session unit is trusted)."""
+        n = getattr(ms.norm, "unit_n", 0)
+        return self.norms.unit(ms.norm.unit, n if n else 1e9)
+
+    def _judge_norms(self, ms: "Measurement") -> Report:
+        """Judge against the pooled norms of certified reciters (norms.py): a finding is a flag
+        only beyond anything they produce, by a margin; the outer 2.5 % of what they do is unsure."""
+        surah, ayah, an, segs = ms.surah, ms.ayah, ms.an, ms.segs
+        pos = {sg.phone_index: sg for sg in segs}
+        words = an.utterance.words
+        unit = self.reader_unit(ms)
+        errors: List[LahnError] = []
+        unsure: List[LahnError] = []
+        unscored: List[str] = []
+        length_verdict = {}
+        for inst in an.instances:
+            key = inst.key(surah, ayah)
+            m = ms.measured.get(key, {})
+            if not m:
+                unscored.append(key)
+                continue
+            fs, vs = score_norms(inst, m, self.norms, self.mode, unit, self.route)
+            if "seconds" in vs:
+                length_verdict[(inst.rule_id, inst.word)] = vs["seconds"]
+            if "acoustic" not in self.detectors:
+                continue
+            for f in fs:
+                if not f.reported:
+                    continue
+                rule = REGISTRY[inst.rule_id]
+                sgs = [pos[i] for i in inst.phone_idx if i in pos]
+                p0 = an.phones[inst.phone_idx[0]]
+                e = LahnError(
+                    f.lahn, inst.rule_id, rule.name_en, rule.name_ar, f.failure, surah, ayah, inst.word,
+                    words[inst.word] if inst.word < len(words) else "", inst.char, p0.letter,
+                    sgs[0].start if sgs else float("nan"), sgs[-1].end if sgs else float("nan"),
+                    f.measure, f.value, f.ref_median, [f.ref_min, f.ref_max] if f.ref_min is not None else None,
+                    f.n_ref, f.z, True, inst.variant_id, excursion=f.excursion,
+                    confidence=None if f.p is None else 1.0 - f.p, p_reciters=f.p, group=f.group)
+                (errors if f.status == "flag" else unsure).append(e)
+        if self.phonemes is not None and "phonemes" in self.detectors and ms.parts:
+            have = {(e.rule_id, e.word_index): e for e in errors + unsure}
+            for part in ms.parts:
+                if not (part.aligned and part.heard and part.judged[1] > part.judged[0]):
+                    continue
+                for f in self.phonemes.judge(self._part_view(an, part), part.heard, self.mode.name):
+                    if not (part.judged[0] <= f.word < part.judged[1]) or f.lahn not in self.mode.report:
+                        continue
+                    e = have.get((f.rule_id, f.word))
+                    if e is not None:
+                        e.detector = "both"
+                        e.heard, e.expected_ph = f.heard_ph, f.expected_ph
+                        e.ph_failure, e.ph_len = f.failure, f.heard_len
+                        continue
+                    v = length_verdict.get((f.rule_id, f.word))
+                    if f.heard_len is not None and v is not None and v.z is not None:
+                        short = f.failure.startswith("too_short") or f.failure == "not_geminated"
+                        if (short and v.z > -self.CONTRADICTED_Z) or (not short and v.z < self.CONTRADICTED_Z):
+                            continue
+                    rule = REGISTRY[f.rule_id]
+                    sgs = [pos[i] for i in f.phone_idx if i in pos]
+                    if not sgs:
+                        sgs = [pos[i] for i, p in enumerate(an.phones) if p.word == f.word and i in pos]
+                    letter = an.phones[f.phone_idx[0]].letter if f.phone_idx else ""
+                    e = LahnError(
+                        f.lahn, f.rule_id, rule.name_en, rule.name_ar, f.failure, surah, ayah, f.word,
+                        words[f.word] if f.word < len(words) else "", f.char, letter,
+                        sgs[0].start if sgs else float("nan"), sgs[-1].end if sgs else float("nan"),
+                        "phoneme_count" if f.heard_len is not None else "phonemes",
+                        f.heard_len if f.heard_len is not None else float("nan"), None,
+                        [min(f.permitted), max(f.permitted)] if f.permitted else None, 0, None, False, None,
+                        detector="phonemes", heard=f.heard_ph, expected_ph=f.expected_ph,
+                        ph_failure=f.failure, ph_len=f.heard_len)
+                    unsure.append(e)
+                    have[(f.rule_id, f.word)] = e
+        for e in errors + unsure:
+            e.start += ms.offset
+            e.end += ms.offset
+        notes = _consistency(an, ms.measured) if "khafi" in self.mode.report else []
+        errors.sort(key=lambda e: (e.start, e.lahn))
+        unsure.sort(key=lambda e: (e.start, e.lahn))
         return Report(surah, ayah, self.mode.name, an.utterance.text, ms.norm.unit, errors, unscored, notes,
                       unsure, "ok", list(ms.notes))
 

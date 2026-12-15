@@ -80,6 +80,11 @@ class Finding:
     # measure's spread (or relative length for calibrated madd); None when uncalibrated.
     # abstain.py compares it with what certified reciters produce to decide flag vs unsure.
     excursion: Optional[float] = None
+    # norms path (norms.py): "flag" or "unsure", the share of certified-reciter values at least
+    # as extreme, and the pool the value was judged against
+    status: str = "flag"
+    p: Optional[float] = None
+    group: str = ""
 
 
 def _robust(vals: Sequence[float], floor: float):
@@ -179,6 +184,80 @@ def score_instance(inst: RuleInstance, measured: Dict[str, float], ref: Optional
                                 calibrated, lahn in mode.report,
                                 None if excursion is None else max(0.0, float(excursion))))
     return findings
+
+
+# ---------------------------------------------------------------- pooled norms
+def _norm_specs(inst: RuleInstance) -> List[Tuple[str, str, str, str]]:
+    """(measure, side, failure when low, failure when high) for the norms path."""
+    e = inst.expected
+    out = []
+    for m in inst.measures:
+        if m == "duration":
+            out.append(("seconds", "both", "too_short", "too_long"))
+        elif m == "nasal_duration":
+            if e.get("ghunnah_extended") is False:
+                out.append(("seconds", "high", "", "ghunnah_extended"))
+            else:
+                out.append(("seconds", "both", "too_short", "too_long"))
+        elif m == "gemination":
+            out.append(("seconds", "low", "not_geminated", ""))
+        elif m == "f2":
+            h = e.get("heavy")
+            if h is True:
+                out.append(("heavy_db", "low", "not_heavy", ""))
+            elif h is False:
+                out.append(("heavy_db", "high", "", "not_light"))
+        elif m == "burst":
+            if e.get("burst", True):
+                out.append(("release_db", "low", "no_burst", ""))
+                out.append(("release_rel", "high", "", "vowelled_release"))
+        elif m == "nasalisation":
+            if e.get("nasal") is False:
+                out.append(("nasal_db", "high", "", "extra_nasal"))
+            else:
+                out.append(("nasal_db", "low", "no_nasal", ""))
+        elif m == "phone_identity":
+            out.append(("gop", "low", "wrong_phone", ""))
+    return out
+
+
+QASR_RULES = ("madd_munfasil", "madd_silah_kubra")
+
+
+def score_norms(inst: RuleInstance, measured: Dict[str, float], norms, mode: Mode, unit: float,
+                route: str = "shatibiyyah") -> Tuple[List[Finding], Dict[str, object]]:
+    """Judge one rule instance against the pooled norms of certified reciters.
+
+    Returns the findings (status "flag" or "unsure") and every verdict by measure (also the
+    "ok" ones; the phonemes detector uses them to tell when its count is contradicted)."""
+    rule = REGISTRY[inst.rule_id]
+    ctx = "pause" if measured.get("before_pause") else ""
+    findings: List[Finding] = []
+    verdicts: Dict[str, object] = {}
+    for measure, side, f_low, f_high in _norm_specs(inst):
+        x = measured.get(measure)
+        if x is None or not np.isfinite(x):
+            continue
+        v = norms.decide(measure, inst.rule_id, x, side, ctx, unit)
+        if route == "qasr_munfasil" and inst.rule_id in QASR_RULES and measure == "seconds" and v.side == "low":
+            # the reader's route shortens the separated madd: it may be as short as a natural madd
+            v = norms.decide(measure, "madd_tabii", x, "low", "", unit)
+        verdicts[measure] = v
+        if v.status not in ("flag", "unsure"):
+            continue
+        failure = f_low if v.side == "low" else f_high
+        if not failure:
+            continue
+        if failure == "too_short" and "too_short_severe" in rule.severity and measure == "seconds":
+            nat = norms.decide("seconds", "madd_tabii", x, "high", "", unit)
+            if nat.status in ("ok",):               # no longer than a natural madd
+                failure = "too_short_severe"
+        lahn = rule.severity.get(failure)
+        if lahn is None:
+            continue
+        findings.append(Finding(inst.rule_id, failure, lahn, measure, float(x), v.median, v.lo_unsure, v.hi_unsure,
+                                v.n, v.z, True, lahn in mode.report, v.excess, v.status, v.p, v.group))
+    return findings, verdicts
 
 
 # ---------------------------------------------------------------- reference

@@ -355,11 +355,13 @@ class PhonemeDetector:
         return out
 
     # ----------------------------------------------------------------- judge
-    def judge(self, an: Analysis, heard: str, mode: str = "teacher") -> List[PhonemeFinding]:
+    def differences(self, an: Analysis, heard: str) -> List[Dict]:
+        """Every difference between the heard and the expected script, before any tolerance:
+        dicts with rule_id, inst, word, kind ("length" | "no_nasal" | "extra_nasal" | "no_burst" |
+        "extra_burst" | "madd_quality" | "wrong_phone"), exp_len, got_len (harakat counts for
+        "length"), error_type, expected_ph, heard_ph."""
         ref, errs = self.explain(an, heard)
-        tols = self.tol.get(mode, DEFAULT_TOL["teacher"])
-        out: List[PhonemeFinding] = []
-        seen = set()
+        out: List[Dict] = []
         for w, rel, e in errs:
             cands = self._candidates(e)
             inst = self._instance(an, w, rel, cands)
@@ -370,17 +372,42 @@ class PhonemeDetector:
             if exp_len is None and e.expected_len is not None and e.expected_len >= 0 \
                     and e.predicted_len is not None and e.predicted_len >= 0:
                 exp_len, got_len = float(e.expected_len), float(e.predicted_len)
+            if exp_len is not None and got_len is not None:
+                kind = "length"
+            elif rid in NASAL_RULES and NASAL_CHAR in e.expected_ph and NASAL_CHAR not in e.preditected_ph:
+                kind = "no_nasal"
+            elif rid in NASAL_RULES and NASAL_CHAR in e.preditected_ph and NASAL_CHAR not in e.expected_ph:
+                kind = "extra_nasal"
+            elif rid.startswith("qalqalah"):
+                kind = "no_burst" if (QALQALAH_CHAR in e.expected_ph and QALQALAH_CHAR not in e.preditected_ph) \
+                    else "extra_burst"
+            elif rid.startswith("madd_"):
+                kind = "madd_quality"
+            else:
+                kind = "wrong_phone"
+            out.append(dict(rule_id=rid, inst=inst, word=w, kind=kind, exp_len=exp_len, got_len=got_len,
+                            error_type=e.error_type, expected_ph=e.expected_ph, heard_ph=e.preditected_ph))
+        return out
+
+    def judge(self, an: Analysis, heard: str, mode: str = "teacher",
+              differences: Optional[List[Dict]] = None) -> List[PhonemeFinding]:
+        tols = self.tol.get(mode, DEFAULT_TOL["teacher"])
+        out: List[PhonemeFinding] = []
+        seen = set()
+        for d in (self.differences(an, heard) if differences is None else differences):
+            rid, inst, w, kind = d["rule_id"], d["inst"], d["word"], d["kind"]
+            exp_len, got_len = d["exp_len"], d["got_len"]
             permitted = None
             failure = None
-            if exp_len is not None and got_len is not None:
+            if kind == "length":
                 if self.strict:
                     permitted = [exp_len]
                 else:
                     h = (inst.expected.get("harakat") if inst else None) or [exp_len]
                     permitted = [float(x) for x in (h if isinstance(h, (list, tuple)) else [h])]
-                kind = "nasal" if rid in NASAL_RULES else "madd"
-                t_short = 0.0 if self.strict else tols[f"{kind}_short"]
-                t_long = 0.0 if self.strict else tols[f"{kind}_long"]
+                k2 = "nasal" if rid in NASAL_RULES else "madd"
+                t_short = 0.0 if self.strict else tols[f"{k2}_short"]
+                t_long = 0.0 if self.strict else tols[f"{k2}_long"]
                 lo, hi = min(permitted), max(permitted)
                 if got_len < lo - t_short:
                     failure = "too_short"
@@ -392,16 +419,15 @@ class PhonemeDetector:
                     failure = "too_long"
                 else:
                     continue
-            elif rid in NASAL_RULES and NASAL_CHAR in e.expected_ph and NASAL_CHAR not in e.preditected_ph:
+            elif kind == "no_nasal":
                 failure = "no_nasal"
-            elif rid in NASAL_RULES and NASAL_CHAR in e.preditected_ph and NASAL_CHAR not in e.expected_ph:
+            elif kind == "extra_nasal":
                 failure = "wrong_phone" if "wrong_phone" in REGISTRY[rid].severity else "extra_nasal"
-            elif rid.startswith("qalqalah"):
-                if QALQALAH_CHAR in e.expected_ph and QALQALAH_CHAR not in e.preditected_ph:
-                    failure = "no_burst"
-                else:
-                    continue                      # an extra release is not a qalqalah error
-            elif rid.startswith("madd_"):
+            elif kind == "no_burst":
+                failure = "no_burst"
+            elif kind == "extra_burst":
+                continue                          # an extra release is not a qalqalah error
+            elif kind == "madd_quality":
                 if not self.strict:
                     continue                      # vowel-quality changes are not judged on madd counts
                 failure = "too_short"
@@ -410,7 +436,7 @@ class PhonemeDetector:
             sev = REGISTRY[rid].severity
             lahn = sev.get(failure)
             if lahn is None:
-                lahn = "jali" if e.error_type in ("tashkeel", "normal") else "khafi"
+                lahn = "jali" if d["error_type"] in ("tashkeel", "normal") else "khafi"
             if rid in LETTER_RULES and not self.letters.get(mode, True):
                 continue
             key = (rid, w)
@@ -418,7 +444,6 @@ class PhonemeDetector:
                 continue
             seen.add(key)
             out.append(PhonemeFinding(rid, w, inst.char if inst else -1, list(inst.phone_idx) if inst else [],
-                                      failure, lahn, e.error_type, e.expected_ph, e.preditected_ph, exp_len,
+                                      failure, lahn, d["error_type"], d["expected_ph"], d["heard_ph"], exp_len,
                                       got_len, permitted))
         return out
-

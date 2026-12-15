@@ -32,7 +32,7 @@ import numpy as np
 MIN_PAUSE_SEC = 0.30     # silence that may be a stop (checked against the words afterwards)
 SILENCE_DB = -35.0       # frame RMS relative to the recording's 95th percentile
 FLOOR_MARGIN_DB = 8.0    # ... or this close to the recording's own noise floor (2nd percentile)
-FLOOR_CAP_DB = -18.0     # the floor rule never calls anything louder than this silent
+FLOOR_CAP_DB = -15.0     # the floor rule never calls anything louder than this silent
 MAX_CHUNK_CER = 0.45     # a chunk further than this from every part of the ayah is extra speech
 MAX_CER = 0.30           # the ayah chunks together: beyond this the model cannot follow the recording
 MIN_COVERAGE = 0.5       # share of the ayah's words that must be found

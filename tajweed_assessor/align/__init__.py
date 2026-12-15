@@ -218,9 +218,14 @@ class CTCAligner:
             last.end = max(last.end, _voiced_until(wav, sr, last.end, len(wav) / sr))
         self.raw_bounds = [(s.start, s.end) for s in out]     # before the landmark correction
         if out and self.boundary_params is not None:
-            from .refine import phone_class, refine_segments
-            refine_segments(wav, sr, out, [phone_class(phones[s.phone_index].sym, phones[s.phone_index].kind)
-                                           for s in out], self.boundary_params)
+            from .refine import change_curve, logmel, phone_class, reclaim_tails, refine_segments
+            ps = [phones[s.phone_index] for s in out]
+            L = logmel(wav, sr)
+            moved = reclaim_tails(wav, sr, out, [p.kind for p in ps], [p.sym for p in ps],
+                                  [bool(p.geminate or p.sym == "ŋ" or (p.nasal and p.harakat)) for p in ps], L)
+            self.reclaimed = moved
+            refine_segments(wav, sr, out, [phone_class(p.sym, p.kind) for p in ps], self.boundary_params,
+                            curve=change_curve(wav, sr, L), acoustic=moved)
         return out
 
     @classmethod
