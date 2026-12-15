@@ -45,7 +45,8 @@ PHONE_MAP: Dict[str, str] = {
     "aː": "َا", "iː": "ِۦ", "uː": "ُۥ", "eː": "۪ـ",
 }
 MADD_CHAR = {"aː": "ا", "iː": "ۦ", "uː": "ۥ", "eː": "ـ"}
-QALQALAH = set("قطبجد")
+QALQALAH = {"q", "tˤ", "b", "ʒ", "d"}      # the sounds themselves (a tanween noon written on a
+                                            # qalqalah letter is not one of them)
 
 
 def _expander(vocab: Dict[str, int]):
@@ -65,7 +66,7 @@ def _expander(vocab: Dict[str, int]):
             if p.geminate:
                 out = out * (4 if p.nasal else 2)   # shadda (+ ghunnah on noon/meem)
             nxt = next((q for q in phones[k + 1:] if not q.deleted), None)
-            if p.letter in QALQALAH and (nxt is None or nxt.kind != "V"):
+            if p.sym in QALQALAH and (nxt is None or nxt.kind != "V"):
                 out.append(qalq)
             return out
         return toks
@@ -102,10 +103,17 @@ class MuaalemCTC:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
 
     def __call__(self, wav: np.ndarray) -> np.ndarray:
-        if self.cache_dir is None:
-            return self._run(wav)
         import hashlib
         key = hashlib.sha1(np.ascontiguousarray(wav, dtype=np.float32).tobytes()).hexdigest()
+        if getattr(self, "_memo", (None,))[0] == key:      # re-alignment of the same audio (pauses)
+            return self._memo[1]
+        out = self._cached(wav, key)
+        self._memo = (key, out)
+        return out
+
+    def _cached(self, wav: np.ndarray, key: str) -> np.ndarray:
+        if self.cache_dir is None:
+            return self._run(wav)
         f = self.cache_dir / f"{key}.npy"
         if f.exists():
             return np.load(f)
@@ -132,12 +140,35 @@ HARAKAT_CALIBRATION = (1.2891, 0.5155)
 HARAKAT_REL_TOL = {"teacher": 0.164, "learner": 0.196}
 
 
+def _bundled(name: str):
+    from importlib import resources
+    try:
+        return json.loads(resources.files("tajweed_assessor").joinpath(f"data/{name}").read_text(encoding="utf-8"))
+    except (FileNotFoundError, OSError):
+        return None
+
+
+def configure(al: CTCAligner, corrected: bool = True) -> CTCAligner:
+    """Attach what was fitted for this aligner: the boundary correction (align/refine.py, fitted on
+    hand-marked boundaries) and the pooled norms of certified reciters (norms.py), which were
+    measured with that correction.  ``corrected=False`` leaves the aligner as in rounds 1-4."""
+    al.harakat_calibration = HARAKAT_CALIBRATION
+    al.harakat_rel_tol = HARAKAT_REL_TOL
+    if corrected:
+        from ..norms import Norms
+        from .refine import params_from_json
+        bp, nm = _bundled("muaalem_boundaries.json"), _bundled("muaalem_norms.json")
+        if bp:
+            al.boundary_params = params_from_json(bp)
+        if bp and nm:
+            al.norms = Norms.from_dict(nm)
+    return al
+
+
 def muaalem_aligner(model: str = DEFAULT_MODEL, device: str = "cpu", refine: bool = True,
-                    cache_dir: Optional[str] = None) -> CTCAligner:
+                    cache_dir: Optional[str] = None, corrected: bool = True) -> CTCAligner:
     m = MuaalemCTC(model, device, cache_dir)
     pm = {k: [m.vocab[c] for c in v] for k, v in PHONE_MAP.items()}
     al = CTCAligner(m, pm, blank=0, frame_shift=None, expand=_expander(m.vocab), refine=refine)
-    al.harakat_calibration = HARAKAT_CALIBRATION
-    al.harakat_rel_tol = HARAKAT_REL_TOL
     al.inv_vocab = m.inv_vocab           # for the phoneme-mismatch detector (phonemes.py)
-    return al
+    return configure(al, corrected)

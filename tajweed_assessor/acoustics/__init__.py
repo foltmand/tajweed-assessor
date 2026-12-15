@@ -35,10 +35,92 @@ except ImportError:  # pragma: no cover
     parselmouth = None
 
 
-def load_audio(path, sr: int = 16000) -> np.ndarray:
+MIN_DECODE_SEC = 0.25
+
+
+def _ffmpeg_decode(path, sr: int) -> Optional[np.ndarray]:
+    """Mono float32 audio decoded by the ffmpeg program, or None when it is absent or fails."""
+    import shutil
+    import subprocess
+    exe = shutil.which("ffmpeg")
+    if exe is None:
+        return None
+    try:
+        r = subprocess.run([exe, "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1",
+                            "-ar", str(sr), "-"], capture_output=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode != 0 or not r.stdout:
+        return None
+    return np.frombuffer(r.stdout, dtype=np.float32).copy()
+
+
+ANTIPHASE = -0.5      # correlation of two channels below which their mean is not the voice
+
+
+def antiphase(y: np.ndarray) -> bool:
+    """True when the first two channels of a (samples, channels) array carry the same sound in
+    opposite phase, so that their mean is close to silence."""
+    if y.ndim != 2 or y.shape[1] < 2 or not len(y):
+        return False
+    a, b = y[:, 0].astype(np.float64), y[:, 1].astype(np.float64)
+    den = float(np.sqrt((a * a).sum() * (b * b).sum()))
+    return den > 0 and float((a * b).sum()) / den < ANTIPHASE
+
+
+def mix_down(y: np.ndarray) -> np.ndarray:
+    """One channel from a (samples, channels) array: the mean of the channels, or half the
+    difference of the first two when they are in opposite phase (:func:`antiphase`).  One
+    EveryAyah reciter's whole set is published like that, and its plain mono mix is noise."""
+    if y.ndim == 1:
+        return y
+    if antiphase(y):
+        return ((y[:, 0].astype(np.float64) - y[:, 1].astype(np.float64)) / 2).astype(y.dtype)
+    return y.mean(axis=1).astype(y.dtype)
+
+
+def _antiphase_mix(path, sr: int) -> Optional[np.ndarray]:
+    """The difference mix of a file whose two channels are in opposite phase, at ``sr``; None for
+    any other file (and for one that cannot be read channel by channel)."""
+    try:
+        import soundfile as sf
+        y, sr0 = sf.read(str(path), dtype="float32", always_2d=True)
+    except Exception:
+        return None
+    if not antiphase(y):
+        return None
+    m = mix_down(y)
+    if sr0 == sr:
+        return m
     import librosa
-    y, _ = librosa.load(str(path), sr=sr, mono=True)
-    return y.astype(np.float32)
+    return librosa.resample(m, orig_sr=sr0, target_sr=sr).astype(np.float32)
+
+
+def load_audio(path, sr: int = 16000) -> np.ndarray:
+    """Mono float32 audio at ``sr``.
+
+    One of the 1,919 EveryAyah mp3 files used in validation makes libmpg123 stop
+    after its first frame (16 ms out of 4.2 s).  A decode shorter than
+    ``MIN_DECODE_SEC`` is therefore tried again with ffmpeg when it is installed,
+    and the longer result is kept.  A stereo file with its channels in opposite
+    phase is mixed as their difference (see :func:`mix_down`).
+    """
+    import librosa
+    try:
+        y, _ = librosa.load(str(path), sr=sr, mono=True)
+        y = y.astype(np.float32)
+    except Exception:
+        y = None
+    if y is None or len(y) < MIN_DECODE_SEC * sr:
+        z = _ffmpeg_decode(path, sr)
+        if z is not None and (y is None or len(z) > len(y)):
+            y = z
+    if y is None:
+        raise ValueError(f"could not decode audio: {path}")
+    z = _antiphase_mix(path, sr)
+    if z is not None and len(z) >= 0.9 * len(y):     # every other file keeps the plain mono mix
+        y = z
+    return y
 
 
 def _clip(y, sr, t0, t1):
@@ -58,15 +140,21 @@ def harakah_unit(segments: Sequence[Segment], phones: Sequence[Phone]) -> float:
     vowels and does not depend on how the reciter treats madd (which is what
     is being assessed).  Vowels before a pause are excluded (final lengthening).
     """
+    d = short_vowel_durations(segments, phones)
+    if not d:
+        return 0.12
+    return float(np.clip(np.median(d), 0.05, 0.40))
+
+
+def short_vowel_durations(segments: Sequence[Segment], phones: Sequence[Phone]) -> List[float]:
+    """Durations of the short vowels that are not before a pause (all of them if fewer than 3)."""
     d = [s.dur for k, s in enumerate(segments)
          if phones[s.phone_index].kind == "V" and not phones[s.phone_index].is_long
          and k + 1 < len(segments) and (segments[k + 1].start - s.end) < 0.05]
     if len(d) < 3:
         d = [s.dur for s in segments if phones[s.phone_index].kind == "V"
              and not phones[s.phone_index].is_long]
-    if not d:
-        return 0.12
-    return float(np.clip(np.median(d), 0.05, 0.40))
+    return d
 
 
 # ------------------------------------------------------------ nasality
@@ -217,6 +305,84 @@ def glottal_dip_db(y, sr, t0, t1) -> float:
     return float(np.median(e) - e.min())
 
 
+# ------------------------------------------------------------ context of a sound
+PAUSE_GAP = 0.05      # seconds between two segments that count as a pause
+FADE_DB = 8.0         # a held sound whose level falls this much from its start to its end runs into a pause
+CUT_TAIL = 0.05       # the recording is "cut" if its last CUT_TAIL seconds are still sounding
+
+
+def _level_db(y, sr, t0, t1) -> float:
+    x = _clip(y, sr, t0, t1)
+    if len(x) < int(0.01 * sr):
+        return float("nan")
+    return float(_db(np.mean(x.astype(np.float64) ** 2)))
+
+
+def edge_cuts(y, sr, floor_db: float = -20.0) -> Tuple[bool, bool]:
+    """(the recording starts, ends) while the reader is sounding, so the first / last sound is
+    incomplete.  Per-ayah reciter files are often cut like this.  The end also counts as cut when
+    full-level sound drops straight into digital silence (a file trimmed in an editor)."""
+    n = int(0.02 * sr)
+    if len(y) < 10 * n:
+        return False, False
+    x = y.astype(np.float64)
+    fr = _db(np.array([np.mean(x[i:i + n] ** 2) for i in range(0, len(x) - n + 1, n)]))
+    top = float(np.percentile(fr, 95))
+    start = bool(_level_db(y, sr, 0.0, CUT_TAIL) > top + floor_db)
+    end = bool(_level_db(y, sr, len(y) / sr - CUT_TAIL, len(y) / sr) > top + floor_db)
+    if not end:
+        loud = np.flatnonzero(fr > top - 25.0)
+        if len(loud):
+            k = int(loud[-1])
+            after = fr[k + 1:k + 3]
+            # no voice in a room dies by 35 dB in 20 ms and 55 dB in 40 ms
+            end = bool(len(after) == 2 and after[0] < top - 35.0 and after[1] < top - 55.0
+                       and fr[max(0, k - 2):k + 1].min() > top - 25.0)
+    return start, end
+
+
+def _fades(y, sr, seg: Segment, edge: float = 0.06) -> bool:
+    """A sound of 0.2 s or more that is FADE_DB quieter at its end than at its start: it dies away
+    into a pause that the segmentation did not split off (typical of reverberant recordings)."""
+    if seg.end - seg.start < 0.2:
+        return False
+    a, b = _level_db(y, sr, seg.start, seg.start + edge), _level_db(y, sr, seg.end - edge, seg.end)
+    return bool(np.isfinite(a) and np.isfinite(b) and a - b >= FADE_DB)
+
+
+def pre_pausal(y, sr, segments: Sequence[Segment], phones: Sequence[Phone], k: int) -> Tuple[bool, bool]:
+    """(no vowel follows segment k before the next pause, that pause is the end of the
+    recording): the sound is in the last syllable before a stop, where reciters lengthen.
+    A pause is a gap between segments, or a sound that fades out."""
+    j = k
+    while True:
+        if j + 1 >= len(segments):
+            return True, True
+        if segments[j + 1].start - segments[j].end >= PAUSE_GAP or _fades(y, sr, segments[j]):
+            return True, False
+        j += 1
+        if phones[segments[j].phone_index].kind == "V":
+            return False, False
+
+
+def word_final(phones: Sequence[Phone], i: int) -> bool:
+    """Phone i is in the last syllable of its word as it is said when stopping on it (the final
+    short vowel or tanween dropped).  A stop is permitted after any word and reciters linger
+    there, so a long sound in this position is never a confident error."""
+    w = phones[i].word
+    rest = []
+    k = i + 1
+    while k < len(phones) and phones[k].word == w:
+        if not phones[k].deleted:
+            rest.append(phones[k])
+        k += 1
+    if rest and rest[-1].sym == "n" and "tanween" in rest[-1].tags:
+        rest = rest[:-1]
+    if rest and rest[-1].kind == "V" and not rest[-1].is_long:
+        rest = rest[:-1]
+    return not any(p.kind == "V" for p in rest)
+
+
 # ------------------------------------------------------------ per instance
 @dataclass
 class SpeakerNorm:
@@ -228,6 +394,9 @@ class SpeakerNorm:
     # "n short vowels" (madd lazim is ~20 short-vowel lengths, not 6), so a linear unit
     # over-measures; (a, b) is fitted per aligner on tuning ayat (see validation/calibrate.py).
     calibration: Tuple[float, float] = (1.0, 1.0)
+    unit_n: int = 0                                    # short vowels the unit was taken from (0: given)
+    cut_start: bool = False                            # the recording starts / stops while the
+    cut_end: bool = False                              # reader is sounding (edge_cuts)
 
     def harakat(self, seconds: float) -> float:
         a, b = self.calibration
@@ -235,8 +404,11 @@ class SpeakerNorm:
 
 
 def speaker_norm(y, sr, segments, phones, max_formant: float = 5000.0,
-                 calibration: Tuple[float, float] = (1.0, 1.0)) -> SpeakerNorm:
-    unit = harakah_unit(segments, phones)
+                 calibration: Tuple[float, float] = (1.0, 1.0), unit: Optional[float] = None) -> SpeakerNorm:
+    """``unit``: seconds per harakah to use instead of this recording's own estimate (e.g. the
+    median over a whole session of the same reciter, which is steadier on short ayat)."""
+    unit_n = 0 if unit else len(short_vowel_durations(segments, phones))
+    unit = unit or harakah_unit(segments, phones)
     by_q: Dict[str, List[float]] = {}
     for k, s in enumerate(segments):
         p = phones[s.phone_index]
@@ -249,7 +421,7 @@ def speaker_norm(y, sr, segments, phones, max_formant: float = 5000.0,
         if np.isfinite(v):
             by_q.setdefault(p.sym[0], []).append(v)
     ref = {q: (float(np.mean(v)), float(max(np.std(v), 80.0))) for q, v in by_q.items() if len(v) >= 2}
-    return SpeakerNorm(unit, ref, max_formant, tuple(calibration))
+    return SpeakerNorm(unit, ref, max_formant, tuple(calibration), unit_n, *edge_cuts(y, sr))
 
 
 def _vowel_next_to(segments, k, phones):
@@ -271,6 +443,33 @@ def measure_instance(inst, y, sr, segments: List[Segment], phones: Sequence[Phon
         return out
     t0 = segments[ks[0]].start
     t1 = segments[ks[-1]].end
+    pp, at_end = pre_pausal(y, sr, segments, phones, ks[-1])
+    first_word = phones[segments[0].phone_index].word
+    in_first_word = all(phones[segments[k].phone_index].word == first_word for k in range(ks[0] + 1))
+    if (at_end and norm.cut_end) or (in_first_word and norm.cut_start):
+        out["cut"] = 1.0                     # the file starts / ends inside this stretch: not measurable
+    lp = phones[inst.phone_idx[-1]]
+    rest = [p for p in phones[inst.phone_idx[-1] + 1:inst.phone_idx[-1] + 3] if p.word == lp.word and not p.deleted]
+    if (lp.kind == "V" and not lp.is_long and (not rest or (len(rest) == 1 and "tanween" in rest[0].tags))) \
+            or ("tanween" in lp.tags and not rest):
+        out["waqf_dropped"] = 1.0            # a word's last short vowel / tanween: not said when stopping on it
+    if {"duration", "nasal_duration", "gemination"} & set(inst.measures):
+        # plain seconds (judged against the reciters' pooled norms, norms.py), whether the sound is
+        # in the last syllable before a pause or dies away into one (its own context), and whether
+        # it is in the last syllable of its word
+        out["seconds"] = t1 - t0
+        # the longest and shortest this stretch can be when one of its boundaries lies in a
+        # stretch the model left blank (Segment.loose_start / loose_end)
+        ls = getattr(segments[ks[0]], "loose_start", None)
+        le = getattr(segments[ks[-1]], "loose_end", None)
+        if ls or le:
+            t0a, t0b = (min(t0, ls[0]), max(t0, ls[1])) if ls else (t0, t0)
+            t1a, t1b = (min(t1, le[0]), max(t1, le[1])) if le else (t1, t1)
+            out["seconds_max"] = t1b - t0a
+            out["seconds_min"] = max(0.0, t1a - t0b)
+        out["before_pause"] = 1.0 if pp else 0.0
+        if word_final(phones, inst.phone_idx[-1]):
+            out["word_final"] = 1.0
     for m in inst.measures:
         if m == "duration":
             out["harakat"] = norm.harakat(t1 - t0)
@@ -308,4 +507,7 @@ def measure_instance(inst, y, sr, segments: List[Segment], phones: Sequence[Phon
             gops = [segments[k].gop for k in ks if segments[k].gop is not None]
             if gops:
                 out["gop"] = float(min(gops))
+            peaks = [segments[k].peak for k in ks if getattr(segments[k], "peak", None) is not None]
+            if peaks:
+                out["gop_peak"] = float(min(peaks))
     return out

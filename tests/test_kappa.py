@@ -27,3 +27,17 @@ def test_report_flags_rule_with_low_system_agreement():
     res = {r.rule_id: r for r in agreement_report(tasks, {"A": t1, "B": t2}, system)}
     assert res["madd_tabii"].passes
     assert not res["noon_ikhfa"].passes and "system" in res["noon_ikhfa"].reason
+
+
+def test_rule_without_errors_or_with_few_items_is_not_tested():
+    tasks = {f"a{i}": "tafkhim_istila" for i in range(12)}
+    tasks.update({f"b{i}": "noon_izhar" for i in range(4)})
+    tasks.update({f"c{i}": "madd_arid" for i in range(12)})
+    t1 = {t: "correct" for t in tasks}
+    t1.update({"b0": "khafi", "c0": "khafi", "c1": "khafi", "c2": "khafi"})
+    t2 = dict(t1)
+    system = {t: "correct" for t in tasks}
+    res = {r.rule_id: r for r in agreement_report(tasks, {"A": t1, "B": t2}, system)}
+    assert not res["tafkhim_istila"].tested and not res["tafkhim_istila"].passes and "no teacher" in res["tafkhim_istila"].reason
+    assert not res["noon_izhar"].tested and "only 4 items" in res["noon_izhar"].reason
+    assert res["madd_arid"].tested and not res["madd_arid"].passes and "system" in res["madd_arid"].reason

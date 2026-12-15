@@ -21,7 +21,7 @@ import subprocess
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Sequence
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -35,6 +35,15 @@ class Segment:
     start: float            # seconds
     end: float
     gop: Optional[float] = None   # log P(expected) - max log P(competitor), per frame mean
+    # the same margin at the frame where the expected token is strongest.  CTC posteriors are
+    # peaky (one frame per token, blanks around it), so the mean over a segment mostly measures
+    # the blank frames; the peak says whether the model ever heard the expected sound there.
+    peak: Optional[float] = None
+    # (earliest, latest) time of this segment's start / end when that boundary was placed inside
+    # a long stretch in which the model wrote nothing (see CTCAligner.align); None otherwise.
+    # A length that is only wrong for some boundary in that stretch is not a confident error.
+    loose_start: Optional[Tuple[float, float]] = None
+    loose_end: Optional[Tuple[float, float]] = None
 
     @property
     def dur(self) -> float:
@@ -118,24 +127,37 @@ class CTCAligner:
     def __init__(self, emission_fn: Callable[[np.ndarray], np.ndarray], phone_map: Dict[str, List[int]],
                  blank: int = 0, frame_shift: Optional[float] = 0.02,
                  expand: Optional[Callable[[Sequence[Phone], int, List[int]], List[int]]] = None,
-                 refine: bool = False, refine_win: float = 0.06):
+                 refine: bool = False, refine_win: float = 0.06, boundary_params: Optional[Dict] = None):
         self.emission_fn = emission_fn
         self.refine = refine            # move late CTC boundaries to the spectral change point
         self.refine_win = refine_win
+        # refine.py: per class pair, how every boundary is moved to the acoustic landmark
+        # (None: boundaries stay on the model's frame grid)
+        self.boundary_params = boundary_params
         self.expand = expand      # optional: (phones, k, tokens) -> tokens, e.g. madd as repeated tokens
         self.phone_map = phone_map
         self.blank = blank
         self.frame_shift = frame_shift
 
-    def align(self, wav: np.ndarray, sr: int, phones: Sequence[Phone]) -> List[Segment]:
+    def emit(self, wav: np.ndarray) -> np.ndarray:
+        """Log-posteriors of the whole recording (kept in ``last_emission``)."""
+        em = np.asarray(self.emission_fn(wav), dtype=np.float32)
+        self.last_emission = em          # reused by the phoneme-mismatch detector
+        return em
+
+    def align(self, wav: np.ndarray, sr: int, phones: Sequence[Phone],
+              emission: Optional[np.ndarray] = None) -> List[Segment]:
+        """``emission``: log-posteriors for exactly this stretch of audio (a slice of the whole
+        recording's), so a breath group can be aligned on its own without a second model pass."""
         import torch
         import torchaudio.functional as F
 
         if sr != 16000:
             raise ValueError("resample to 16 kHz first")
         idx = surface_indices(phones)
-        em = np.asarray(self.emission_fn(wav), dtype=np.float32)
-        self.last_emission = em          # reused by the phoneme-mismatch detector
+        if not idx:
+            return []
+        em = self.emit(wav) if emission is None else np.asarray(emission, dtype=np.float32)
 
         def targets(expand):
             tokens: List[int] = []
@@ -176,29 +198,62 @@ class CTCAligner:
             frames = em[span.start:span.end]
             comp = np.delete(frames, [t, self.blank], axis=1).max(axis=1)
             gop = float(np.mean(frames[:, t] - comp))
+            peak = float(np.max(frames[:, t] - comp))
             if k in segs:
                 s = segs[k]
                 s.end = en
                 s.gop = min(s.gop, gop) if s.gop is not None else gop
+                s.peak = min(s.peak, peak) if s.peak is not None else peak
             else:
-                segs[k] = Segment(k, phones[k].sym, st, en, gop)
+                segs[k] = Segment(k, phones[k].sym, st, en, gop, peak)
         # extend each segment to the start of the next (CTC spikes are narrow)
         out = [segs[k] for k in idx]
+        wrote = np.flatnonzero(em.argmax(-1) != self.blank)     # frames where the model itself wrote a letter
         for a, b in zip(out, out[1:]):
             gap = b.start - a.end
+            marks = (a.end, b.start)                            # last mark of a, first mark of b
             if 0 < gap < 0.25:
                 a.end = b.start
+                if self.refine:
+                    # b's mark was forced onto a frame where the model wrote nothing (it did not
+                    # hear b as written): b really starts somewhere before the next letter the
+                    # model did write.  If the voice holds until then, the boundary is loose.
+                    k = int(np.searchsorted(wrote, int(round(marks[1] / shift))))
+                    nxt = wrote[k] * shift if k < len(wrote) else None
+                    if nxt is not None and nxt > marks[1] + 0.5 * shift and nxt - marks[0] >= 0.25 \
+                            and _voiced_until(wav, sr, marks[0], nxt) >= nxt - 0.02:
+                        a.loose_end = b.loose_start = (marks[0], nxt)
             elif gap > 0:
                 # CTC models emit blanks through a held sound (a long madd or ghunnah):
                 # extend through the voiced part of the gap, stop at the first silence
                 v_end = _voiced_until(wav, sr, a.end, b.start)
                 if self.refine and v_end >= b.start - 0.02:
                     # voiced all the way: the next phone's spike comes late (e.g. a final
-                    # nasal), so put the boundary at the largest spectral change instead
+                    # nasal), so put the boundary at the largest spectral change instead.
+                    # On a very long vowel the model writes its madd letters within the first
+                    # second and nothing after, so this stretch can be a second or two long and
+                    # its largest change need not be the boundary: the stretch is kept with both
+                    # segments, and a length flag has to hold wherever in it the boundary is.
+                    stretch = (a.end, b.start)
                     cut = spectral_change_point(wav, sr, a.end, b.start, win=self.refine_win)
                     a.end = b.start = cut
+                    a.loose_end = b.loose_start = stretch
                 else:
                     a.end = v_end
+        if out:
+            # the last sound runs on until the silence (CTC marks only where it starts)
+            last = out[-1]
+            last.end = max(last.end, _voiced_until(wav, sr, last.end, len(wav) / sr))
+        self.raw_bounds = [(s.start, s.end) for s in out]     # before the landmark correction
+        if out and self.boundary_params is not None:
+            from .refine import change_curve, logmel, phone_class, reclaim_tails, refine_segments
+            ps = [phones[s.phone_index] for s in out]
+            L = logmel(wav, sr)
+            moved = reclaim_tails(wav, sr, out, [p.kind for p in ps], [p.sym for p in ps],
+                                  [bool(p.geminate or p.sym == "ŋ" or (p.nasal and p.harakat)) for p in ps], L)
+            self.reclaimed = moved
+            refine_segments(wav, sr, out, [phone_class(p.sym, p.kind) for p in ps], self.boundary_params,
+                            curve=change_curve(wav, sr, L), acoustic=moved)
         return out
 
     @classmethod

@@ -24,3 +24,7 @@ include = ["tajweed_assessor*"]
 
 [tool.setuptools.package-data]
 tajweed_assessor = ["data/*"]
+
+[tool.pytest.ini_options]
+# Only tests/ holds tests. scripts/test2/ has run_test.py and judge_test.py, which are scripts.
+testpaths = ["tests"]

@@ -344,11 +344,26 @@ for _t, _sv in MADD_SEVERITY.items():
     _first = False
 
 
+def _in_leen_madd(ph, i) -> bool:
+    """The short vowel i is the first half of a madd leen (lazim, or ʿarid at a pause): its
+    length belongs to that madd and is not tested as a short vowel."""
+    j = nxt(ph, i)
+    if j is None or ph[j].kind != "C":
+        return False
+    if "madd_leen_lazim" in ph[j].tags:
+        return True
+    if "leen" not in ph[j].tags:
+        return False
+    k = nxt(ph, j)
+    return k is not None and "waqf_sakin" in ph[k].tags and nxt(ph, k) is None
+
+
 def apply_short_vowels(ph, utt):
     out = []
     for i, p in enumerate(ph):
         if p.kind == "V" and not p.is_long and not p.deleted:
-            out.append(_inst("short_vowel", ph, [i], {"harakat": [1]}, ["duration", "phone_identity"]))
+            measures = ["phone_identity"] if _in_leen_madd(ph, i) else ["duration", "phone_identity"]
+            out.append(_inst("short_vowel", ph, [i], {"harakat": [1]}, measures))
     return out
 
 
@@ -531,8 +546,9 @@ register(Rule("hamzat_wasl_ibtida", "Vowel of hamzat al-wasl when starting", "ه
 
 # ===================================================== articulation (makharij)
 def apply_makharij(ph, utt):
+    # the hidden noon (ikhfa) is not a letter of its own: how it sounds is the ikhfa rule's business
     return [_inst("makharij", ph, [i], {"phone": p.sym}, ["phone_identity"])
-            for i, p in enumerate(ph) if p.kind == "C" and not p.deleted]
+            for i, p in enumerate(ph) if p.kind == "C" and not p.deleted and p.sym != "ŋ"]
 
 
 register(Rule("makharij", "Each letter from its articulation point (no substitution)",

@@ -48,3 +48,56 @@ def test_harakah_unit_is_median_short_vowel():
         segs.append(Segment(i, phones[i].sym, t, t + d))
         t += d
     assert abs(A.harakah_unit(segs, phones) - 0.11) < 1e-9
+
+
+def _voice(seconds=0.5):
+    t = np.arange(int(seconds * SR)) / SR
+    return (0.3 * np.sin(2 * np.pi * 180 * t) * (1 + 0.5 * np.sin(2 * np.pi * 3 * t))).astype(np.float32)
+
+
+def test_mix_down_takes_the_mean_of_ordinary_channels():
+    v = _voice()
+    rng = np.random.default_rng(0)
+    y = np.stack([v, 0.8 * v + 0.01 * rng.standard_normal(len(v)).astype(np.float32)], axis=1)
+    assert not A.antiphase(y)
+    assert np.allclose(A.mix_down(y), y.mean(axis=1))
+    assert A.mix_down(v) is v                                   # one channel is returned as it is
+
+
+def test_mix_down_keeps_the_voice_when_the_channels_are_in_opposite_phase():
+    v = _voice()
+    rng = np.random.default_rng(1)
+    noise = 0.01 * rng.standard_normal(len(v)).astype(np.float32)
+    y = np.stack([v + noise, -v + noise], axis=1)               # the plain mean is the noise alone
+    assert A.antiphase(y)
+    m = A.mix_down(y)
+    assert m.dtype == y.dtype and np.allclose(m, v, atol=1e-6)
+    assert np.sqrt((y.mean(axis=1) ** 2).mean()) < 0.1 * np.sqrt((m ** 2).mean())
+
+
+def test_unrelated_channels_are_not_taken_for_opposite_phase():
+    rng = np.random.default_rng(2)
+    y = rng.standard_normal((4000, 2)).astype(np.float32)
+    assert not A.antiphase(y)
+    assert not A.antiphase(np.zeros((4000, 2), dtype=np.float32))
+
+
+def test_load_audio_reads_an_opposite_phase_file(tmp_path):
+    import soundfile as sf
+    v = _voice(1.0)
+    sf.write(tmp_path / "anti.wav", np.stack([v, -v], axis=1), SR, subtype="FLOAT")
+    sf.write(tmp_path / "plain.wav", np.stack([v, v], axis=1), SR, subtype="FLOAT")
+    anti, plain = A.load_audio(tmp_path / "anti.wav", SR), A.load_audio(tmp_path / "plain.wav", SR)
+    assert len(anti) == len(v) and np.allclose(anti, v, atol=1e-6)
+    assert np.allclose(plain, v, atol=1e-6)
+
+
+def test_load_audio_resamples_an_opposite_phase_file(tmp_path):
+    import soundfile as sf
+    sr0 = 44100
+    t = np.arange(sr0) / sr0
+    v = (0.3 * np.sin(2 * np.pi * 180 * t)).astype(np.float32)
+    sf.write(tmp_path / "anti44.wav", np.stack([v, -v], axis=1), sr0, subtype="FLOAT")
+    y = A.load_audio(tmp_path / "anti44.wav", SR)
+    assert abs(len(y) - SR) <= 1
+    assert abs(np.sqrt((y ** 2).mean()) - np.sqrt((v ** 2).mean())) < 0.01

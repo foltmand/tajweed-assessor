@@ -327,7 +327,13 @@ def _word_phones(units: List[Unit], wi: int, initial: bool, final_waqf: bool,
                 and k <= 3:
             p.tags.add("lam_qamariyya")
         if SHADDA in u.marks:
-            p.geminate = True
+            if initial and len(ph) == 1:
+                # a shaddah on the first letter of a word is written for the idgham of the
+                # previous word's last letter (مِن رَّبِّهِمْ ; ثَجَّاجًا ۝ لِّنُخْرِجَ).  Starting on
+                # the word there is nothing to merge, so the letter is single.
+                p.tags.add("ibtida_single")
+            else:
+                p.geminate = True
         if u.bare and SUKUN not in u.marks:
             p.tags.add("written_bare")
         if HIGH_MEEM in u.marks:
@@ -358,6 +364,7 @@ def _word_phones(units: List[Unit], wi: int, initial: bool, final_waqf: bool,
             add(u.tanween, "V", u, tags={"tanween"})
             add("n", "C", u, tags={"tanween", "written_bare"} if LOW_MEEM in u.marks or HIGH_MEEM in u.marks
                 else {"tanween"})
+            ph[-1].char = u.char + 1      # the noon of tanween is its own sound: located at the mark
             if HIGH_MEEM in u.marks:
                 ph[-1].tags.add("iqlab_mark")
         if SMALL_HIGH_NOON in u.marks:
