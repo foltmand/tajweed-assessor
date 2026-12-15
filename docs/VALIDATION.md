@@ -2,6 +2,13 @@
 
 Every number below comes from an actual run. Nothing is estimated.
 
+**Bottom line (test 2, 15 Dec 2026)**
+- **Zero false flags again, on new people from another site.** 30 Hafs reciters from mp3quran.net, drawn by lot from 65 who had never been used, × the 16 evaluation ayat: 360 recordings, tested once under rules that were pushed before any of their audio was downloaded ([`TEST2_PROTOCOL.md`](TEST2_PROTOCOL.md)). The system as delivered in round 5 gives **0 flags in teacher mode and 0 in learner mode**. The fixed system gives 0 and 0.
+- **Both tests together, system as delivered:** 0 flags on the planned ayat in 679 recordings of 50 reciters who were never used for tuning. 95% upper bounds: 0.44% of recordings, 5.8% of reciters.
+- **Outside the planned ayat the delivered system has one flag, and the fixed system has none.** Ibrahim Al-Asiri 2:1 «الٓمٓ», teacher mode: the same alignment error at a six-count madd as in the first test. The step that was added for it before this test, on other reciters' recordings, holds it back. «الٓمٓ» is the delivered system's weak spot: 2 flags in 46 recordings of 2:1 over the two tests.
+- **Fewer unchecked words.** On all 654 clips the delivered system reports 13 words as not found and cannot follow 3 recordings. The fixed system: 10 and 1. Every word that remains is missing from the clip itself, or cut off in it, because the cut fell inside the ayah.
+- **What the test does not cover.** A quarter of the planned ayat (120 of 480) could not be cut because the reciter joins them to their neighbours. Recall is not measured by this test. No person has listened to anything.
+
 **Bottom line (round 5, 15 Dec 2026)**
 - **Zero false flags on certified reciters the system had never seen.** 20 EveryAyah reciters that were never used for tuning × the 16 evaluation ayat (319 recordings), tested once with code and tables frozen beforehand: **0 flags in teacher mode and 0 in learner mode.** The round 3 code gives 459 and 120 on the same recordings, round 4 gave 11 and 5.
 - **Recall is not kept by confident flags alone.** On QDAT's three labelled rules, with no false flag on any of the 161 speakers, confident flags find 44% of the separated-madd errors, 11% of the ghunnah errors and 30% of the ikhfa errors. Round 3 found 63%, 87% and 66%, with false flags. Counting the new "unsure" output as found gives 72%, 84% and 67%: higher than round 3 for separated madd, level for ikhfa, 3 points lower for ghunnah.
@@ -10,6 +17,87 @@ Every number below comes from an actual run. Nothing is estimated.
 - **Boundary error: 45 ms as the aligner gives it, 24 ms with the correction** (mean, on 143 windows with 1,306 boundaries marked after the correction was frozen). Within 20 ms: 27% and 61%.
 - **Three kinds of rule lost their acoustic check.** The round 3 measures for heavy and light letters, for qalqalah and for the presence of a nasal sound caused 38 of the 62 audited false flags, and no replacement passed. These rules now get only "unsure" notes from the second detector, and their recall is unmeasured.
 - **No person has checked anything yet.** The 62 flags and all 200 gold windows were judged from spectrograms by Claude, which cannot listen. Kappa needs two teachers' labels: the blind set is ready (see "Human checks").
+
+## Test 2: 30 new reciters from another site
+
+The rules of this test are in [`TEST2_PROTOCOL.md`](TEST2_PROTOCOL.md), pushed as commit `8992b47` before any recording of the test reciters was downloaded. The scripts are in [`scripts/test2/`](../scripts/test2/). Nothing in the protocol had to be done differently: every file downloaded, no script was repaired, and the test ran once (15 Dec 2026, 20:07 to 20:32 UTC).
+
+### 1. What was tested
+- **Source.** mp3quran.net publishes whole-surah recordings with the start and end time of every ayah. 65 reciters there read Hafs in their murattal recording and had never been used. 30 were drawn by lot for the test, and 35 stay in reserve, unopened, for a later test.
+- **System A** is round 5 as delivered (commit `6cadedb`). **System B** (commit `d9b99ff`) adds two changes, built only on recordings that were already used:
+  - *A recording is read again when its first or last word is missed.* The model does not hear the first or last word of a recording that is cut right at the speech. The recording is then read again with 0.24 s and 0.48 s of silence added at both ends, and the second reading is kept if it finds more of the ayah's words. A recording whose first and last words were found is never read twice.
+  - *A length flag has to hold wherever a loose boundary is.* On a very long vowel the model writes its madd letters within the first second and nothing until the next consonant. The aligner puts the boundary somewhere in that blank stretch. A length flag at such a boundary now stands only if it holds at the most favourable place in the stretch. Otherwise it becomes "unsure". No boundary and no measured length changes.
+- **Norms and settings** are the same file in both systems. Route `unknown`, both modes, as in the first held-out test.
+
+### 2. The clips
+- 30 reciters × 28 ayat = 840 ayat. The cutting rule (site times plus sound level, no aligner) produced **654 clips, 71 minutes**. 185 ayat have no pause at one end, because the reciter joins them to their neighbours, and one cut was shorter than 0.2 s. These 186 are not tested.
+- **Planned test: 360 clips** of the 480 planned ayat, from all 30 reciters (2 to 16 clips each, 6 reciters with 5 or fewer). Wider set: all 654 clips.
+- 231 clips (90 of the planned ones) are **clear**: both ends in a pause below −20 dB of at least 0.30 s, or at the file's edge.
+- 131 clips (97 of the planned ones) have an end at the weakest pause level, −10 dB. Section 5 shows what that costs.
+- The recordings are stereo MP3 at five sample rates from 22.05 to 48 kHz.
+
+### 3. Result
+
+Flags are confident flags. Every flag on these reciters counts as false.
+
+| | Clips | A teacher | A learner | B teacher | B learner |
+|---|---|---|---|---|---|
+| **Planned test: 16 evaluation ayat (the primary outcome)** | **360, 30 reciters** | **0 flags**, 165 unsure | **0 flags**, 78 unsure | **0 flags**, 166 unsure | **0 flags**, 78 unsure |
+| Wider set: all 28 ayat | 654, 30 reciters | 1 flag, 368 unsure | 0 flags, 184 unsure | 0 flags, 372 unsure | 0 flags, 184 unsure |
+| Planned test, clear clips only | 90, 14 reciters | 0 flags, 39 unsure | 0 flags, 12 unsure | 0 flags, 39 unsure | 0 flags, 12 unsure |
+| Wider set, clear clips only | 231, 26 reciters | 0 flags, 141 unsure | 0 flags, 81 unsure | 0 flags, 141 unsure | 0 flags, 81 unsure |
+| Wider set, system B with the loose-boundary step off | 654 | | | 1 flag, 371 unsure | 0 flags, 184 unsure |
+
+| | A | B |
+|---|---|---|
+| Planned test: words not found / recordings not followed | 10 of 1,687 / 0 | 8 of 1,687 / 0 |
+| Wider set: words not found / recordings not followed | 13 of 3,328 / 3 | 10 of 3,330 / 1 |
+| Clear clips (231): words not found / recordings not followed | 0 / 0 | 0 / 0 |
+| Recordings where a second reading with silence was kept | | 5 (of 13 read again) |
+
+- **The target of zero flags on the planned test is met by both systems.**
+- **How much zero proves.** 0 flags in 360 recordings bounds the rate at 0.83% of recordings (95%), and 0 flagged of 30 reciters bounds it at 9.5% of reciters. With the first held-out test, for system A: 0 in 679 recordings (0.44%) and 0 of 50 reciters (5.8%). On the 90 clear planned clips alone the bound is 3.3% of recordings.
+- **System B stays.** The rule set beforehand: B must have no more flags than A on either set in either mode, and no more words not found plus recordings not followed on the planned test. It has 0 against 0 and 0 against 1 flags, and 8 against 10 words.
+- **The two systems differ on 6 clips only:** the 5 where a second reading was kept, and the one with the flag below. On the other 648 clips they give the same result, entry for entry.
+
+### 4. The one flag
+System A, teacher mode, wider set: **Ibrahim Al-Asiri 2:1 «الٓمٓ»**, the merged meem between lām and mīm reported as too long (3.44 s).
+
+The spectrogram (`audit/ibrahim-asiri_002001_clip.png` in the results folder) shows the vowel of lām, with all its formants, held from 0.21 s to about 3.44 s. There the energy above 1 kHz drops by about 10 dB and the nasal begins. It lasts about one second. The model wrote the letters of the madd before 1.12 s and then nothing until 3.44 s, where it wrote the meem. The aligner put the boundary at the start of that blank stretch, at 1.13 s. So the madd was measured as 0.92 s and the nasal as 3.44 s, when they are about 3.2 s and 1 s.
+
+**Cause: alignment.** It is the error of the first test (al-Qatami 2:1, Hani ar-Rifaʿi 1:7) seen from the other side: there the shortened vowel was flagged, here the lengthened consonant after it. System B knows that this boundary lies somewhere between 1.12 and 3.44 s. At its shortest the nasal is 1.13 s, which is no error, so B lists it as "unsure". The count for system A stands: 1 flag.
+
+Over both tests system A flagged «الٓمٓ» in 2 of 46 recordings of 2:1, and nothing else in 1,213 recordings.
+
+### 5. Words not found, and what the cutting rule got wrong
+System B still reports 10 words as not found (in 9 clips) and cannot follow 1 recording. Each was checked against what the model heard and against the spectrogram of the surah recording around the clip (`audit/words_not_found_1.png`, `_2.png`):
+
+- **In all 9 clips the words are not in the clip.** The cut fell inside the ayah, so the clip starts after its first word or two (5 clips) or ends before its last (4 clips). In one of them (Hasan Saleh 114:5) the last word is there except for its final consonant, and the system drops the whole word.
+- **The recording that cannot be followed** (Ahmad Al Nufais 1:1) is 0.47 s long: the site's times for that ayah are wrong.
+- **Why the cuts were wrong.** All of these ends are at the weakest level of the cutting rule: 0.15 s below −10 dB. In fast recitation with no pause between ayat, the closure of a consonant or a quiet fricative passes for such a pause. The rule should have left these ayat uncut. This is a fault of the cutting rule written for this test, not of the module. The module's answer to a clip with a missing word was "not found", and no flag.
+- **What the fix in system B did.** It read 13 recordings again and kept the second reading for 5. Two one-word recordings of «الٓمٓ» that system A could not follow at all are now followed and judged (Abdulrahman Al-Majed, Anas Alemadi). In three others one more word at the start of the clip is found. No clip with a clear pause at both ends had a missing word in either system.
+
+### 6. "Unsure" on the new reciters
+- 0.46 per recording in teacher mode and 0.22 in learner mode on the planned test. The first held-out test gave 0.51 and 0.29.
+- By reciter, teacher mode, planned test: from 0 in 16 clips (Ahmed Al-trabulsi) to 14 in 13 clips (Khalid Al-Jileel).
+- Most common, teacher mode: a short vowel held long (27), a short separated madd (25), a ghunnah on the long side (14), an ikhfa on the short side (12), a doubled consonant not clearly long (12), letter checks (12), a natural madd on the short side (12).
+
+### 7. Two looks after the test
+Nothing was tuned on these recordings. Both were computed once, to describe them.
+
+- **The strict Shatibiyyah route for every reader** gives 14 teacher-mode flags on the planned test: a separated madd read short in 5:109 by 10 of the 28 reciters who have that clip. Learner mode: 0. The first test gave the same picture (10 of 20 reciters). With route `unknown` these are "unsure".
+- **Smaller margins.** The frozen margin is 1.5 spreads beyond every certified value. At 1.0 the planned test and the wider set still give 0 flags. At 0.5: 1 flag on the planned test in each mode, 3 and 1 on the wider set. With no margin: 5 flags in 2 recordings of 2 reciters on the planned test, and 11 in 8 recordings of 5 reciters on the wider set in teacher mode. So 2 of the 30 new reciters on the planned ayat, and 5 on all 28, produce a value outside everything the 21 tuning reciters did. The margin is what keeps them from being flagged.
+
+### 8. What this test does not show
+- **Recall.** A system that never flags passes this test. System B's QDAT numbers (0.441 / 0.118 / 0.315 by flags, 0.724 / 0.875 / 0.678 with "unsure") were measured on clips that were already used.
+- **Joined recitation.** 22% of the ayat could not be cut. Reciters who join most ayat are thin in the test: Abdul Aziz Al-Ahmad has 2 planned clips.
+- **Clean edges.** A fifth of the clips end at a weak pause, and at least 10 of them have lost part of a word (the 9 of section 5, and Al-Asiri's 2:1, which starts inside «الٓمٓ»'s "alif"). The clear clips do not have this problem, but they are 90 planned recordings from 14 reciters.
+- **The aligner's error is held back, not repaired.** At a loose boundary the two lengths stay wrong. System B only declines to flag them, so a real error at such a place is "unsure" at most.
+- **Certification** rests on how the site presents its reciters.
+- **Listening.** The flag and the clips with missing words were judged from spectrograms and from what the model heard.
+- These 30 reciters are now used. The next clean test can draw on the 35 in reserve.
+
+Raw outputs: `validation-results/test2/` in the project files (logs, tables, clip lists, audit pictures, scripts).
 
 ## Round 5: zero false flags, with an "unsure" output
 
@@ -192,8 +280,8 @@ Where QDAT's labelled errors fall (the 1,495 judged clips; each length is checke
 - Recall for any rule other than the three QDAT labels. The rules whose measures were withdrawn can only be noted as "unsure".
 - Agreement with teachers. No teacher has labelled anything.
 - Boundary error against a human annotator.
-- A system that finds every word. About 1 to 3 certified recordings in 100 have one word left unchecked (section 7), and the fix is untested.
-- The two alignment errors on a six-count madd (al-Qatami 2:1, Hani ar-Rifaʿi 1:7) are not fixed. Both are outside the planned test set.
+- A system that finds every word. About 1 to 3 certified recordings in 100 have one word left unchecked (section 7), and the fix is untested. (A fix was built afterwards and tested in test 2, above.)
+- The two alignment errors on a six-count madd (al-Qatami 2:1, Hani ar-Rifaʿi 1:7) are not fixed. Both are outside the planned test set. (Test 2, above, tests a step that holds such flags back.)
 - Behaviour on readers faster than the pool, on children, or on recordings with background noise.
 - The second detector sometimes names the doubling of a lam («ٱللَّهُ», «ٱلصَّمَدُ») as idgham of similar letters instead of shaddah. It is an "unsure" note either way.
 
@@ -386,6 +474,8 @@ This reports, per rule, teacher-teacher and system-teacher kappa (3-class and bi
 ## Reproduce
 
 ```bash
+# test 2: the draw, the downloads, the cuts and both systems (see scripts/test2/README.md for the folders)
+cd scripts/test2 && python select_reciters.py && python fetch.py test 4 && python cut.py test && ./run_group.sh test
 # round 5: pooled norms from the tuning reciters, leave-one-reciter-out, confidence curves from QDAT,
 # then the held-out reciters (folder names of both sets: validation-results/round5/split.json)
 pip install -e .[ctc,qdat,phonemes,dev] safetensors huggingface_hub

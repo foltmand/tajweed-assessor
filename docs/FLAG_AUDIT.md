@@ -104,3 +104,15 @@ Mode T is teacher, L is learner. Flags 60 to 62 are the learner-mode copies of 3
 | 60 | L | Abdullah Basfar | 112:1 | أَحَدٌ | qalqalah_kubra / vowelled_release | measurement | Normal release of 100 to 200 ms at a stop; the reference was mostly 0 ms because the voicing tracker failed on the other reciters |
 | 61 | L | Abdullah Basfar | 113:2 | خَلَقَ | qalqalah_kubra / vowelled_release | measurement | Normal release of 100 to 200 ms at a stop; the reference was mostly 0 ms because the voicing tracker failed on the other reciters |
 | 62 | L | Minshawy | 5:109 | أُجِبْتُمْ | qalqalah_sughra / vowelled_release | measurement | The "echo" was voicing that continues through the following voiced consonant |
+
+## Flags on certified reciters since round 5
+
+The round 5 system has been tested twice on reciters it had never seen (20 from EveryAyah, 30 from mp3quran.net). On the planned ayat it raised no flag in either test. On the wider set of 28 ayat it raised these, all in teacher mode, all at a six-count madd:
+
+| Test | Reciter | Ayah | Word | Rule / failure | Cause | What the spectrogram shows |
+|---|---|---|---|---|---|---|
+| 1 | Nasser al-Qatami | 2:1 | الٓمٓ | madd_lazim_harfi / too_short | alignment | The /iː/ of mīm lasts about 2.9 s. The aligner ended it after 1.0 s and gave the rest to the /m/ |
+| 1, with the unfound words put back | Hani ar-Rifaʿi | 1:7 | ٱلضَّآلِّينَ | madd_lazim_kalimi / too_short | alignment | The vowel is held for about 1.9 s. The aligner ended it after 1.05 s and gave the rest to the /l/ |
+| 2 | Ibrahim Al-Asiri | 2:1 | الٓمٓ | meem_idgham_mithlayn / too_long | alignment | The /aː/ of lām is held for about 3.2 s and the merged meem for about 1 s. The aligner ended the vowel after 0.92 s and gave the rest to the meem (3.44 s) |
+
+In all three the model writes the letters of the madd within the first second and nothing more until the next consonant, and the aligner places the boundary inside that blank stretch. From commit `d9b99ff` the stretch is kept with both sounds, and a length flag stands only if it holds wherever in the stretch the boundary is. With that step none of the three is a flag: each is listed as "unsure". The first two were known when the step was written. The third was found by the second test, which was run after the step was frozen.

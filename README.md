@@ -29,6 +29,10 @@ Uthmani text (KFGQPC, or Tanzil as a fallback)
 
 A recording the model cannot follow is reported as unassessable, with no errors.
 
+**Two safeguards** (`assess.py`, `align/`):
+- *A second reading.* The model does not hear the first or last word of a recording that is cut right at the speech. When the first or last word of the ayah is not found, the recording is read again with a little silence added at both ends, and the reading that finds more words is kept (`edge_pads`).
+- *Loose boundaries.* On a very long vowel the model marks the vowel's start and the next consonant, and nothing in between, so the boundary between the two is not known exactly. A length error there is reported as an error only if it holds wherever in that stretch the boundary lies. Otherwise it is listed as unsure (`loose_boundary`).
+
 **Strictness modes** (`config.py`) run on the same engine:
 - `learner`: reports lahn jali only.
 - `teacher`: reports jali and khafi.
@@ -47,7 +51,7 @@ Other aligners have no pooled norms. They use the older per-word comparison with
 
 ```bash
 pip install -e .[ctc,qdat,phonemes,dev]
-pytest                                   # 93 tests
+pytest                                   # 107 tests
 tajweed phonemize 5 109                  # phonemes and every rule instance in an ayah
 tajweed rules                            # the rule catalogue (see docs/RULES.md)
 
@@ -67,11 +71,12 @@ These two checks compare independent context rules against the mushaf's own orth
 
 ## Validation: built, and what is still needed
 
-See [docs/VALIDATION.md](docs/VALIDATION.md). In short (round 5, December 2026):
-- 20 certified reciters never used for tuning, 319 recordings, tested once: 0 false flags in teacher mode and 0 in learner mode.
-- On QDAT learners, confident flags find 44%, 11% and 30% of the separated-madd, ghunnah and ikhfa errors with no false flag on those rules. With "unsure" counted: 72%, 84% and 67%.
+See [docs/VALIDATION.md](docs/VALIDATION.md). In short (December 2026):
+- Two clean tests on certified reciters who were never used for tuning, each run once under rules fixed beforehand: 20 reciters from EveryAyah (319 recordings) and 30 from mp3quran.net (360 recordings, [protocol](docs/TEST2_PROTOCOL.md)). On the planned ayat: 0 false flags in teacher mode and 0 in learner mode in both tests.
+- Outside the planned ayat the round 5 system flagged «الٓمٓ» (2:1) twice in 1,213 recordings, an alignment error at a six-count madd. The loose-boundary safeguard holds these back: 0 flags on all 654 clips of the second test.
+- On QDAT learners, confident flags find 44%, 12% and 32% of the separated-madd, ghunnah and ikhfa errors with no false flag on those rules. With "unsure" counted: 72%, 88% and 68%.
 - Phone boundaries against 143 two-second windows marked after the correction was frozen (marked by Claude from spectrograms, not by ear): mean error 45 ms as the aligner gives them, 24 ms with the correction.
-- Known gaps: in about 1 to 3 recordings in 100 one word is reported as not found and is not checked, and the aligner sometimes ends a six-count madd early (2 teacher-mode flags on certified reciters outside the planned test).
+- Known gaps: a word at the very start or end of a recording is still sometimes reported as not found and is not checked (39 words in the 1,505 QDAT clips; 73 before the second reading was added). At a loose boundary the flag is held back, but the two lengths are still measured wrongly.
 - Not done yet: labels from ijazah-holding teachers (kappa), boundaries marked by a phonetician, and recall for rules that QDAT does not label.
 
 ## AI advisory notice (required when using the Muʿallim aligner)
