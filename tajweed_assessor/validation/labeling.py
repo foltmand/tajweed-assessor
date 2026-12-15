@@ -70,11 +70,18 @@ DEFAULT_RULES = [
 
 
 def export_tasks(items: Iterable, out_dir, rules: Sequence[str] = DEFAULT_RULES,
-                 per_rule_max: Optional[int] = 60, seed: Optional[int] = None, pad: float = 0.6) -> int:
+                 per_rule_max: Optional[int] = 60, seed: Optional[int] = None, pad: float = 0.6,
+                 stratum_of=None, per_stratum_max: Optional[int] = None, repeat_share: float = 0.0) -> int:
     """items: iterable of (recording_id, wav_path, analysis, segments, sr, y).
 
     Returns the number of tasks written.  ``per_rule_max`` caps tasks per rule
     (sampled uniformly) so the teachers' workload stays bounded.
+
+    ``stratum_of(recording_id, instance) -> str`` (e.g. "reciter/flag", "learner/pass") samples
+    up to ``per_stratum_max`` per rule and stratum instead, so the rare system flags and
+    "unsure" findings are not drowned by the many clear passes.  ``repeat_share`` adds that
+    share of tasks a second time under new ids, spread through the list, to measure each
+    teacher's agreement with themselves.
     """
     import soundfile as sf
 
@@ -98,18 +105,32 @@ def export_tasks(items: Iterable, out_dir, rules: Sequence[str] = DEFAULT_RULES,
     chosen = []
     for r, lst in by_rule.items():
         rng.shuffle(lst)
-        chosen += lst[:per_rule_max] if per_rule_max else lst
+        if stratum_of is None:
+            chosen += lst[:per_rule_max] if per_rule_max else lst
+            continue
+        by_s: dict = {}
+        for c in lst:
+            by_s.setdefault(stratum_of(c[0], c[3]), []).append(c)
+        for st, l2 in sorted(by_s.items()):
+            chosen += l2[:per_stratum_max] if per_stratum_max else l2
+    strata = {id(c): (stratum_of(c[0], c[3]) if stratum_of else "") for c in chosen}
     rng.shuffle(chosen)
+    repeats = rng.sample(chosen, int(round(repeat_share * len(chosen)))) if repeat_share else []
+    chosen = [(c, False) for c in chosen] + [(c, True) for c in repeats]
+    rng.shuffle(chosen)
+    tids = [secrets.token_hex(4) for _ in chosen]
+    first_id = {id(c): t for (c, rep), t in zip(chosen, tids) if not rep}
     with open(out / "tasks.csv", "w", newline="", encoding="utf-8") as ft, \
             open(out / "PRIVATE_key.csv", "w", newline="", encoding="utf-8") as fk, \
             open(out / "labels_TEMPLATE.csv", "w", newline="", encoding="utf-8") as fl:
         wt, wk, wl = csv.writer(ft), csv.writer(fk), csv.writer(fl)
         wt.writerow(["task_id", "clip", "surah", "ayah", "ayah_text", "word_number", "word", "rule_ar",
                      "rule_en", "question"])
-        wk.writerow(["task_id", "recording", "rule_id", "instance_key", "start", "end"])
+        wk.writerow(["task_id", "recording", "rule_id", "instance_key", "start", "end", "stratum", "repeat_of"])
         wl.writerow(["task_id", "label", "notes"])
-        for rec_id, wav_path, u, inst, t0, t1, sr, y in chosen:
-            tid = secrets.token_hex(4)
+        for (c, is_rep), tid in zip(chosen, tids):
+            rec_id, wav_path, u, inst, t0, t1, sr, y = c
+            rep_of = first_id[id(c)] if is_rep else ""
             a, b = max(0, int((t0 - pad) * sr)), min(len(y), int((t1 + pad) * sr))
             sf.write(out / "clips" / f"{tid}.wav", np.asarray(y[a:b]), sr)
             rule = REGISTRY[inst.rule_id]
@@ -119,7 +140,8 @@ def export_tasks(items: Iterable, out_dir, rules: Sequence[str] = DEFAULT_RULES,
             q = QUESTION.get(inst.measures[0], "Is the rule applied correctly?")
             wt.writerow([tid, f"clips/{tid}.wav", u.surah, u.ayah, marked, inst.word + 1, word,
                          rule.name_ar, rule.name_en, q])
-            wk.writerow([tid, rec_id, inst.rule_id, inst.key(u.surah, u.ayah), f"{t0:.3f}", f"{t1:.3f}"])
+            wk.writerow([tid, rec_id, inst.rule_id, inst.key(u.surah, u.ayah), f"{t0:.3f}", f"{t1:.3f}",
+                         strata.get(id(c), ""), rep_of])
             wl.writerow([tid, "", ""])
     (out / "PROTOCOL.md").write_text(PROTOCOL, encoding="utf-8")
     return len(chosen)
@@ -136,7 +158,7 @@ def system_labels(key_csv, reports_by_recording, out_csv) -> int:
     n = 0
     with open(key_csv, newline="", encoding="utf-8") as f, open(out_csv, "w", newline="", encoding="utf-8") as g:
         w = csv.writer(g)
-        w.writerow(["task_id", "label"])
+        w.writerow(["task_id", "label", "verdict"])
         for row in csv.DictReader(f):
             rep = reports_by_recording.get(row["recording"])
             if rep is None:
@@ -147,6 +169,7 @@ def system_labels(key_csv, reports_by_recording, out_csv) -> int:
                 if e.rule_id == rule_id and e.word_index == int(word) and e.char_offset == int(char):
                     if order[e.lahn] > order[lab]:
                         lab = e.lahn
-            w.writerow([row["task_id"], lab])
+            unsure = any(e.rule_id == rule_id and e.word_index == int(word) for e in getattr(rep, "unsure", []))
+            w.writerow([row["task_id"], lab, "flag" if lab != "correct" else ("unsure" if unsure else "pass")])
             n += 1
     return n

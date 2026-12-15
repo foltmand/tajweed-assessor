@@ -81,8 +81,9 @@ def decode_audio(audio) -> tuple:
     return y, 16000
 
 
-def span_analysis(quran):
-    """Analysis of the QDAT span with word/char positions of the full ayah."""
+def span_analysis(quran, pause_after=()):
+    """Analysis of the QDAT span with word/char positions of the full ayah.
+    ``pause_after``: full-ayah word indices where the speaker stopped (see gate.word_pauses)."""
     from ..rules import analyse
     from ..text.phonemizer import Utterance, phonemize
 
@@ -90,7 +91,7 @@ def span_analysis(quran):
     words = full.split(" ")
     prefix = " ".join(words[:WORD_SPAN[0]]) + " "
     text = " ".join(words[WORD_SPAN[0]:WORD_SPAN[1]])
-    u = phonemize(text, SURAH, AYAH)
+    u = phonemize(text, SURAH, AYAH, pause_after=[w - WORD_SPAN[0] for w in pause_after])
     for p in u.phones:
         p.word += WORD_SPAN[0]
         p.char += len(prefix)
@@ -110,7 +111,7 @@ def evaluate(root, assessor, limit: Optional[int] = None, on_row=None) -> Dict[s
     orig = assessor.analysis
     base_formant = assessor.max_formant
     skipped: List[str] = []
-    assessor.analysis = lambda s, a, pause_after=(): span_analysis(assessor.quran)
+    assessor.analysis = lambda s, a, pause_after=(): span_analysis(assessor.quran, pause_after)
     try:
         for n, row in enumerate(iter_parquet(root)):
             if limit and n >= limit:

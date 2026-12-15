@@ -1,11 +1,69 @@
 # Validation
 
-Three checks were specified. Two have been run on real audio (13–14 Dec 2026). The third needs human teachers. Every number below comes from an actual run. Nothing is estimated.
+Every number below comes from an actual run. Nothing is estimated.
 
-**Bottom line: the module still does not pass, but combining it with the app's check (round 3) helped on every QDAT rule.**
-- **Round 3 (14 Dec)** adds a second detector, a rebuild of the Tajweed Mufti server's sound-by-sound check (`phonemes.py`). On QDAT in teacher mode, F1 rose from 0.667 to 0.753 (munfasil), 0.404 to 0.911 (ghunnah mushaddadah) and 0.629 to 0.760 (ikhfa).
-- **Reciter false flags** on the 128 held-out recordings: learner mode stays at 3, and teacher mode falls from 62 to 59.
-- **Learner mode** now catches 12.5% of QDAT ghunnah errors (precision 0.95), where a doubled noon is read single, which is lahn jali. Munfasil and ikhfa errors are lahn khafi, so learner mode still reports none of them.
+**Bottom line (round 4, 15 Dec): the module still does not reach zero false flags, and the earlier "59 / 3" did not hold up on voices it had never heard.**
+- On **20 EveryAyah reciters never used for tuning** (319 recordings of the evaluation ayat), the round-3 code gives **459 teacher-mode and 120 learner-mode false flags**. The 8-voice result was overfitted.
+- Round 4 removes most of them at the source. With confidence calibration it leaves **11 teacher-mode and 5 learner-mode flags**, plus **105 / 21 "unsure"** findings that a teacher should check.
+- **Recall is kept only if "unsure" counts.** On QDAT, flags plus unsure keep round-4 recall: munfasil 0.58, ghunnah 0.82, ikhfa 0.57. Confident flags alone catch far less: 0.31, 0.18 and 0.03. At the error rate that zero false flags requires, the current measures cannot separate most learner errors from what certified reciters do.
+- Neither human check has been done yet. The kits are ready (see "Human checks").
+
+## Round 4: why each false flag happens, and fixes at the source
+
+### Raw material
+- **37 EveryAyah reciters** × the 28 tuning and evaluation ayat (1,035 recordings), plus **52 extra tuning ayat** (78:1-20, 87:1-19, 97, 108, 111) for 17 tuning reciters (883 recordings). All 1,505 QDAT clips.
+- **Split, fixed before testing** (`validation/heldout.py`, seed 0): 17 *tuning* reciters (the original 8 plus 9 drawn at random) form the reference and fit the confidence table. **20 *held-out* reciters are never in any reference or fit.** Tuning ayat: 64. Evaluation ayat: 5:109 and 112-114.
+- Every recording is measured once (`Assessor.measure`). Judging (`Assessor.judge`) runs offline, so splits and modes are cheap to rerun.
+
+### Causes found (the round-3 code on the 20 held-out reciters gives 459 teacher-mode flags)
+| Cause | Kind | What was seen | Fix |
+|---|---|---|---|
+| The model cannot follow the recording | measurement | Juhaynee: the greedy transcript is empty or 88% wrong on 27 of 28 clips (not a loudness problem: gain ±20 dB changes nothing). Two EveryAyah files are truncated. | `gate.py`: the transcript is matched to the ayah on its **consonant skeleton**, and a recording with skeleton CER > 0.30 is reported as **unassessable** with no errors. A first version on the full script also refused QDAT clips that held all 3 errors, so tajweed differences are now ignored in this check. |
+| Extra speech | data | 6 reciters' files begin with the istiʿadha or basmala. Ali Jaber adds «صدق الله العظيم». | `gate.py` finds the ayah inside the transcript (semi-global alignment) and cuts the audio to it. |
+| Stop at a pause mark | permitted variant + rule bug | Husary, Minshawi, Basfar and others stop at «أُجِبْتُمْ ۖ» or «لَنَآ ۖ». A stop makes «لَنَآ» madd tabii (2), but **the rule engine ignored stops**: `pause_after` changed the word forms, while munfasil, ikhfa and idgham were still linked across the stop. | Silent gaps of 250 ms or more between words are detected (`gate.word_pauses`). The ayah is re-analysed in waqf/ibtida form, and **no rule now links two words across a stop** (`rules/base.nxt/prv`). |
+| Qasr al-munfasil | permitted variant (other route) | 16 of 37 reciters read munfasil at 2 (Hafs by Tayyibah routes), and some switch between recordings: Budair reads qasr in 2:4 and about 4 in 97:1. | `Assessor(route="qasr_munfasil")` is opt-in, and the default stays Shatibiyyah. In the test, each reciter's route is read from the tuning ayat only. The confidence null is cleaned per reciter and surah. |
+| Phoneme count collapses on long madd | measurement | Dussary 97:1: the spectrogram shows the alif of «إِنَّآ» held for **2.3 s** (≈5 harakat calibrated), but the CTC transcript has 2 madd letters (`validation-results/round4/spec_97_1.png`). | A madd length that only the phonemes detector reports, at a madd whose duration was measured and accepted, is marked *contradicted* and is never more than "unsure". |
+| Noisy measures | measurement | On reciters, F2 (tafkhim), echo/burst (qalqalah), murmur (ikhfa), GOP and consonant length all spread as widely as many errors do. | Confidence calibration (below). |
+
+### Speed normalisation
+Madd and ghunnah were already measured in each recording's own harakah: the median short vowel, then a power law fitted on the tuning ayat. Two alternatives were tested on the tuning reciters and checked on held-out recordings:
+- **A session unit** (the reader's median over all ayat of the same surah) cuts the 90th-percentile error of madd tabii from 13.6% to 11.0% on held-out recordings. It is available as `Assessor.measure(..., harakah_unit=...)` but is not the default, because a learner may submit a single ayah.
+- **Separate exponents** for duration and unit (log h = 0.597 + 0.432 log d − 0.288 log u) give 13.6% → 9.6% for tabii. They do not help muttasil or lazim, which stay at about 30%, and they were not adopted.
+
+Long-madd noise (about 30%) is why a 2-count munfasil and a 4-count munfasil overlap on the measured scale.
+
+### Confidence calibration and "unsure" (`abstain.py`)
+Every finding carries an *excursion*: how far past the acceptance boundary its value lies. The tuning reciters, scored leave-one-reciter-out on the 64 tuning ayat, produce findings that are all false. Their excursions form a null distribution for each detector × measure × rule; a rule with fewer than 30 scored instances falls back to the measure. Each finding's **confidence is 1 − its conformal p-value** against that null. It is **flagged** only if its excursion is larger than every reciter's. Otherwise it is listed under `Report.unsure`. No error labels were used, so QDAT stays blind. The bundled table is `tajweed_assessor/data/abstain.json`. `--abstain none` restores the old behaviour.
+
+### Results: 20 held-out reciters × evaluation ayat (319 recordings, 19 unassessable)
+| System | Learner flags | Teacher flags |
+|---|---|---|
+| Round 3 code (8-reciter reference) | 120 | 459 |
+| Round 4, every finding flagged | 26 | 116 |
+| **Round 4 with calibration** | **5** (+21 unsure) | **11** (+105 unsure) |
+| Round 4 with calibration, Shatibiyyah for every reciter | 5 (+21) | 25 (+109); the extra 14 are qasr al-munfasil |
+
+**The 11 teacher-mode flags left.** None has been confirmed by listening:
+- 3 are GOP letter checks: lam qamariyya in «ٱلْفَلَقِ» and «ٱلْوَسْوَاسِ», and hamzat al-wasl.
+- 3 are Ghamadi 112:2. The EveryAyah clip seems to start in the middle of the joined «أَحَدٌ ٱللَّهُ», which is a data issue.
+- 1 is Ajamy's ʿarid in «ٱلنَّاسِ» at 1.5 harakat. This is probably wasl into the next ayah or rawm.
+- 1 is Parhizgar's tabii in «قَالُوا۟» at 4.65.
+- 2 are Shuraym's lam jalalah (F2).
+- 1 is Yaser Salamah's meem in «أُجِبْتُمْ» held 3 harakat. This is probably a stop at ۖ that was not detected.
+The learner-mode 5 are 3 GOP checks and 2 copies of the Ghamadi clip.
+
+### Results: QDAT, teacher mode, all 1,505 clips (95% CIs by speaker bootstrap; 14 clips unassessable)
+| Rule | Every finding flagged: P / R / F1 | Calibrated, flags only: P / R / F1 | Flags + unsure: recall | Per-speaker recall (median, IQR) |
+|---|---|---|---|---|
+| madd_munfasil | 0.940 / 0.576 / 0.714 (F1 CI 0.64-0.79) | 0.976 / 0.305 / 0.465 | 0.576 | 0.60 (0.10-1.00) |
+| ghunnah_mushaddadah | 0.956 / 0.824 / 0.885 (0.81-0.94) | 0.964 / 0.183 / 0.308 | 0.824 | 1.00 (0.83-1.00) |
+| noon_ikhfa | 0.957 / 0.566 / 0.711 (0.63-0.79) | 0.957 / 0.031 / 0.061 | 0.566 | 0.88 (0.05-1.00) |
+
+The first column is lower than round 3 (0.753 / 0.911 / 0.760). Rerunning with the old 8-reciter reference gives an ikhfa F1 of 0.745: **the wider 17-reciter reference costs ikhfa recall** (0.64 → 0.57). For munfasil, 26 QDAT "error" clips stop at «لَنَآ ۖ», and **those are now judged correct as waqf**, which matches the tajweed (F1 0.738 without pause handling, 0.717 with it). Recall varies strongly by speaker: the IQR runs from about 0.1 to 1.0.
+
+## Human checks (kits ready in the project files, `tajweed-assessor/human-kits/`)
+- **Blind teacher set:** 298 clips (2.5-3.5 h per teacher) from held-out reciters and QDAT learners. It is stratified by system verdict (flag / unsure / pass) and includes 27 repeated clips to measure each teacher's self-agreement. `tajweed kappa` now also reports self-agreement and how often teachers call flag, unsure and pass items errors.
+- **Gold boundaries:** 200 recordings (160 reciters, 40 QDAT) as Praat TextGrids pre-filled by the aligner, with `GOLD_PROTOCOL.md`. `tajweed boundary-error` reports the median, p90 and share within 20 ms per phone class. **Boundary error has not been measured** until a person corrects these files.
 
 ## Round 3: the app's phoneme check as a second detector
 
@@ -131,6 +189,12 @@ This reports, per rule, teacher-teacher and system-teacher kappa (3-class and bi
 ## Reproduce
 
 ```bash
+# round 4: held-out reciters, calibration table, both modes (download the 37 reciters first;
+# reciter folder names are in validation-results/round4/split_and_routes.json)
+tajweed heldout --audio data/reciters --aligner muaalem --cache cache/ \
+  --tune-ayat 1:1-7,2:1-5,78:1-20,87:1-19,97:1-5,108:1-3,111:1-5 --out abstain.json
+tajweed export-gold --audio data/reciters --aligner muaalem --out gold/ --n 200
+tajweed boundary-error --gold gold_corrected/ --pred gold/_aligner/
 pip install -e .[ctc,qdat,phonemes,dev] safetensors huggingface_hub
 tajweed download-everyayah --ayat 1:1-7,2:1-5,5:109,112:1-4,113:1-5,114:1-6 --out data/reciters
 # calibration (already built into --aligner muaalem): fit on the tuning ayat only, with

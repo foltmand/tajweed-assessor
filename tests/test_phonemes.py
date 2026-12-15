@@ -89,7 +89,7 @@ def test_assessor_merges_phoneme_findings(quran, monkeypatch):
     an = _an(quran, 5, 109)
     heard = _ref(an).replace("نَاااا", "نَاا", 1)
     fake = _FakeCTC(an, heard)
-    asr = Assessor(fake, Reference(), "teacher", quran, phonemes=PhonemeDetector())
+    asr = Assessor(fake, Reference(), "teacher", quran, abstain=None, phonemes=PhonemeDetector())
     import tajweed_assessor.assess as A
     monkeypatch.setattr(A, "measure_all", lambda *a, **k: (type("N", (), {"unit": 0.1})(), {}))
     rep = asr.assess(np.zeros(16000, dtype=np.float32), 5, 109)
@@ -97,11 +97,11 @@ def test_assessor_merges_phoneme_findings(quran, monkeypatch):
     e = rep.errors[0]
     assert e.measure == "phoneme_count" and e.value == 2.0 and e.ref_range == [4.0, 5.0]
     # learner mode reports jali only; a munfasil error is khafi
-    rep = Assessor(fake, Reference(), "learner", quran, phonemes=PhonemeDetector()).assess(
+    rep = Assessor(fake, Reference(), "learner", quran, abstain=None, phonemes=PhonemeDetector()).assess(
         np.zeros(16000, dtype=np.float32), 5, 109)
     assert rep.errors == []
     # acoustic-only selection drops it
-    rep = Assessor(fake, Reference(), "teacher", quran, phonemes=PhonemeDetector(), detectors=("acoustic",)).assess(
+    rep = Assessor(fake, Reference(), "teacher", quran, abstain=None, phonemes=PhonemeDetector(), detectors=("acoustic",)).assess(
         np.zeros(16000, dtype=np.float32), 5, 109)
     assert rep.errors == []
 
@@ -126,9 +126,9 @@ def test_policy_phonemes_drops_unconfirmed_acoustic_ghunnah(quran, monkeypatch):
         Finding(inst.rule_id, "too_short", "khafi", "harakat", 1.0, None, None, None, 0, None, False, True)])
     monkeypatch.setattr(ghun, "key", lambda s, a: "x")
     y = np.zeros(16000, dtype=np.float32)
-    rep = fake_measure(Assessor(fake, Reference(), "teacher", quran, phonemes=PhonemeDetector())).assess(y, 5, 109)
+    rep = fake_measure(Assessor(fake, Reference(), "teacher", quran, abstain=None, phonemes=PhonemeDetector())).assess(y, 5, 109)
     assert rep.errors == []                            # acoustic-only ghunnah finding is not confirmed
-    rep = fake_measure(Assessor(fake, Reference(), "teacher", quran, phonemes=PhonemeDetector(),
+    rep = fake_measure(Assessor(fake, Reference(), "teacher", quran, abstain=None, phonemes=PhonemeDetector(),
                                 policy={})).assess(y, 5, 109)
     assert [e.rule_id for e in rep.errors] == ["ghunnah_mushaddadah"]
 

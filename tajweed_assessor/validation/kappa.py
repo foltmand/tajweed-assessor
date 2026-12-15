@@ -201,7 +201,10 @@ def main(argv=None):
     ap.add_argument("--json", help="write full results here")
     a = ap.parse_args(argv)
     with open(a.key, newline="", encoding="utf-8") as f:
-        task_rules = {r["task_id"]: r["rule_id"] for r in csv.DictReader(f)}
+        key = list(csv.DictReader(f))
+    # repeated tasks measure each teacher against themselves; they stay out of the per-rule kappa
+    task_rules = {r["task_id"]: r["rule_id"] for r in key if not r.get("repeat_of")}
+    repeats = [(r["task_id"], r["repeat_of"]) for r in key if r.get("repeat_of")]
     teachers = {}
     for spec in a.teacher:
         name, path = spec.split("=", 1)
@@ -209,6 +212,25 @@ def main(argv=None):
     system = read_labels(a.system) if a.system else None
     res = agreement_report(task_rules, teachers, system, a.threshold)
     print(format_report(res, a.threshold))
+    if repeats:
+        print("\nSelf-agreement on repeated clips (binary correct/error kappa, n):")
+        for n, lab in sorted(teachers.items()):
+            pr = [(lab[x], lab[y]) for x, y in repeats if x in lab and y in lab]
+            if len(pr) >= 2:
+                k = cohen_kappa(binary([p[0] for p in pr]), binary([p[1] for p in pr]), ("correct", "error"))
+                print(f"  {n}: {k:.2f} (n={len(pr)})")
+    if system is not None and a.system:
+        verdict = {}
+        with open(a.system, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                verdict[r["task_id"]] = r.get("verdict", "")
+        cons = consensus(teachers, list(task_rules))
+        print("\nTeacher consensus by system verdict (flag / unsure / pass):")
+        for v in ("flag", "unsure", "pass"):
+            ts = [t for t in cons if verdict.get(t) == v]
+            if ts:
+                err = sum(cons[t] != "correct" for t in ts)
+                print(f"  {v:6s} n={len(ts):4d}  teachers call it an error: {err / len(ts):.0%}")
     if a.json:
         Path(a.json).write_text(json.dumps([asdict(r) for r in res], indent=1), encoding="utf-8")
 
