@@ -35,10 +35,47 @@ except ImportError:  # pragma: no cover
     parselmouth = None
 
 
+MIN_DECODE_SEC = 0.25
+
+
+def _ffmpeg_decode(path, sr: int) -> Optional[np.ndarray]:
+    """Mono float32 audio decoded by the ffmpeg program, or None when it is absent or fails."""
+    import shutil
+    import subprocess
+    exe = shutil.which("ffmpeg")
+    if exe is None:
+        return None
+    try:
+        r = subprocess.run([exe, "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1",
+                            "-ar", str(sr), "-"], capture_output=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode != 0 or not r.stdout:
+        return None
+    return np.frombuffer(r.stdout, dtype=np.float32).copy()
+
+
 def load_audio(path, sr: int = 16000) -> np.ndarray:
+    """Mono float32 audio at ``sr``.
+
+    One of the 1,919 EveryAyah mp3 files used in validation makes libmpg123 stop
+    after its first frame (16 ms out of 4.2 s).  A decode shorter than
+    ``MIN_DECODE_SEC`` is therefore tried again with ffmpeg when it is installed,
+    and the longer result is kept.
+    """
     import librosa
-    y, _ = librosa.load(str(path), sr=sr, mono=True)
-    return y.astype(np.float32)
+    try:
+        y, _ = librosa.load(str(path), sr=sr, mono=True)
+        y = y.astype(np.float32)
+    except Exception:
+        y = None
+    if y is None or len(y) < MIN_DECODE_SEC * sr:
+        z = _ffmpeg_decode(path, sr)
+        if z is not None and (y is None or len(z) > len(y)):
+            y = z
+    if y is None:
+        raise ValueError(f"could not decode audio: {path}")
+    return y
 
 
 def _clip(y, sr, t0, t1):

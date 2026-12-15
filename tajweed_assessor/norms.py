@@ -47,7 +47,7 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 import numpy as np
 
 Z_FLAG = 3.5          # tolerance bound, in robust one-sided standard deviations from the median
-KAPPA = 0.35          # margin beyond the most extreme certified-reciter value, in the same units
+KAPPA = 1.5           # margin beyond the most extreme certified-reciter value, in the same units
 UNSURE_Q = 2.5        # widest outer percentile of the reciters' pool that is reported as "unsure"
 UNSURE_MIN = 0.1      # narrowest
 UNSURE_BUDGET = 0.02  # "unsure" notes a certified reciter should get per recording, pool and side

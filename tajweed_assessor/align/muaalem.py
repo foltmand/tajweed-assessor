@@ -140,12 +140,35 @@ HARAKAT_CALIBRATION = (1.2891, 0.5155)
 HARAKAT_REL_TOL = {"teacher": 0.164, "learner": 0.196}
 
 
+def _bundled(name: str):
+    from importlib import resources
+    try:
+        return json.loads(resources.files("tajweed_assessor").joinpath(f"data/{name}").read_text(encoding="utf-8"))
+    except (FileNotFoundError, OSError):
+        return None
+
+
+def configure(al: CTCAligner, corrected: bool = True) -> CTCAligner:
+    """Attach what was fitted for this aligner: the boundary correction (align/refine.py, fitted on
+    hand-marked boundaries) and the pooled norms of certified reciters (norms.py), which were
+    measured with that correction.  ``corrected=False`` leaves the aligner as in rounds 1-4."""
+    al.harakat_calibration = HARAKAT_CALIBRATION
+    al.harakat_rel_tol = HARAKAT_REL_TOL
+    if corrected:
+        from ..norms import Norms
+        from .refine import params_from_json
+        bp, nm = _bundled("muaalem_boundaries.json"), _bundled("muaalem_norms.json")
+        if bp:
+            al.boundary_params = params_from_json(bp)
+        if bp and nm:
+            al.norms = Norms.from_dict(nm)
+    return al
+
+
 def muaalem_aligner(model: str = DEFAULT_MODEL, device: str = "cpu", refine: bool = True,
-                    cache_dir: Optional[str] = None) -> CTCAligner:
+                    cache_dir: Optional[str] = None, corrected: bool = True) -> CTCAligner:
     m = MuaalemCTC(model, device, cache_dir)
     pm = {k: [m.vocab[c] for c in v] for k, v in PHONE_MAP.items()}
     al = CTCAligner(m, pm, blank=0, frame_shift=None, expand=_expander(m.vocab), refine=refine)
-    al.harakat_calibration = HARAKAT_CALIBRATION
-    al.harakat_rel_tol = HARAKAT_REL_TOL
     al.inv_vocab = m.inv_vocab           # for the phoneme-mismatch detector (phonemes.py)
-    return al
+    return configure(al, corrected)
