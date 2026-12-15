@@ -82,11 +82,11 @@ DEFAULT_TOL: Dict[str, Dict[str, float]] = {
 }
 DEFAULT_LETTERS: Dict[str, bool] = {"teacher": False, "learner": False}
 # Ikhfa read as a clear noon (izhar): share of the plain-noon posterior in the aligned ikhfa
-# segment, P(ن) / (P(ن) + P(ں)).  Certified reciters on the tuning ayat stay below 3e-6; the
-# limit is the tuning rule's value (smallest decade with zero tuning flags), 1e-5, chosen by the
-# user for recall (QDAT P 0.73 / R 0.83; 2 extra teacher flags on held-out reciters).
-# 1e-4 is the more precise alternative (P 0.87 / R 0.70); see docs/VALIDATION.md.
-IKHFA_PLAIN_NOON_MAX: Dict[str, float] = {"teacher": 1e-5, "learner": 1e-5}
+# segment, P(ن) / (P(ن) + P(ں)).  OFF by default (empty): on 20 unseen EveryAyah reciters, a
+# limit of 1e-5 flagged 47 of 113 correct ikhfa readings (1e-4: 21, 1e-3: 8; mostly noon before
+# shin, «مِن شَرِّ»), and only a limit that removes all QDAT gain (0.1) spared them.  Pass
+# ikhfa_max={"teacher": limit} to experiment; see docs/VALIDATION.md.
+IKHFA_PLAIN_NOON_MAX: Dict[str, float] = {}
 
 
 @dataclass
@@ -341,7 +341,9 @@ class PhonemeDetector:
 
     def ikhfa_findings(self, an: Analysis, segs, logp, inv_vocab, duration: float,
                        mode: str = "teacher") -> List[PhonemeFinding]:
-        lim = self.ikhfa_max.get(mode, IKHFA_PLAIN_NOON_MAX["teacher"])
+        lim = self.ikhfa_max.get(mode)
+        if lim is None:
+            return []
         out = []
         for k, share in self.ikhfa_posterior(an, segs, logp, inv_vocab, duration).items():
             if share <= lim:

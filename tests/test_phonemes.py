@@ -146,8 +146,9 @@ def test_ikhfa_posterior_flags_clear_noon_even_if_greedy_hears_nasal(quran):
     P = np.full((T, 3), 1e-9)
     P[:, 0] = 1.0
     P[2 * j:2 * j + 2] = [1e-9, 0.99, 1e-9]           # the nasal, no trace of a plain noon
-    det = PhonemeDetector()
+    det = PhonemeDetector(ikhfa_max={"teacher": 1e-5})         # off by default; switched on here
     assert det.ikhfa_findings(an, segs, np.log(P), inv, 0.1 * len(segs)) == []
     P[2 * j:2 * j + 2] = [1e-9, 0.7, 0.3]             # a plain noon competes inside the nasal
     found = det.ikhfa_findings(an, segs, np.log(P), inv, 0.1 * len(segs))
     assert [(f.rule_id, f.word, f.failure) for f in found] == [("noon_ikhfa", 12, "no_nasal")]
+    assert PhonemeDetector().ikhfa_findings(an, segs, np.log(P), inv, 0.1 * len(segs)) == []   # default: off

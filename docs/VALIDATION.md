@@ -25,15 +25,7 @@ Three checks were specified. Two have been run on real audio (13–14 Dec 2026).
 
 **Bug found on the evaluation data.** In the first round-3 QDAT run, the letters switch also suppressed "ikhfa read as a plain noon" (no nasal), so ikhfa recall from the phonemes detector was 0.04. The switch now applies only to letter and vowel rules (`makharij`, `short_vowel`), as intended. The tuning result did not change.
 
-**Ikhfa follow-up: plain-noon posterior** (`PhonemeDetector.ikhfa_posterior`). Greedy decoding often hears the nasal ں even when the reader pronounced a clear noon. Forced alignment always places the expected nasal, so the new check measures how much plain-noon probability is left in those frames: P(ن) / (P(ن) + P(ں)). It flags ikhfa as "no nasal" above a limit.
-
-| Ikhfa limit | QDAT ikhfa P / R / F1 (teacher) | Extra flags on held-out reciters (48 ikhfa readings) |
-|---|---|---|
-| Not used (PR 1) | 0.894 / 0.660 / 0.760 | 0 |
-| **1e-5 (default; tuning rule: smallest decade with zero flags on the 32 tuning readings, max 2.6e-6)** | **0.726 / 0.832 / 0.775** | **3 readings, 2 new flags (teacher total 61)** |
-| 1e-4 (alternative) | 0.866 / 0.699 / 0.773 | 0 (teacher total stays 59) |
-
-The default is the tuning rule's own value, 1e-5, so the QDAT number is blind. It was chosen for recall: it catches the most ikhfa errors, at lower precision and with 2 extra teacher-mode flags on expert reciters (Alafasy 114:4 and Minshawi 113:2, both just above the limit). Pass `ikhfa_max={"teacher": 1e-4}` for the more precise setting. A speaker-split check on QDAT did not settle which limit is better, so fresh labelled recordings should decide.
+**Ikhfa follow-up: plain-noon posterior, tried and switched off** (`PhonemeDetector.ikhfa_posterior`, `ikhfa_max`). Greedy decoding often hears the nasal ں even when the reader pronounced a clear noon. This check measured how much plain-noon probability was left in the aligned nasal, P(ن) / (P(ن) + P(ں)), and flagged values above a limit. The tuning reciters (8 voices) all stayed below 2.6e-6, so the tuning rule gave a limit of 1e-5. On QDAT that raised ikhfa recall from 0.660 to 0.832, but precision fell from 0.894 to 0.726. **On 20 EveryAyah reciters never used for tuning, it wrongly flagged 47 of 113 correct ikhfa readings** at 1e-5. It still flagged 21 at 1e-4 and 8 at 1e-3, mostly noon before shin («مِن شَرِّ»). Only 0.1 spared them, and at that limit it adds nothing on QDAT. **It is off by default**, so ikhfa results are the ones in the table below. Data: `validation-results/unseen-reciters/ikhfa_shares.csv` in the project files.
 
 ### Reciter false flags, evaluation ayat (128 recordings, leave-one-reciter-out)
 
@@ -51,7 +43,7 @@ Teacher mode loses the 4 acoustic ghunnah flags and gains 1: Hudhaify's munfasil
 |---|---|---|---|---|
 | madd_munfasil | 0.965 / 0.510 / 0.667 | 0.962 / 0.618 / 0.753 | 0.962 / 0.618 / 0.753 | **0.943 / 0.627 / 0.753** |
 | ghunnah_mushaddadah | 0.455 / 0.363 / 0.404 | 0.955 / 0.872 / 0.911 | 0.955 / 0.872 / 0.911 | **0.955 / 0.872 / 0.911** |
-| noon_ikhfa | 0.867 / 0.494 / 0.629 | 0.993 / 0.582 / 0.734 | 0.993 / 0.582 / 0.734 | **0.894 / 0.660 / 0.760** (0.726 / 0.832 / 0.775 with the ikhfa posterior check, below) |
+| noon_ikhfa | 0.867 / 0.494 / 0.629 | 0.993 / 0.582 / 0.734 | 0.993 / 0.582 / 0.734 | **0.894 / 0.660 / 0.760** |
 
 Combined counts (tp / fp / fn / tn): munfasil 411 / 25 / 244 / 825, ghunnah 252 / 12 / 37 / 1203, ikhfa 463 / 55 / 238 / 749. The acoustic part reproduces round 2 exactly on these three rules.
 
