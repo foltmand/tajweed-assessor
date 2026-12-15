@@ -6,8 +6,10 @@ Every number below comes from an actual run. Nothing is estimated.
 - **Zero false flags on certified reciters the system had never seen.** 20 EveryAyah reciters that were never used for tuning × the 16 evaluation ayat (319 recordings), tested once with code and tables frozen beforehand: **0 flags in teacher mode and 0 in learner mode.** The round 3 code gives 459 and 120 on the same recordings, round 4 gave 11 and 5.
 - **Recall is not kept by confident flags alone.** On QDAT, with no false flag on any of the 161 speakers, confident flags find 44% of the separated-madd errors, 11% of the ghunnah errors and 30% of the ikhfa errors. Round 3 found 63%, 87% and 66%, with false flags. Counting the new "unsure" output as found gives 72%, 84% and 67%: higher than round 3 for separated madd, level for ikhfa, 3 points lower for ghunnah.
 - **Zero in this test is not zero in general.** One teacher-mode flag appears outside the planned test set (a held-out reciter's 2:1, an alignment error). With 0 of 20 reciters flagged, the 95% upper bound is still 14% of reciters.
+- **In 8 of the 316 judged test recordings one word was not checked.** The system reported a word as not found although there is speech where it belongs (7 times the last word of the ayah). Found after the test. With those words put back and judged with the frozen tables, the planned test still gives 0 flags in both modes, and the wider set gives a second teacher-mode flag, again an alignment error (section 7).
+- **Boundary error: 45 ms as the aligner gives it, 24 ms with the correction** (mean, on 143 windows with 1,306 boundaries marked after the correction was frozen). Within 20 ms: 27% and 61%.
 - **Three kinds of rule lost their acoustic check.** The round 3 measures for heavy and light letters, for qalqalah and for the presence of a nasal sound caused 38 of the 62 audited false flags, and no replacement passed. These rules now get only "unsure" notes from the second detector, and their recall is unmeasured.
-- **No person has checked anything yet.** The 62 flags and the gold boundaries were judged from spectrograms by Claude, which cannot listen. Kappa needs two teachers' labels: the blind set is ready (see "Human checks").
+- **No person has checked anything yet.** The 62 flags and all 200 gold windows were judged from spectrograms by Claude, which cannot listen. Kappa needs two teachers' labels: the blind set is ready (see "Human checks").
 
 ## Round 5: zero false flags, with an "unsure" output
 
@@ -42,13 +44,23 @@ With the final system, none of the 62 places gives a flag or an "unsure" note (t
 **Rule.** A long sound is flagged only beyond every certified value by the margin, so a long melodic ghunnah is no longer an error.
 
 ### 3. Gold boundaries and boundary error
-200 two-second windows were drawn from the recordings (tuning reciters, held-out reciters and QDAT learners) with numbered acoustic landmarks. **Claude marked 114 of them from spectrograms and band-energy contours, not by ear** (1,030 boundaries, 760 marked as sure). The correction was fitted on the tuning-reciter windows among the first 57 (31 windows, 244 boundaries) and frozen. The next 57 were marked afterwards and are the test set (31 tuning-reciter, 13 held-out and 13 QDAT windows).
+200 two-second windows were drawn from the recordings (tuning reciters, held-out reciters and QDAT learners) with numbered acoustic landmarks. **Claude marked all 200 from spectrograms and band-energy contours, not by ear.** Of 1,976 phone ends, 172 could not be placed and 1,804 were marked: 1,306 as sure and 498 as unsure. The correction was fitted on the tuning-reciter windows among the first 57 (31 windows, 244 boundaries) and frozen. The other 143 windows were marked afterwards and are the test set (88 tuning-reciter, 28 held-out and 27 QDAT windows).
 
-| Test set: 57 windows, 532 boundaries | Median | Mean | 90th pct | Within 20 ms | Within 40 ms | Bias |
+| Test set: 143 windows, 1,306 boundaries | Median | Mean | 90th pct | Within 20 ms | Within 40 ms | Bias (median signed error) |
 |---|---|---|---|---|---|---|
-| CTC aligner as is | 34.2 ms | 41.7 ms | 83.3 ms | 29% | 59% | +31.6 ms (late) |
-| With the frozen correction | 5.0 ms | 21.9 ms | 64.0 ms | 63% | 77% | 0.0 ms |
-| The same, marks made with confidence only (376) | 5.0 ms | 16.5 ms | 54.3 ms | 72% | 84% | 0.0 ms |
+| CTC aligner as is | 36.5 ms | 45.2 ms | 88.6 ms | 27% | 56% | +34.2 ms (late) |
+| With the frozen correction (1,302 scored) | 5.0 ms | 23.8 ms | 65.0 ms | 61% | 75% | 0.0 ms |
+| The same, marks made with confidence only (928) | 5.0 ms | 17.7 ms | 55.0 ms | 70% | 81% | 0.0 ms |
+
+| Mean error by kind of recording | Boundaries | CTC aligner as is | With the frozen correction |
+|---|---|---|---|
+| Tuning reciters | 811 (807 scored with the correction) | 45.7 ms | 22.8 ms |
+| Held-out reciters | 244 | 52.3 ms | 27.6 ms |
+| QDAT learners | 251 | 36.8 ms | 23.6 ms |
+
+The correction was fitted on tuning reciters only and it carries over to unseen reciters and to learners: 61% to 62% of boundaries within 20 ms in all three groups. The first 57 test windows, which an earlier version of this page reported, gave 41.7 ms and 21.9 ms. The 86 marked after that gave 47.6 ms and 25.5 ms.
+
+4 boundaries in one window (Abdullah Matroud 87:11) could not be scored with the correction, because the reading plan left a word out there. That gap is described in section 7.
 
 Cautions: the marks sit on the same kind of landmark the correction snaps to, so the median flatters it and the mean and 90th percentile are the fairer figures. Marked the same way, 135 boundaries in 9 TIMIT sentences with published hand labels came out at a median of 6 ms, a mean of 13.5 ms and 78% within 20 ms, which is the accuracy of the marking itself. A phonetician has not marked the set. The kit for one is in the project files.
 
@@ -107,9 +119,17 @@ Brier score 0.088 (0.229 for always saying the error rate), mean gap 0.021. By v
 | **Held-out: 20 reciters × 16 evaluation ayat, as run** | **319 (19 unassessable)** | **0** | **156** | **0** | **88** |
 | Held-out, after the loader fix | 319 (3 unassessable) | 0 | 162 | 0 | 93 |
 | Held-out, all 28 ayat (not the planned test), after the loader fix | 559 (3 unassessable) | 1 | 335 | 0 | 182 |
+| Held-out, evaluation ayat, with the words that were not found put back (after the fact, see below) | 319 (3 unassessable) | 0 | 165 | 0 | 97 |
+| Held-out, all 28 ayat, with the words that were not found put back | 559 (3 unassessable) | 2 | 337 | 0 | 187 |
 
 - **The loader fix.** 16 of the 19 unassessable recordings were one reciter (Juhaynee). After the test his files, and one of Jibreel's, were found to be stereo with the channels in opposite phase, so the mono mix was close to silence. This is also why round 4 called him unrecognisable. `load_audio` now reads such files as the difference of the channels (commit `efc558a`). No other loader output changed (checked on 2,559 files), and judging was not touched. His 16 recordings, judged for the first time, give 0 flags. Of the 3 recordings still declined, one file does not hold its ayah, one is missing a word, and in one the heard script differs from the ayah by a third.
 - **The one flag outside the planned set.** Nasser al-Qatami 2:1 «الٓمٓ», madd lazim too short, teacher mode. The spectrogram shows his /iː/ of mīm lasting about 2.9 s. The aligner ended it after 1.0 s and gave the rest to the /m/, because his long vowel is nasalised. It is an alignment error and it is not fixed: the held-out set has been used, so a fix now could not be tested cleanly.
+- **Words the system did not find** (seen after the test, through the gold marks). When the last word of a breath group is heard only in part, the reading plan hands it to the next breath group. At the end of a recording there is no next group. The word is then reported as "not found in the recording" and is not judged, and the word before it is judged as if the reader had stopped there, with the missing word's audio attached to its last sound.
+  - *How often.* Held-out test: 8 of 1,439 words (0.6%), in 8 of the 316 judged recordings. 7 of the 8 are the last word of the ayah, for example «ٱلنَّاسِ» in 114:1 for four reciters. Held-out, all 28 ayat: 12 of 2,739 words. The 21 tuning reciters' 1,680 recordings: 21 words in 20 recordings, 11 of them among the recordings the norms were built from. The sound is there: in every one of these recordings the stretch where the word belongs holds 0.3 to 6.9 s of sound at the recording's normal speech level (`logs/words_in_audio.log`).
+  - *What was done.* The frozen system was not changed, because the held-out reciters have been used and a change could not be tested cleanly. As a check after the fact, the words were put back into the plan and those recordings were judged again with the frozen tables (`scripts/forced_plan.py` in the results folder). The planned test still gives **0 flags in both modes**, with 3 more "unsure" notes in teacher mode and 4 in learner mode. The tuning reciters, each left out of the pools in turn, give 0 flags both ways.
+  - *One more flag on the wider set.* Hani ar-Rifaʿi 1:7 «ٱلضَّآلِّينَ», madd lazim too short at 1.05 s, teacher mode. The spectrogram shows the vowel held until about 9.9 s, which is 1.9 s and inside the certified range. The aligner ended it at 9.03 s and gave the rest to the /l/. It is the same kind of alignment error as al-Qatami's above: the aligner ends a six-count madd early.
+  - *Effect on the norms.* With the 11 tuning recordings re-planned, 19 of the 47 pools change, 17 of them by under 1%. The two pools for a doubled consonant before a pause change materially: their long-side flag limit falls from 2.6 s to 1.3 s, because their largest value (1.5 s) came from a recording with a word that was not found.
+  - *For a user* this means a wrong "stopped after …" note and one unchecked word in about 1 to 3 recordings in 100. The fix is to confirm by forced alignment that a word is absent before dropping it. Testing it needs new certified audio.
 - **Strict Shatibiyyah for every reciter**: 15 teacher-mode flags on the evaluation ayat (after the loader fix), every one a separated madd read short in 5:109 by 10 reciters. Learner mode: 0. With each reader's route read from surahs 1 and 2: 0 and 0.
 - **"Unsure" notes on certified reciters**: about 0.5 per recording in teacher mode and 0.3 in learner mode on the held-out set. The most common are a short vowel held long (26), a doubled consonant not clearly long (19), a natural madd on the short side (16), a short separated madd (16) and letter checks (15).
 - **How much zero proves.** 0 flagged of 319 recordings bounds the rate at about 0.9% of recordings (95%), but recordings of one reciter are not independent: 0 of 20 reciters bounds it at 14% of reciters. EveryAyah has no further unused Hafs reciters, so the next clean test needs new certified audio.
@@ -123,7 +143,9 @@ Teacher mode, Shatibiyyah route, all 1,505 clips. The 10 clips the system declin
 | ghunnah of a doubled noon or meem | 289 | 1.000 / 0.107 | 0.794 / 0.841 | 0.955 / 0.872 |
 | ikhfa | 701 | 1.000 / 0.300 | 0.951 / 0.666 | 0.894 / 0.660 |
 
-Every confident flag on QDAT is one where both detectors agree, and every one matches the teachers' label. The 10 declined clips are all labelled wrong on all three rules (half the words are missing, for example).
+Every confident flag on these three rules is one where both detectors agree, and every one matches the teachers' label. The 10 declined clips are all labelled wrong on all three rules (half the words are missing, for example).
+
+The same clips get 142 more confident flags on rules that QDAT does not label: 71 for a natural madd read too short, 66 letter checks and 5 others. Nobody has checked these, so they count neither for nor against the system. The teacher set has 19 of them (5 natural madd, 10 letter checks, 2 madd before a stop, 2 doubled consonants).
 
 | Per speaker (161 speakers, none with a false confident flag) | Speakers with errors | Flags: mean / median recall | none found | Flags + unsure: mean / median recall | none found | half or more found |
 |---|---|---|---|---|---|---|
@@ -135,10 +157,40 @@ By gender, flags + unsure: separated madd 0.65 male and 0.60 female, ghunnah 0.7
 
 Learner mode reports only lahn jali, so of these three rules only a ghunnah that is not doubled at all can appear: flags recall 0.03, flags + unsure 0.64 (precision 0.95).
 
+**What it takes to be flagged.** A flag needs a value beyond everything the 21 certified reciters did, by a margin. The table gives the limits in the bundled norms for a reader at the pool's median tempo (0.145 s per short vowel).
+
+| Sound | Certified values | Median | Certified range | "Unsure" outside | Flagged below | Flagged below when both detectors agree | Flagged above |
+|---|---|---|---|---|---|---|---|
+| short vowel | 9,874 | 0.146 s | 0.016 to 0.631 s | 0.037 to 0.417 s | 0.009 s | | 0.875 s |
+| natural madd | 2,194 | 0.370 s | 0.211 to 1.043 s | 0.257 to 0.581 s | 0.167 s | | 1.384 s |
+| doubled consonant | 1,413 | 0.299 s | 0.113 to 1.971 s | 0.190 to 0.865 s | 0.082 s | | 4.151 s |
+| ghunnah of a doubled noon or meem, ikhfa | 810 | 0.842 s | 0.320 to 2.230 s | 0.440 to 1.468 s | 0.195 s | 0.250 s | 3.410 s |
+| separated madd | 129 | 1.565 s | 0.650 to 3.925 s | 0.823 to 2.777 s | 0.397 s | 0.497 s | 6.088 s |
+| connected madd | 161 | 1.590 s | 0.675 to 3.440 s | 0.795 to 3.055 s | 0.397 s | | 5.670 s |
+| madd lazim | 58 | 2.818 s | 1.575 to 4.880 s | 1.762 to 4.503 s | 1.100 s | | 6.986 s |
+| madd before a stop | 297 | 1.440 s | 0.218 to 3.995 s | 0.447 to 2.598 s | 0.089 s | | 6.275 s |
+
+The lower limit for two detectors exists only for the three rules that QDAT labels. On the long side a slow reader gets more room, lengthening at the end of a word is never more than "unsure", and a rule with no "too long" error gives nothing.
+
+Where QDAT's labelled errors fall (the 1,495 judged clips; each length is checked against its own pool, with the clip's tempo):
+
+| Rule | Labelled wrong | Their length: median (middle half) | Labelled correct: median length (5th percentile) | Short enough to flag on length alone | Short enough to flag only because both detectors agree | "Unsure" by length | As long as certified readings | Not measured |
+|---|---|---|---|---|---|---|---|---|
+| separated madd | 645 | 0.50 s (0.27 to 0.82) | 1.43 s (0.93) | 38% | 6% | 28% | 22% | 6% |
+| ghunnah | 279 | 0.30 s (0.27 to 0.36) | 0.78 s (0.44) | 2% | 9% | 75% | 13% | 1% |
+| ikhfa | 691 | 0.29 s (0.21 to 0.59) | 0.74 s (0.50) | 14% | 17% | 37% | 32% | 0.4% |
+
+- **Ghunnah.** Three quarters of the errors are only "unsure" by length. They measure about 0.30 s, and the shortest certified ghunnah in the pool is 0.32 s, from a fast reader. Length alone cannot call 0.30 s an error without also flagging that reciter. This is why recall by flags is 11%.
+- **Separated madd.** Learners who read it correctly are almost all above 0.93 s, and half the errors are under 0.50 s, so length separates them well. The flag limit sits at 0.40 s (0.50 s with both detectors) because the shortest certified value is 0.65 s and a margin is kept below it.
+- **Between 13% and 32% of the errors are as long as certified readings.** No limit on length can find them, with or without "unsure".
+- **The limits follow the most extreme certified values.** Where such a value is the system's error and not the reciter's, a limit is wider than it should be: the words that were not found (section 7) moved one limit from 1.3 s to 2.6 s.
+
 ### 9. What this round does not show
 - Recall for any rule other than the three QDAT labels. The rules whose measures were withdrawn can only be noted as "unsure".
 - Agreement with teachers. No teacher has labelled anything.
 - Boundary error against a human annotator.
+- A system that finds every word. About 1 to 3 certified recordings in 100 have one word left unchecked (section 7), and the fix is untested.
+- The two alignment errors on a six-count madd (al-Qatami 2:1, Hani ar-Rifaʿi 1:7) are not fixed. Both are outside the planned test set.
 - Behaviour on readers faster than the pool, on children, or on recordings with background noise.
 - The second detector sometimes names the doubling of a lam («ٱللَّهُ», «ٱلصَّمَدُ») as idgham of similar letters instead of shaddah. It is an "unsure" note either way.
 
@@ -146,7 +198,7 @@ Learner mode reports only lahn jali, so of these three rules only a ghunnah that
 - **Blind teacher set (round 5): `teacher-blind-set-r5_FOR_TEACHERS.zip`.** 361 clips (22 minutes of audio, about 3 to 4 hours per teacher) from the 20 held-out reciters and QDAT learners (150 clips, 89 speakers), 21 rules. One task is one rule at one marked word, with about 2 s of recitation either side so the reader's pace can be heard. For each rule the clips are sampled by the system's verdict (flag, unsure, pass). 27 clips appear twice to measure each teacher's consistency. The teacher opens `label.html`, which plays each clip and saves `labels_<name>.csv`. Instructions are in English and Arabic. Labels: correct, lahn khafi, lahn jali, another route, cannot judge.
 - `tajweed kappa --key … --teacher A=… --teacher B=… --system …` then prints, per rule, Cohen's kappa between the teachers and between the system and each teacher, once with "unsure" counted as not flagged and once as an error. It lists the rules that fail to agree and, separately, the rules that could not be tested (fewer than 10 items, or no teacher marked an error). **It has only been run on made-up labels to check that it works. There is no kappa to report until two ijazah holders return their files.**
 - Only rules that occur in the QDAT passage have learner errors in the set. The other rules have 4 to 8 reciter clips each, which is a spot check, not a kappa.
-- **Gold boundaries:** 200 recordings as Praat TextGrids pre-filled by the aligner, with `GOLD_PROTOCOL.md`, for a human annotator. `tajweed boundary-error` reports the median, 90th percentile and share within 20 ms per phone class.
+- **Gold boundaries:** 200 recordings as Praat TextGrids pre-filled by the aligner, with `GOLD_PROTOCOL.md`, for a human annotator. `tajweed boundary-error` reports the median, 90th percentile and share within 20 ms per phone class. Claude's marks on all 200 windows (section 3) are in the results folder, `validation-results/round5/gold/`. They do not replace a human annotator.
 
 ## Round 4: why each false flag happens, and fixes at the source
 
@@ -360,4 +412,10 @@ tajweed false-flags --audio data/reciters --reference ref.json --aligner muaalem
 tajweed qdat --parquet data/qdat --reference ref.json --aligner muaalem --mode teacher --cache cache/
 ```
 
-Raw outputs are in `validation-results/` next to the zip in the project files (`round1/`, `round2/` and `round3/`).
+The round 5 `zero-flags` command was run again from start to finish after this page was written (`validation-results/round5/logs/cli_zero_flags.log`). It reproduces, line by line, the leave-one-reciter-out counts, the held-out counts after the loader fix, the QDAT precision and recall, and the `p_reciters` shares. Two notes:
+- Before commit `ca9fa64` the command judged with the norms as computed in memory, while the table it saves is rounded. 7 borderline "unsure" notes on QDAT differed. No flag and no held-out count did. It now judges with the table as saved.
+- The confidence curves it writes differ from the bundled ones in the fourth decimal (17 values), because the bundled curves were fitted before the table was rounded. The bundled file is the frozen one and was left as it is.
+
+The boundary error against the gold marks, the words that were not found, the check with those words put back, the flag limits and the QDAT lengths come from scripts in `validation-results/round5/scripts/` (`gold_test.py`, `words_not_found.py`, `words_in_audio.py`, `forced_plan.py`, `flag_limits.py`, `qdat_lengths.py`), with their logs in `logs/`. They are not package commands.
+
+Raw outputs are in `validation-results/` next to the zip in the project files (`round1/` to `round5/`).

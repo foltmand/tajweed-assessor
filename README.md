@@ -70,6 +70,8 @@ These two checks compare independent context rules against the mushaf's own orth
 See [docs/VALIDATION.md](docs/VALIDATION.md). In short (round 5, December 2026):
 - 20 certified reciters never used for tuning, 319 recordings, tested once: 0 false flags in teacher mode and 0 in learner mode.
 - On QDAT learners, confident flags find 44%, 11% and 30% of the separated-madd, ghunnah and ikhfa errors with no false flag. With "unsure" counted: 72%, 84% and 67%.
+- Phone boundaries against 143 two-second windows marked after the correction was frozen (marked by Claude from spectrograms, not by ear): mean error 45 ms as the aligner gives them, 24 ms with the correction.
+- Known gaps: in about 1 to 3 recordings in 100 one word is reported as not found and is not checked, and the aligner sometimes ends a six-count madd early (2 teacher-mode flags on certified reciters outside the planned test).
 - Not done yet: labels from ijazah-holding teachers (kappa), boundaries marked by a phonetician, and recall for rules that QDAT does not label.
 
 ## AI advisory notice (required when using the Muʿallim aligner)
