@@ -1,6 +1,6 @@
 """Precision/recall on QDAT (Al-Maʾida 109, three labelled rules).
 
-QDAT (Harere & Jallad) as mirrored on Hugging Face (obadx/qdat, MIT) has 1,505
+QDAT (Osman, Mustafa and Faisal, 2021) as mirrored on Hugging Face (obadx/qdat, MIT) has 1,505
 recordings of «قَالُوا۟ لَا عِلْمَ لَنَآ إِنَّكَ أَنتَ عَلَّـٰمُ ٱلْغُيُوبِ» with three binary labels:
 
   separate_tide   1 = madd munfasil present (in لَنَآ إِنَّكَ)
@@ -27,6 +27,11 @@ import numpy as np
 
 SURAH, AYAH = 5, 109
 WORD_SPAN = (7, 15)        # «قالوا» .. «الغيوب» (0-based, end exclusive)
+# QDAT's gender code.  Checked on 16 Dec 2026 against voice pitch (one clip per speaker: median 223 Hz
+# for code 0, 149 Hz for code 1) and against the names in obadx/qdat_bench.  Before that this module
+# read it the other way round.
+GENDER_NAMES = {0: "female", 1: "male"}
+FEMALE_MAX_FORMANT = 5500.0
 LABELS = {
     # QDAT column -> (rule_id, word skeleton)
     "separate_tide": ("madd_munfasil", "لنا"),
@@ -55,6 +60,11 @@ class PR:
     def f1(self):
         p, r = self.precision, self.recall
         return 2 * p * r / (p + r) if p + r else float("nan")
+
+
+def formant_ceiling(row: Dict, base: float) -> float:
+    """Formant ceiling for the F2 / A1-P0 measures of one QDAT clip: higher for a woman's voice."""
+    return FEMALE_MAX_FORMANT if GENDER_NAMES.get(row.get("gender")) == "female" else base
 
 
 def iter_parquet(root):
@@ -118,8 +128,7 @@ def evaluate(root, assessor, limit: Optional[int] = None, on_row=None) -> Dict[s
             if limit and n >= limit:
                 break
             y, sr = decode_audio(row["audio"])
-            # QDAT gender: 0 male, 1 female -> formant ceiling for the F2 / A1-P0 measures
-            assessor.max_formant = 5500.0 if row.get("gender") == 1 else base_formant
+            assessor.max_formant = formant_ceiling(row, base_formant)
             try:
                 rep = assessor.assess(y, SURAH, AYAH, sr=sr)
             except AlignmentError:
@@ -178,7 +187,7 @@ def measure_clip(row: Dict, assessor):
     orig, base = assessor.analysis, assessor.max_formant
     y, sr = decode_audio(row["audio"])
     assessor.analysis = lambda s, a, pause_after=(): span_analysis(assessor.quran, pause_after)
-    assessor.max_formant = 5500.0 if row.get("gender") == 1 else base      # QDAT gender: 0 male, 1 female
+    assessor.max_formant = formant_ceiling(row, base)
     try:
         return {k: v for k, v in row.items() if k != "audio"}, assessor.measure(y, SURAH, AYAH, sr)
     finally:
@@ -298,7 +307,7 @@ def format_speakers(table: List[Dict]) -> str:
                 continue
             lines.append(f"      {name:15s} recall per speaker: mean {r.mean():.3f} median {np.median(r):.3f}; "
                          f"none found {int((r == 0).sum())}, at least half {int((r >= 0.5).sum())}, all {int((r == 1).sum())}")
-            for g, gname in ((0, "male"), (1, "female")):
+            for g, gname in sorted(GENDER_NAMES.items()):
                 rg = np.array([t[key] for t in E if t["gender"] == g], dtype=float)
                 if len(rg):
                     lines.append(f"          {gname:6s} speakers {len(rg):3d} mean {rg.mean():.3f}")

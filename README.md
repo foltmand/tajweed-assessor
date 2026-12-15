@@ -51,7 +51,7 @@ Other aligners have no pooled norms. They use the older per-word comparison with
 
 ```bash
 pip install -e .[ctc,qdat,phonemes,dev]
-pytest                                   # 107 tests
+pytest                                   # 110 tests
 tajweed phonemize 5 109                  # phonemes and every rule instance in an ayah
 tajweed rules                            # the rule catalogue (see docs/RULES.md)
 
@@ -75,6 +75,7 @@ See [docs/VALIDATION.md](docs/VALIDATION.md). In short (December 2026):
 - Two clean tests on certified reciters who were never used for tuning, each run once under rules fixed beforehand: 20 reciters from EveryAyah (319 recordings) and 30 from mp3quran.net (360 recordings, [protocol](docs/TEST2_PROTOCOL.md)). On the planned ayat: 0 false flags in teacher mode and 0 in learner mode in both tests.
 - Outside the planned ayat the round 5 system flagged «الٓمٓ» (2:1) twice in 1,213 recordings, an alignment error at a six-count madd. The loose-boundary safeguard holds these back: 0 flags on all 654 clips of the second test.
 - On QDAT learners, confident flags find 44%, 12% and 32% of the separated-madd, ghunnah and ikhfa errors with no false flag on those rules. With "unsure" counted: 72%, 88% and 68%.
+- The ikhfa errors that are still missed are mostly one kind: a clear noon held as long as an ikhfa. Length cannot see it, the model writes it as a hidden noon, and QDAT's own label calls it correct for almost half of the speakers who read it. Two human annotations of the same clips agree at kappa 0.67, and the module with "unsure" agrees with QDAT at 0.66 (see "Ikhfa: which errors are missed" in [docs/VALIDATION.md](docs/VALIDATION.md)).
 - Phone boundaries against 143 two-second windows marked after the correction was frozen (marked by Claude from spectrograms, not by ear): mean error 45 ms as the aligner gives them, 24 ms with the correction.
 - Known gaps: a word at the very start or end of a recording is still sometimes reported as not found and is not checked (39 words in the 1,505 QDAT clips; 73 before the second reading was added). At a loose boundary the flag is held back, but the two lengths are still measured wrongly.
 - Not done yet: labels from ijazah-holding teachers (kappa), boundaries marked by a phonetician, and recall for rules that QDAT does not label.

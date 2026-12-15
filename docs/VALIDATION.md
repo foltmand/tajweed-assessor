@@ -9,6 +9,10 @@ Every number below comes from an actual run. Nothing is estimated.
 - **Fewer unchecked words.** On all 654 clips the delivered system reports 13 words as not found and cannot follow 3 recordings. The fixed system: 10 and 1. Every word that remains is missing from the clip itself, or cut off in it, because the cut fell inside the ayah.
 - **What the test does not cover.** A quarter of the planned ayat (120 of 480) could not be cut because the reciter joins them to their neighbours. Recall is not measured by this test. No person has listened to anything.
 
+**After test 2 (16 Dec 2026)**
+- **The ikhfa errors that are still missed are mostly one kind: a clear noon held as long as an ikhfa.** Length cannot see it, the model writes it as a hidden noon, and QDAT's own label calls it correct for almost half of the speakers who read it. Two human annotations of the same clips agree at kappa 0.67, and the module with "unsure" agrees with QDAT's label at 0.66 (section "Ikhfa: which errors are missed").
+- **QDAT's gender code was read the wrong way round until now** (0 is female). The names in one line of this report were swapped. No flag, no "unsure" and no measured length depends on it.
+
 **Bottom line (round 5, 15 Dec 2026)**
 - **Zero false flags on certified reciters the system had never seen.** 20 EveryAyah reciters that were never used for tuning × the 16 evaluation ayat (319 recordings), tested once with code and tables frozen beforehand: **0 flags in teacher mode and 0 in learner mode.** The round 3 code gives 459 and 120 on the same recordings, round 4 gave 11 and 5.
 - **Recall is not kept by confident flags alone.** On QDAT's three labelled rules, with no false flag on any of the 161 speakers, confident flags find 44% of the separated-madd errors, 11% of the ghunnah errors and 30% of the ikhfa errors. Round 3 found 63%, 87% and 66%, with false flags. Counting the new "unsure" output as found gives 72%, 84% and 67%: higher than round 3 for separated madd, level for ikhfa, 3 points lower for ghunnah.
@@ -98,6 +102,31 @@ Nothing was tuned on these recordings. Both were computed once, to describe them
 - These 30 reciters are now used. The next clean test can draw on the 35 in reserve.
 
 Raw outputs: `validation-results/test2/` in the project files (logs, tables, clip lists, audit pictures, scripts).
+
+## Ikhfa: which errors are missed (a look at data on hand, 16 Dec 2026)
+
+Nothing in the module was changed for this section and nothing was tuned. It asks what kind of ikhfa error the module misses on QDAT.
+
+**A second annotation of the same recordings.** The authors of the muaalem model re-annotated one clip of each QDAT speaker, sound by sound ([`obadx/qdat_bench`](https://huggingface.co/datasets/obadx/qdat_bench), 159 clips, one annotator; [paper](https://arxiv.org/abs/2509.00094)). Their transcript says whether the noon of «أَنتَ» was hidden (ں) or a clear noon (ن), and for how long it was held. Matched clip by clip to QDAT's own label and to this module's verdict (system B, teacher mode):
+
+| What the second annotator heard | Clips | QDAT: wrong / correct | Module: flag / unsure / nothing | Measured nasal (median) |
+|---|---|---|---|---|
+| clear noon, short | 48 | 48 / 0 | 26 / 21 / 1 | 0.22 s |
+| clear noon, held | 46 | 25 / 21 | 0 / 10 / 36 | 0.65 s |
+| hidden noon (ikhfa) | 65 | 5 / 60 | 0 / 0 / 65 | 0.75 s |
+
+- **The short clear noon is found**, 47 times in 48, though 21 of those are only "unsure".
+- **The held clear noon is missed.** It lasts as long as a correct ikhfa, so its length says nothing, and the model writes it as a hidden noon.
+- **QDAT's own label is split on the held clear noon**: wrong in 25 of these clips, correct in 21. QDAT's ikhfa label is the same on every clip for 151 of the 161 speakers. Taking each speaker's kind from the one annotated clip, the 221 labelled errors that the module does not mention come from speakers who hold a clear noon (151), from speakers whom the second annotator heard reading a correct ikhfa (39) and from speakers with a short clear noon (31).
+- **How far two people agree is the ceiling.** QDAT's label and the second annotation agree on 133 of 159 clips, kappa 0.67 (95% interval 0.55 to 0.78). The module, counting "unsure", agrees with QDAT's label at kappa 0.66, and with the second annotation at 0.56. Against QDAT's yes/no label there is little left to gain for ikhfa. What is left is turning "unsure" into flags, and the held clear noon, on which the label itself is not consistent.
+- **The model's authors report the same.** On these 159 clips their model finds 47% of the clear noons with no false alarm, F1 0.45 for ikhfa. They put it down to "the acoustic similarity between Ikhfaa and clear noon pronunciation", which "affects both human perception and automated detection". The model was trained on expert reciters only.
+- **A lead for the short clear noon.** The model's plain-noon share in the nasal, P(ن) / (P(ن) + P(ں)), is 0.015 or less for all 35 certified reciters measured in this word, and higher for 46 of the 48 short clear noons (median 0.97). The check that was switched off in round 3 used one limit for every letter after the noon. A limit for noon before ta alone has not been tested on unseen reciters. For the held clear noon the share is about 0.002 at most, inside the certified range.
+- **Published accuracies on QDAT do not settle it.** Two classifiers report 96% and 97% for ikhfa ([2305.06429](https://arxiv.org/abs/2305.06429), [2503.23470](https://arxiv.org/abs/2503.23470)). They split the recordings 90/10 and 80/20, and neither paper says that speakers were kept apart. With one label per speaker, such a split can be scored by recognising the voice.
+- **Limits.** One annotator, one clip per speaker, and nothing was listened to here. Extending a speaker's kind to their other clips assumes they read the word the same way each time. The plain-noon numbers are on recordings already used for other choices. Tables and script: `validation-results/ikhfa-kinds/` in the project files.
+
+**Correction: QDAT's gender code.** Code 0 is female and code 1 is male. One clip per speaker has a median voice pitch of 223 Hz for code 0 and 149 Hz for code 1, and qdat_bench names them so. Earlier versions of this report and of `validation/qdat.py` had the two the other way round. Two things follow:
+- The per-gender line in round 5, section 8, had its names swapped. It is corrected, and its numbers are unchanged. More women than men in QDAT hold a clear noon (39 of 120 annotated clips against 7 of 39), which goes with the lower ikhfa recall for women (0.60 against 0.77).
+- The formant ceiling on QDAT was set for the wrong gender. It feeds only the F2 and A1-P0 measures, which give no verdict since round 5. Reading one clip of each of the 161 speakers with either ceiling changes no flag and no "unsure" in either mode, and no measured length. QDAT numbers of rounds 1 to 3 that used F2 or A1-P0 were computed with the ceilings swapped and were not re-run.
 
 ## Round 5: zero false flags, with an "unsure" output
 
@@ -243,7 +272,7 @@ The same clips get 142 more confident flags on rules that QDAT does not label: 7
 | ghunnah | 36 | 0.09 / 0.00 | 21 | 0.76 / 1.00 | 6 | 30 |
 | ikhfa | 83 | 0.28 / 0.17 | 33 | 0.64 / 0.90 | 21 | 55 |
 
-By gender, flags + unsure: separated madd 0.65 male and 0.60 female, ghunnah 0.77 and 0.75, ikhfa 0.60 and 0.77. Recall still varies strongly by speaker: for about a quarter of the speakers with separated-madd or ikhfa errors, none of their errors is found even with "unsure".
+By gender, flags + unsure: separated madd 0.65 for women and 0.60 for men, ghunnah 0.77 and 0.75, ikhfa 0.60 and 0.77. (Until 16 Dec this line had the two names swapped: QDAT's gender code is 0 for women and 1 for men. See "Ikhfa: which errors are missed".) Recall still varies strongly by speaker: for about a quarter of the speakers with separated-madd or ikhfa errors, none of their errors is found even with "unsure".
 
 Learner mode reports only lahn jali, so of these three rules only a ghunnah that is not doubled at all can appear: flags recall 0.03, flags + unsure 0.64 (precision 0.95).
 
@@ -404,7 +433,7 @@ Combined counts (tp / fp / fn / tn): munfasil 411 / 25 / 244 / 825, ghunnah 252 
 | Aligner | `obadx/muaalem-model-v3_2` (Quran Muʿallim, w2v-BERT 2.0, CTC over the Quran phonetic script, 40 ms frames), wired in as `--aligner muaalem` (`align/muaalem.py`). Licence: QML-1.0, which is Apache-2.0 plus conditions, including an AI advisory notice for end users. MFA was not trained: 224 utterances from 8 voices are too few for a usable acoustic model. |
 | Reciters | 8 EveryAyah murattal folders (`reference.DEFAULT_RECITERS`) × 28 ayat = 224 recordings, all downloaded with no failures. |
 | Tuning / evaluation split | **Tuning ayat:** 1:1–7 and 2:1–5 (96 recordings). These were used only to fit the madd calibration and its tolerance. **Evaluation ayat:** 5:109, 112:1–4, 113:1–5 and 114:1–6 (128 recordings). All false-flag numbers after the timing fix are on these ayat only. QDAT (5:109) was never used for fitting. |
-| QDAT | `obadx/qdat`, 1,505 recordings, all scored (0 failed to align). The audio is the tail of **5:109** («قالوا لا علم لنا إنك أنت علام الغيوب»), confirmed by decoding the clips. The dataset README names a different verse, which is wrong. Gender: 0 male, 1 female. |
+| QDAT | `obadx/qdat`, 1,505 recordings, all scored (0 failed to align). The audio is the tail of **5:109** («قالوا لا علم لنا إنك أنت علام الغيوب»), confirmed by decoding the clips. The dataset README names a different verse, which is wrong. Gender code: 0 female, 1 male (corrected on 16 Dec; it was read the other way round before). |
 
 ## What was changed
 
@@ -413,7 +442,7 @@ Combined counts (tp / fp / fn / tn): munfasil 411 / 25 / 244 / 825, ghunnah 252 
 2. Frame shift is taken from the audio length (w2v-BERT frames are 40 ms).
 3. Blanks inside a held sound stay with the preceding phone up to the first silence.
 4. Bug fix: A1-P0 crashed in Praat on very short segments.
-5. QDAT: the formant ceiling is set per clip from gender. Unalignable clips are counted and skipped.
+5. QDAT: the formant ceiling is set per clip from gender. Unalignable clips are counted and skipped. (Until 16 Dec the gender code was read the wrong way round, so the ceilings were swapped. They feed only the F2 and A1-P0 measures.)
 6. `Mode.gop_needs_competitor`: a wrong-letter flag needs another letter to out-score the expected one (GOP < `gop_min`). This was introduced after seeing the reciter results.
 
 **Round 2 (14 Dec), the madd timing fix:**
