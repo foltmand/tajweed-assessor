@@ -44,7 +44,7 @@ With the final system, none of the 62 places gives a flag or an "unsure" note (t
 **Rule.** A long sound is flagged only beyond every certified value by the margin, so a long melodic ghunnah is no longer an error.
 
 ### 3. Gold boundaries and boundary error
-200 two-second windows were drawn from the recordings (tuning reciters, held-out reciters and QDAT learners) with numbered acoustic landmarks. **Claude marked all 200 from spectrograms and band-energy contours, not by ear.** Of 1,976 phone ends, 172 could not be placed and 1,804 were marked: 1,306 as sure and 498 as unsure. The correction was fitted on the tuning-reciter windows among the first 57 (31 windows, 244 boundaries) and frozen. The other 143 windows were marked afterwards and are the test set (88 tuning-reciter, 28 held-out and 27 QDAT windows).
+200 two-second windows were drawn from the recordings (tuning reciters, held-out reciters and QDAT learners) with numbered acoustic landmarks. **Claude marked all 200 from spectrograms and band-energy contours, not by ear.** Of 1,976 phone ends, 172 could not be placed and 1,804 were marked: 1,306 as sure and 498 as unsure. The correction was fitted on the tuning-reciter windows among the first 57 (31 windows, 244 boundaries) and frozen. The other 143 windows were marked afterwards and are the test set (88 tuning-reciter, 28 held-out and 27 QDAT windows; 4 of them hold no boundary that could be placed).
 
 | Test set: 143 windows, 1,306 boundaries | Median | Mean | 90th pct | Within 20 ms | Within 40 ms | Bias (median signed error) |
 |---|---|---|---|---|---|---|
@@ -61,6 +61,8 @@ With the final system, none of the 62 places gives a flag or an "unsure" note (t
 The correction was fitted on tuning reciters only and it carries over to unseen reciters and to learners: 61% to 62% of boundaries within 20 ms in all three groups. The first 57 test windows, which an earlier version of this page reported, gave 41.7 ms and 21.9 ms. The 86 marked after that gave 47.6 ms and 25.5 ms.
 
 4 boundaries in one window (Abdullah Matroud 87:11) could not be scored with the correction, because the reading plan left a word out there. That gap is described in section 7.
+
+**Would more marks help?** Once all 200 windows were marked, the correction was fitted again on every tuning-reciter window (115 windows, 1,053 boundaries, against 244 for the frozen table) and scored on the 54 held-out-reciter and QDAT windows of the test set (495 boundaries), which neither fit saw. Mean error 24.4 ms against 25.6 ms for the frozen table, and 64% within 20 ms against 61%. The gain is about 1 ms, so the frozen table was kept. What is left is mostly large misses (the 90th percentile stays at 63 to 64 ms), and a table of shifts cannot fix those.
 
 Cautions: the marks sit on the same kind of landmark the correction snaps to, so the median flatters it and the mean and 90th percentile are the fairer figures. Marked the same way, 135 boundaries in 9 TIMIT sentences with published hand labels came out at a median of 6 ms, a mean of 13.5 ms and 78% within 20 ms, which is the accuracy of the marking itself. A phonetician has not marked the set. The kit for one is in the project files.
 
@@ -183,6 +185,7 @@ Where QDAT's labelled errors fall (the 1,495 judged clips; each length is checke
 - **Ghunnah.** Three quarters of the errors are only "unsure" by length. They measure about 0.30 s, and the shortest certified ghunnah in the pool is 0.32 s, from a fast reader. Length alone cannot call 0.30 s an error without also flagging that reciter. This is why recall by flags is 11%.
 - **Separated madd.** Learners who read it correctly are almost all above 0.93 s, and half the errors are under 0.50 s, so length separates them well. The flag limit sits at 0.40 s (0.50 s with both detectors) because the shortest certified value is 0.65 s and a margin is kept below it.
 - **Between 13% and 32% of the errors are as long as certified readings.** No limit on length can find them, with or without "unsure".
+- **The margin is not what costs most.** With no margin at all below the shortest certified value when both detectors agree, flags would find 44%, 17% and 34% (measured before the test, with 0 flags on the tuning reciters). The frozen setting gives 44%, 11% and 30%.
 - **The limits follow the most extreme certified values.** Where such a value is the system's error and not the reciter's, a limit is wider than it should be: the words that were not found (section 7) moved one limit from 1.3 s to 2.6 s.
 
 ### 9. What this round does not show
@@ -416,6 +419,6 @@ The round 5 `zero-flags` command was run again from start to finish after this p
 - Before commit `ca9fa64` the command judged with the norms as computed in memory, while the table it saves is rounded. 7 borderline "unsure" notes on QDAT differed. No flag and no held-out count did. It now judges with the table as saved.
 - The confidence curves it writes differ from the bundled ones in the fourth decimal (17 values), because the bundled curves were fitted before the table was rounded. The bundled file is the frozen one and was left as it is.
 
-The boundary error against the gold marks, the words that were not found, the check with those words put back, the flag limits and the QDAT lengths come from scripts in `validation-results/round5/scripts/` (`gold_test.py`, `words_not_found.py`, `words_in_audio.py`, `forced_plan.py`, `flag_limits.py`, `qdat_lengths.py`), with their logs in `logs/`. They are not package commands.
+The boundary error against the gold marks, the words that were not found, the check with those words put back, the flag limits and the QDAT lengths come from scripts in `validation-results/round5/scripts/` (`gold_test.py`, `gold_refit.py`, `words_not_found.py`, `words_in_audio.py`, `forced_plan.py`, `flag_limits.py`, `qdat_lengths.py`), with their logs in `logs/`. They are not package commands.
 
 Raw outputs are in `validation-results/` next to the zip in the project files (`round1/` to `round5/`).
