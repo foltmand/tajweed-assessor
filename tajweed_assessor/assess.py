@@ -209,7 +209,9 @@ class Assessor:
             fs = len(y) / sr / max(1, em.shape[0])
             plan = reading.plan_reading(y, sr, reading.heard_chars(em, inv, blank), fs,
                                         reading.expected_chars(full), len(full.utterance.words),
-                                        min_pause=reading.MIN_PAUSE_SEC if self.detect_pauses else 1e9)
+                                        min_pause=reading.MIN_PAUSE_SEC if self.detect_pauses else 1e9,
+                                        script_with_stop=lambda w: reading.expected_chars(
+                                            self.analysis(surah, ayah, sorted(set(pause_after) | {w}))))
             if not plan.assessable:
                 why = (f"heard script differs from the ayah by {plan.cer:.0%}" if plan.cer > reading.MAX_CER
                        else f"only {plan.coverage:.0%} of the ayah's words were found")

@@ -223,6 +223,84 @@ def glottal_dip_db(y, sr, t0, t1) -> float:
     return float(np.median(e) - e.min())
 
 
+# ------------------------------------------------------------ context of a sound
+PAUSE_GAP = 0.05      # seconds between two segments that count as a pause
+FADE_DB = 8.0         # a held sound whose level falls this much from its start to its end runs into a pause
+CUT_TAIL = 0.05       # the recording is "cut" if its last CUT_TAIL seconds are still sounding
+
+
+def _level_db(y, sr, t0, t1) -> float:
+    x = _clip(y, sr, t0, t1)
+    if len(x) < int(0.01 * sr):
+        return float("nan")
+    return float(_db(np.mean(x.astype(np.float64) ** 2)))
+
+
+def edge_cuts(y, sr, floor_db: float = -20.0) -> Tuple[bool, bool]:
+    """(the recording starts, ends) while the reader is sounding, so the first / last sound is
+    incomplete.  Per-ayah reciter files are often cut like this.  The end also counts as cut when
+    full-level sound drops straight into digital silence (a file trimmed in an editor)."""
+    n = int(0.02 * sr)
+    if len(y) < 10 * n:
+        return False, False
+    x = y.astype(np.float64)
+    fr = _db(np.array([np.mean(x[i:i + n] ** 2) for i in range(0, len(x) - n + 1, n)]))
+    top = float(np.percentile(fr, 95))
+    start = bool(_level_db(y, sr, 0.0, CUT_TAIL) > top + floor_db)
+    end = bool(_level_db(y, sr, len(y) / sr - CUT_TAIL, len(y) / sr) > top + floor_db)
+    if not end:
+        loud = np.flatnonzero(fr > top - 25.0)
+        if len(loud):
+            k = int(loud[-1])
+            after = fr[k + 1:k + 3]
+            # no voice in a room dies by 35 dB in 20 ms and 55 dB in 40 ms
+            end = bool(len(after) == 2 and after[0] < top - 35.0 and after[1] < top - 55.0
+                       and fr[max(0, k - 2):k + 1].min() > top - 25.0)
+    return start, end
+
+
+def _fades(y, sr, seg: Segment, edge: float = 0.06) -> bool:
+    """A sound of 0.2 s or more that is FADE_DB quieter at its end than at its start: it dies away
+    into a pause that the segmentation did not split off (typical of reverberant recordings)."""
+    if seg.end - seg.start < 0.2:
+        return False
+    a, b = _level_db(y, sr, seg.start, seg.start + edge), _level_db(y, sr, seg.end - edge, seg.end)
+    return bool(np.isfinite(a) and np.isfinite(b) and a - b >= FADE_DB)
+
+
+def pre_pausal(y, sr, segments: Sequence[Segment], phones: Sequence[Phone], k: int) -> Tuple[bool, bool]:
+    """(no vowel follows segment k before the next pause, that pause is the end of the
+    recording): the sound is in the last syllable before a stop, where reciters lengthen.
+    A pause is a gap between segments, or a sound that fades out."""
+    j = k
+    while True:
+        if j + 1 >= len(segments):
+            return True, True
+        if segments[j + 1].start - segments[j].end >= PAUSE_GAP or _fades(y, sr, segments[j]):
+            return True, False
+        j += 1
+        if phones[segments[j].phone_index].kind == "V":
+            return False, False
+
+
+def word_final(phones: Sequence[Phone], i: int) -> bool:
+    """Phone i is in the last syllable of its word as it is said when stopping on it (the final
+    short vowel or tanween dropped).  A stop is permitted after any word and reciters linger
+    there, so a long sound in this position is never a confident error."""
+    w = phones[i].word
+    rest = []
+    k = i + 1
+    while k < len(phones) and phones[k].word == w:
+        if not phones[k].deleted:
+            rest.append(phones[k])
+        k += 1
+    if rest and rest[-1].sym == "n" and "tanween" in rest[-1].tags:
+        rest = rest[:-1]
+    if rest and rest[-1].kind == "V" and not rest[-1].is_long:
+        rest = rest[:-1]
+    return not any(p.kind == "V" for p in rest)
+
+
 # ------------------------------------------------------------ per instance
 @dataclass
 class SpeakerNorm:
@@ -235,6 +313,8 @@ class SpeakerNorm:
     # over-measures; (a, b) is fitted per aligner on tuning ayat (see validation/calibrate.py).
     calibration: Tuple[float, float] = (1.0, 1.0)
     unit_n: int = 0                                    # short vowels the unit was taken from (0: given)
+    cut_start: bool = False                            # the recording starts / stops while the
+    cut_end: bool = False                              # reader is sounding (edge_cuts)
 
     def harakat(self, seconds: float) -> float:
         a, b = self.calibration
@@ -259,7 +339,7 @@ def speaker_norm(y, sr, segments, phones, max_formant: float = 5000.0,
         if np.isfinite(v):
             by_q.setdefault(p.sym[0], []).append(v)
     ref = {q: (float(np.mean(v)), float(max(np.std(v), 80.0))) for q, v in by_q.items() if len(v) >= 2}
-    return SpeakerNorm(unit, ref, max_formant, tuple(calibration), unit_n)
+    return SpeakerNorm(unit, ref, max_formant, tuple(calibration), unit_n, *edge_cuts(y, sr))
 
 
 def _vowel_next_to(segments, k, phones):
@@ -281,12 +361,24 @@ def measure_instance(inst, y, sr, segments: List[Segment], phones: Sequence[Phon
         return out
     t0 = segments[ks[0]].start
     t1 = segments[ks[-1]].end
+    pp, at_end = pre_pausal(y, sr, segments, phones, ks[-1])
+    first_word = phones[segments[0].phone_index].word
+    in_first_word = all(phones[segments[k].phone_index].word == first_word for k in range(ks[0] + 1))
+    if (at_end and norm.cut_end) or (in_first_word and norm.cut_start):
+        out["cut"] = 1.0                     # the file starts / ends inside this stretch: not measurable
+    lp = phones[inst.phone_idx[-1]]
+    rest = [p for p in phones[inst.phone_idx[-1] + 1:inst.phone_idx[-1] + 3] if p.word == lp.word and not p.deleted]
+    if (lp.kind == "V" and not lp.is_long and (not rest or (len(rest) == 1 and "tanween" in rest[0].tags))) \
+            or ("tanween" in lp.tags and not rest):
+        out["waqf_dropped"] = 1.0            # a word's last short vowel / tanween: not said when stopping on it
     if {"duration", "nasal_duration", "gemination"} & set(inst.measures):
-        # plain seconds (judged against the reciters' pooled norms, norms.py) and whether the
-        # sound is followed by a pause (a sound held into a stop is its own context)
+        # plain seconds (judged against the reciters' pooled norms, norms.py), whether the sound is
+        # in the last syllable before a pause or dies away into one (its own context), and whether
+        # it is in the last syllable of its word
         out["seconds"] = t1 - t0
-        nxt_start = segments[ks[-1] + 1].start if ks[-1] + 1 < len(segments) else None
-        out["before_pause"] = 1.0 if (nxt_start is None or nxt_start - t1 >= 0.05) else 0.0
+        out["before_pause"] = 1.0 if pp else 0.0
+        if word_final(phones, inst.phone_idx[-1]):
+            out["word_final"] = 1.0
     for m in inst.measures:
         if m == "duration":
             out["harakat"] = norm.harakat(t1 - t0)
@@ -324,4 +416,7 @@ def measure_instance(inst, y, sr, segments: List[Segment], phones: Sequence[Phon
             gops = [segments[k].gop for k in ks if segments[k].gop is not None]
             if gops:
                 out["gop"] = float(min(gops))
+            peaks = [segments[k].peak for k in ks if getattr(segments[k], "peak", None) is not None]
+            if peaks:
+                out["gop_peak"] = float(min(peaks))
     return out

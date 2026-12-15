@@ -45,7 +45,8 @@ PHONE_MAP: Dict[str, str] = {
     "aː": "َا", "iː": "ِۦ", "uː": "ُۥ", "eː": "۪ـ",
 }
 MADD_CHAR = {"aː": "ا", "iː": "ۦ", "uː": "ۥ", "eː": "ـ"}
-QALQALAH = set("قطبجد")
+QALQALAH = {"q", "tˤ", "b", "ʒ", "d"}      # the sounds themselves (a tanween noon written on a
+                                            # qalqalah letter is not one of them)
 
 
 def _expander(vocab: Dict[str, int]):
@@ -65,7 +66,7 @@ def _expander(vocab: Dict[str, int]):
             if p.geminate:
                 out = out * (4 if p.nasal else 2)   # shadda (+ ghunnah on noon/meem)
             nxt = next((q for q in phones[k + 1:] if not q.deleted), None)
-            if p.letter in QALQALAH and (nxt is None or nxt.kind != "V"):
+            if p.sym in QALQALAH and (nxt is None or nxt.kind != "V"):
                 out.append(qalq)
             return out
         return toks

@@ -23,7 +23,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Sequence, Set, Tupl
 
 import numpy as np
 
-from ..norms import Norms, fit as fit_pools, UNIT_PRIOR
+from ..norms import Norms, context, fit as fit_pools, UNIT_PRIOR
 from ..scoring import QASR_RULES, _norm_specs
 
 Rec = Tuple[str, int, int, object]          # reciter, surah, ayah, Measurement
@@ -100,24 +100,25 @@ def observations(recs: Iterable[Rec], reciters: Set[str], ayat: Set[Tuple[int, i
             m = ms.measured.get(inst.key(s, a), {})
             if not m:
                 continue
-            ctx = "pause" if m.get("before_pause") else ""
+            if m.get("cut"):
+                continue                      # the file starts or ends inside this stretch
             for measure, _, _, _ in _norm_specs(inst):
                 x = m.get(measure)
                 if x is None or not np.isfinite(x):
                     continue
                 if short_route and inst.rule_id in QASR_RULES and measure == "seconds":
                     continue                  # not a Shatibiyyah length: kept out of the munfasil pool
-                yield (r, measure, inst.rule_id, ctx, float(x), unit)
+                yield (r, measure, inst.rule_id, context(measure, inst.rule_id, m.get("before_pause")), float(x), unit)
 
 
 def fit_norms(recs: Iterable[Rec], reciters: Set[str], ayat: Set[Tuple[int, int]], rts: Optional[Dict] = None,
               meta: Optional[Dict] = None, **kw) -> Norms:
-    recs = list(recs)
-    u0 = median_unit([x for x in recs if x[0] in reciters and (x[1], x[2]) in ayat])
+    recs = [x for x in _ok(recs) if x[0] in reciters and (x[1], x[2]) in ayat]
+    u0 = median_unit(recs)
     m = dict(meta or {})
     m.setdefault("reciters", sorted(reciters))
     m.setdefault("ayat", sorted(f"{s}:{a}" for s, a in ayat))
-    return fit_pools(observations(recs, reciters, ayat, rts, u0), m, u0, **kw)
+    return fit_pools(observations(recs, reciters, ayat, rts, u0), m, u0, n_recordings=len(recs), **kw)
 
 
 @dataclass

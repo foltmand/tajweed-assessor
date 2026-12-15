@@ -29,8 +29,11 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-MIN_PAUSE_SEC = 0.30     # silence that may be a stop (checked against the words afterwards)
-SILENCE_DB = -35.0       # frame RMS relative to the recording's 95th percentile
+MIN_PAUSE_SEC = 0.30     # pause that may be a stop (checked against the words afterwards)
+SILENCE_DB = -35.0       # silence: frame RMS relative to the recording's 95th percentile
+PAUSE_DB = -25.0         # pause: a room's echo keeps a stop above SILENCE_DB for most of its length
+PAUSE_BRIDGE = 0.05      # a blip this short does not end a pause
+TAIL_CHARS = 4           # letters of heard script that show how a word before a pause was ended
 FLOOR_MARGIN_DB = 8.0    # ... or this close to the recording's own noise floor (2nd percentile)
 FLOOR_CAP_DB = -15.0     # the floor rule never calls anything louder than this silent
 MAX_CHUNK_CER = 0.45     # a chunk further than this from every part of the ayah is extra speech
@@ -83,6 +86,50 @@ def silences(y: np.ndarray, sr: int, min_sil: float = 0.12, db: float = SILENCE_
     return out
 
 
+def pauses(y: np.ndarray, sr: int, min_pause: float = MIN_PAUSE_SEC) -> List[Tuple[float, float]]:
+    """Pauses long enough to be stops, each as the stretch (start, end) to cut out of the audio.
+
+    A pause is ``min_pause`` or more of audio below ``PAUSE_DB`` (or below the silence threshold
+    of :func:`silences`, if that is higher).  In a room with echo the reciter's last sound decays
+    through most of a pause, so only its silent core is cut out; a pause with no silent core is
+    cut at its quietest point."""
+    hop, win = int(0.01 * sr), int(0.025 * sr)
+    if len(y) < win:
+        return []
+    n = 1 + (len(y) - win) // hop
+    idx = np.arange(win)[None, :] + hop * np.arange(n)[:, None]
+    rms = np.sqrt(np.mean(y[idx].astype(np.float64) ** 2, axis=1))
+    level = 20 * np.log10(rms / (np.percentile(rms, 95) + 1e-12) + 1e-12)
+    thr = float(np.clip(float(np.percentile(level, 2)) + FLOOR_MARGIN_DB, SILENCE_DB, FLOOR_CAP_DB))
+    quiet = level < max(thr, PAUSE_DB)
+    bridge = int(round(PAUSE_BRIDGE * sr / hop))
+    k = 0
+    while k < n:                                   # bridge short blips inside a pause
+        if not quiet[k]:
+            j = k
+            while j < n and not quiet[j]:
+                j += 1
+            if 0 < k and j < n and j - k <= bridge:
+                quiet[k:j] = True
+            k = j
+        else:
+            k += 1
+    out, start = [], None
+    for i, q in enumerate(list(quiet) + [False]):
+        if q and start is None:
+            start = i
+        elif not q and start is not None:
+            if (i - start) * hop / sr >= min_pause:
+                deep = np.flatnonzero(level[start:i] < thr)
+                if len(deep):
+                    out.append(((start + deep[0]) * hop / sr, ((start + deep[-1]) * hop + win) / sr))
+                else:
+                    t = (start + int(np.argmin(level[start:i]))) * hop / sr + 0.5 * win / sr
+                    out.append((t, t))
+            start = None
+    return out
+
+
 def _edit_prefix(ref: str, hyp: str, anchored: bool) -> Tuple[int, int, int]:
     """Edit distance of ``ref`` against a substring of ``hyp`` (free end; free start unless
     ``anchored``, which pins the substring to hyp[0]).  Returns (distance, start, end)."""
@@ -105,6 +152,39 @@ def _edit_prefix(ref: str, hyp: str, anchored: bool) -> Tuple[int, int, int]:
             S[i, j] = S[i - 1, j - 1] if best == sub else (S[i - 1, j] if best == dele else S[i, j - 1])
     j = int(np.argmin(D[n]))
     return int(D[n, j]), int(S[n, j]), j
+
+
+RESTART_GAIN = 4          # letters of mismatch a split must remove to count as a restart
+
+
+def _split_restart(t0: float, t1: float, ids: List[int], hs, E: str, frame_sec: float):
+    """A reader who goes back and reads a phrase again without pausing: one breath group whose
+    letters fit the ayah badly as one stretch but well as two.  Returns the group, split at the
+    restart if there is one."""
+    H = "".join(hs[i][0] for i in ids)
+    d = _edit_prefix(H, E, anchored=False)[0]
+    if d < RESTART_GAIN or len(H) < 2 * RESTART_GAIN:
+        return [(t0, t1, ids)]
+    best, cut = d, None
+    for k in range(RESTART_GAIN, len(H) - RESTART_GAIN + 1):
+        c = _edit_prefix(H[:k], E, anchored=False)[0] + _edit_prefix(H[k:], E, anchored=False)[0]
+        if c < best:
+            best, cut = c, k
+    if cut is None or d - best < RESTART_GAIN:
+        return [(t0, t1, ids)]
+    t = hs[ids[cut]][1] * frame_sec
+    return [(t0, t, ids[:cut]), (t, t1, ids[cut:])]
+
+
+def _dist(a: str, b: str) -> int:
+    """Plain edit distance."""
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
 
 
 @dataclass
@@ -168,9 +248,11 @@ def _heard_skeleton(heard: Sequence[Tuple[str, int, int]]) -> List[Tuple[str, in
 
 def plan_reading(y: np.ndarray, sr: int, heard: Sequence[Tuple[str, int, int]], frame_sec: float,
                  expected: Sequence[Tuple[str, int]], n_words: int,
-                 min_pause: float = MIN_PAUSE_SEC, margin: Tuple[float, float] = (0.15, 0.30)) -> Plan:
+                 min_pause: float = MIN_PAUSE_SEC, margin: Tuple[float, float] = (0.15, 0.30),
+                 script_with_stop=None) -> Plan:
     """heard: (char, first_frame, last_frame) of the model's best path; expected: (char, word)
-    of the ayah's script read straight through."""
+    of the ayah's script read straight through; script_with_stop(word) -> the same with a stop
+    after that word (used to tell a stop from a pause taken on a word's vowel)."""
     dur = len(y) / sr
     exp = skeleton_chars(expected)
     E = "".join(c for c, _ in exp)
@@ -185,24 +267,34 @@ def plan_reading(y: np.ndarray, sr: int, heard: Sequence[Tuple[str, int, int]], 
     #    whole is located in what was heard, and the rest is left out
     T0, T1 = 0.0, dur
     d_all, a_all, b_all = _edit_prefix(E, "".join(c for c, _, _ in hs), anchored=False)
-    if b_all > a_all and d_all / len(E) <= 0.6 and (a_all >= 4 or len(hs) - b_all >= 4):
-        if a_all >= 4:
+
+    def foreign(part) -> bool:
+        """At least 4 letters that are not themselves a stretch of the ayah (a stretch of the ayah
+        before or after its best match is a repeat, which stays in and is planned below)."""
+        if len(part) < 4:
+            return False
+        P = "".join(c for c, _, _ in part)
+        return _edit_prefix(P, E, anchored=False)[0] / len(P) > MAX_CHUNK_CER
+
+    if b_all > a_all and d_all / len(E) <= 0.6:
+        head, tail = foreign(hs[:a_all]), foreign(hs[b_all:])
+        if head:
             T0 = max(0.0, hs[a_all][1] * frame_sec - margin[0])
-        if len(hs) - b_all >= 4:
+        if tail:
             T1 = min(dur, (hs[b_all - 1][2] + 1) * frame_sec + margin[1])
-        hs = hs[a_all:b_all]
-        notes.append(f"judged only {T0:.2f}-{T1:.2f}s: extra speech before/after the ayah was left out")
+        if head or tail:
+            hs = hs[a_all if head else 0:b_all if tail else len(hs)]
+            notes.append(f"judged only {T0:.2f}-{T1:.2f}s: extra speech before/after the ayah was left out")
     ht = [f * frame_sec for _, f, _ in hs]
     # 1. cut at silences
-    cuts = [(max(a, T0), min(b, T1)) for a, b in silences(y, sr) if b - a >= min_pause and a < T1 and b > T0]
-    cuts = [(a, b) for a, b in cuts if b - a >= min_pause and a > T0 and b < T1] if cuts else []
+    cuts = [(a, b) for a, b in pauses(y, sr, min_pause) if a > T0 and b < T1]
     bounds = [T0 - 1.0] + [0.5 * (a + b) for a, b in cuts] + [T1 + 1.0]
     edges = [T0] + [x for ab in cuts for x in ab] + [T1]
     groups: List[Tuple[float, float, List[int]]] = []
     for k in range(len(bounds) - 1):
         ids = [i for i, t in enumerate(ht) if bounds[k] <= t < bounds[k + 1]]
         if ids:
-            groups.append((edges[2 * k], edges[2 * k + 1], ids))
+            groups += _split_restart(edges[2 * k], edges[2 * k + 1], ids, hs, E, frame_sec)
     # 2. match every group to the ayah; continue from the previous group's end when that fits
     chunks: List[Chunk] = []
     spans: List[Tuple[int, int]] = []            # expected skeleton char spans
@@ -243,9 +335,45 @@ def plan_reading(y: np.ndarray, sr: int, heard: Sequence[Tuple[str, int, int]], 
         if a > 0 and ew[a - 1] == w0 and ew[a:b].count(w0) * 2 < count[w0] and w0 + 1 < w1:
             w0 += 1
         last = w1 - 1
-        if b < len(E) and ew[b] == last and ew[a:b].count(last) * 2 < count[last] and w0 < last:
+        # (a tie goes to the next chunk: the letter a stopped word ends on is written with the next
+        # word when the two merge, رَبِّهِم مِّن)
+        if b < len(E) and ew[b] == last and ew[a:b].count(last) * 2 <= count[last] and w0 < last:
             w1 -= 1
         c.w0, c.w1 = w0, w1
+    # 5. a pause is a stop only if the words around it were said as a stop makes them.
+    #    (a) A reader who says the word's last vowel (or tanween) and then pauses has not stopped
+    #        on it.  (b) If speech picks up again with the rest of the same word, the pause was
+    #        the closure of a doubled stop (حَتّـ ... ـىٰ).  Either way the two chunks are one
+    #        phrase with a silence inside.
+    if script_with_stop is not None:
+        raw = [(c, f * frame_sec) for c, f, _ in heard if not c.isspace()]
+        vowels = _DROP
+        k = 0
+        while k + 1 < len(chunks):
+            c, nx = chunks[k], chunks[k + 1]
+            if c.in_ayah and nx.in_ayah and nx.w0 == c.w1 and c.w1 - 1 >= first_word:
+                w = c.w1 - 1
+                stopped = script_with_stop(w)
+                got = "".join(ch for ch, t in raw if c.t0 - 0.02 <= t < c.t1 + 0.02)[-TAIL_CHARS:]
+                wasl = "".join(ch for ch, ww in expected if ww <= w)[-TAIL_CHARS:]
+                waqf = "".join(ch for ch, ww in stopped if ww <= w)[-TAIL_CHARS:]
+                on_vowel = wasl != waqf and bool(got) and _dist(got, wasl) < _dist(got, waqf)
+                head = "".join(ch for ch, t in raw if nx.t0 - 0.02 <= t < nx.t1 + 0.02)[:TAIL_CHARS]
+                fresh = "".join(ch for ch, ww in stopped if ww > w)[:TAIL_CHARS]
+                own = [ch for ch, ww in expected if ww == w]
+                last_c = max((i for i, ch in enumerate(own) if ch not in vowels), default=None)
+                inside = False
+                if last_c is not None and len(own) - last_c > 1:      # the word goes on after its last consonant
+                    rest = ("".join(own[last_c:]) + "".join(ch for ch, ww in expected if ww > w))[:TAIL_CHARS]
+                    inside = bool(head) and _dist(head, rest) < _dist(head, fresh)
+                if on_vowel or inside:
+                    chunks[k] = Chunk(c.t0, nx.t1, c.w0, nx.w1, c.dist + nx.dist, c.n + nx.n)
+                    del chunks[k + 1]
+                    if on_vowel:
+                        notes.append(f"paused after word {w + 1} without stopping on it (its last vowel was said): "
+                                     "read on as one phrase")
+                    continue
+            k += 1
     ay = [c for c in chunks if c.in_ayah]
     covered = set(w for c in ay for w in range(c.w0, c.w1))
     cer = sum(c.dist for c in ay) / max(1, sum(c.n for c in ay)) if ay else 1.0

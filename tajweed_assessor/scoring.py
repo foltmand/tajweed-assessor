@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -217,7 +217,7 @@ def _norm_specs(inst: RuleInstance) -> List[Tuple[str, str, str, str]]:
             else:
                 out.append(("nasal_db", "low", "no_nasal", ""))
         elif m == "phone_identity":
-            out.append(("gop", "low", "wrong_phone", ""))
+            out.append(("gop_peak", "low", "wrong_phone", ""))
     return out
 
 
@@ -230,28 +230,47 @@ def score_norms(inst: RuleInstance, measured: Dict[str, float], norms, mode: Mod
 
     Returns the findings (status "flag" or "unsure") and every verdict by measure (also the
     "ok" ones; the phonemes detector uses them to tell when its count is contradicted)."""
+    from .norms import context
     rule = REGISTRY[inst.rule_id]
-    ctx = "pause" if measured.get("before_pause") else ""
     findings: List[Finding] = []
     verdicts: Dict[str, object] = {}
     for measure, side, f_low, f_high in _norm_specs(inst):
         x = measured.get(measure)
         if x is None or not np.isfinite(x):
             continue
+        ctx = context(measure, inst.rule_id, measured.get("before_pause"))
         v = norms.decide(measure, inst.rule_id, x, side, ctx, unit)
         if route == "qasr_munfasil" and inst.rule_id in QASR_RULES and measure == "seconds" and v.side == "low":
-            # the reader's route shortens the separated madd: it may be as short as a natural madd
+            # the reader's route shortens the separated madd: it may be as short as a natural madd,
+            # and where it ends in the hamza is too uncertain for more than a note
             v = norms.decide(measure, "madd_tabii", x, "low", "", unit)
+            if v.status == "flag":
+                v = replace(v, status="unsure")
+        if measured.get("cut") and (measure != "seconds" or v.side == "low"):
+            # the recording starts or stops inside this stretch: nothing can be said about it
+            v = replace(v, status="none", z=0.0, excess=0.0, beyond=0.0)
+        if measure != "seconds" and v.status == "flag" and measured.get("waqf_dropped"):
+            # the sound a stop on this word leaves out: if the stop went unnoticed it is simply absent
+            v = replace(v, status="unsure")
+        if measure == "seconds" and v.side == "high" and v.status == "flag" and measured.get("word_final"):
+            # a stop is permitted after any word and reciters linger there: lengthening at the end
+            # of a word is a note for the teacher, not an error
+            v = replace(v, status="unsure")
         verdicts[measure] = v
         if v.status not in ("flag", "unsure"):
             continue
         failure = f_low if v.side == "low" else f_high
         if not failure:
             continue
-        if failure == "too_short" and "too_short_severe" in rule.severity and measure == "seconds":
-            nat = norms.decide("seconds", "madd_tabii", x, "high", "", unit)
-            if nat.status in ("ok",):               # no longer than a natural madd
-                failure = "too_short_severe"
+        if failure == "too_short" and measure == "seconds":
+            if "too_short_severe" in rule.severity:
+                nat = norms.decide("seconds", "madd_tabii", x, "high", "", unit)
+                if nat.status == "ok":              # no longer than a natural madd
+                    failure = "too_short_severe"
+            elif "not_geminated" in rule.severity and "nasal_duration" in inst.measures:
+                one = norms.decide("seconds", "noon_izhar", x, "high", "", unit)
+                if one.status == "ok":              # no longer than a single plain noon
+                    failure = "not_geminated"
         lahn = rule.severity.get(failure)
         if lahn is None:
             continue

@@ -35,6 +35,10 @@ class Segment:
     start: float            # seconds
     end: float
     gop: Optional[float] = None   # log P(expected) - max log P(competitor), per frame mean
+    # the same margin at the frame where the expected token is strongest.  CTC posteriors are
+    # peaky (one frame per token, blanks around it), so the mean over a segment mostly measures
+    # the blank frames; the peak says whether the model ever heard the expected sound there.
+    peak: Optional[float] = None
 
     @property
     def dur(self) -> float:
@@ -189,12 +193,14 @@ class CTCAligner:
             frames = em[span.start:span.end]
             comp = np.delete(frames, [t, self.blank], axis=1).max(axis=1)
             gop = float(np.mean(frames[:, t] - comp))
+            peak = float(np.max(frames[:, t] - comp))
             if k in segs:
                 s = segs[k]
                 s.end = en
                 s.gop = min(s.gop, gop) if s.gop is not None else gop
+                s.peak = min(s.peak, peak) if s.peak is not None else peak
             else:
-                segs[k] = Segment(k, phones[k].sym, st, en, gop)
+                segs[k] = Segment(k, phones[k].sym, st, en, gop, peak)
         # extend each segment to the start of the next (CTC spikes are narrow)
         out = [segs[k] for k in idx]
         for a, b in zip(out, out[1:]):
