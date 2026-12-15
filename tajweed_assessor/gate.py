@@ -3,7 +3,8 @@
 1. **Span.**  Recordings often hold more than the ayah: the istiʿadha or basmala
    before it, «صدق الله العظيم» after it, or the start of the next ayah.  The
    model's greedy transcript is matched against the expected phonetic script
-   with free leading and trailing text (semi-global edit distance).  The audio
+   with free leading and trailing text (semi-global edit distance), on the consonant
+   skeleton only, so tajweed errors themselves do not count against the match.  The audio
    outside the matched span is cut off before alignment.
 2. **Recognisability.**  When even the best-matching span differs from the
    expected script by more than ``max_cer`` of its length, the model cannot
@@ -24,7 +25,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-MAX_CER = 0.30          # largest span CER on tuning reciters x tuning ayat was 0.25
+MAX_CER = 0.30          # skeleton CER; see validation/heldout.py for the tuning-set distribution
 MIN_PAUSE_SEC = 0.25    # silent gap between words that counts as a stop
 SILENCE_DB = -35.0      # frame RMS relative to the recording's 95th percentile
 CROP_MARGIN = (0.15, 0.30)   # seconds kept before / after the matched span
@@ -41,6 +42,24 @@ class Span:
     @property
     def assessable(self) -> bool:
         return self.cer <= MAX_CER
+
+
+_DROP = set("َُِ۪اۦۥڇ")
+
+
+def skeleton(script: str) -> str:
+    """Consonant skeleton of a phonetic script: vowels, madd letters and the qalqalah mark
+    dropped, the ikhfa nasal read as noon, doubled letters single.  Tajweed errors (a madd
+    too short, a missing ghunnah or qalqalah) leave it unchanged, so the span check measures
+    whether the model followed the words, not whether the tajweed was right."""
+    out = []
+    for c in script:
+        if c in _DROP or c.isspace():
+            continue
+        c = "ن" if c == "ں" else c
+        if not out or out[-1] != c:
+            out.append(c)
+    return "".join(out)
 
 
 def greedy_chars(logp: np.ndarray, inv_vocab: Dict[int, str], blank: int = 0) -> List[Tuple[str, int, int]]:
@@ -84,8 +103,14 @@ def semiglobal(ref: str, hyp: str) -> Tuple[int, int, int]:
 
 def locate_span(logp: np.ndarray, inv_vocab: Dict[int, str], expected: str, duration: float,
                 blank: int = 0) -> Span:
-    chars = greedy_chars(logp, inv_vocab, blank)
-    ref = expected.replace(" ", "")
+    chars = []
+    for c, a, b in greedy_chars(logp, inv_vocab, blank):
+        sk = skeleton(c)
+        if sk and not (chars and chars[-1][0] == sk):
+            chars.append((sk, a, b))
+        elif sk and chars:
+            chars[-1] = (sk, chars[-1][1], b)
+    ref = skeleton(expected)
     hyp = "".join(c for c, _, _ in chars)
     if not ref:
         return Span(0.0, 0.0, duration, 0, 0)

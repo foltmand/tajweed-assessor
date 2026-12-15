@@ -14,7 +14,7 @@ S, A = 5, 109
 @pytest.fixture(scope="module")
 def setup(quran):
     oracle = OracleAligner()
-    probe = Assessor(oracle, Reference(), "teacher", quran)
+    probe = Assessor(oracle, Reference(), "teacher", quran, abstain=None)
     an = probe.analysis(S, A)
     ph = an.phones
     munf = [i.phone_idx[0] for i in an.instances if i.rule_id == "madd_munfasil"]
@@ -41,7 +41,7 @@ def learner(setup, quran, mode, **kw):
     oracle, ref, an, _, munf, ghun, tabii = setup
     y, segs = render(an.phones, unit=0.115, seed=99, jitter=0.03, **kw)
     oracle.register(y, segs)
-    return Assessor(oracle, ref, mode, quran).assess(y, S, A)
+    return Assessor(oracle, ref, mode, quran, abstain=None).assess(y, S, A)
 
 
 def test_correct_learner_no_flags(setup, quran):
@@ -80,7 +80,7 @@ def test_missing_ghunnah_flagged_in_teacher_mode(setup, quran):
 def test_zero_false_flags_leave_one_reciter_out(setup, quran):
     oracle, ref, an, reciters, *_ = setup
     for mode in ("learner", "teacher"):
-        a = Assessor(oracle, ref, mode, quran)
+        a = Assessor(oracle, ref, mode, quran, abstain=None)
         for name, y in reciters:
             rep = a.assess(y, S, A, exclude_reciter=name)
             assert rep.errors == [], (name, rep.summary())

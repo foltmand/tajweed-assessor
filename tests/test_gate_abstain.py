@@ -90,3 +90,10 @@ def test_textgrid_roundtrip_and_boundary_error(tmp_path):
     assert rep.n_boundaries == 4
     assert abs(rep.by_class["ALL"]["median"] - 5.0) < 1e-6
     assert rep.by_class["ALL"]["within20"] == 0.75
+
+
+def test_bundled_abstain_table_loads_and_routes_findings():
+    ab = Abstain.load()
+    assert ab is not None and {"learner", "teacher"} <= set(ab.table)
+    assert len(ab.meta["tuning_reciters"]) == 17
+    assert ab.decide("teacher", "phonemes:contradicted", 5.0)[0] == "unsure"

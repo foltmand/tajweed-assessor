@@ -30,7 +30,7 @@ from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
-from ..abstain import Abstain, fit, group_of
+from ..abstain import Abstain, fit, group_of, rule_group
 from ..assess import Assessor
 from ..scoring import Reference
 
@@ -65,10 +65,25 @@ def build_reference(recs: Iterable[Rec], reciters: Set[str], ayat: Set[Tuple[int
     return ref
 
 
-def route_of(recs: Iterable[Rec], reciter: str, tuning_ayat: Set[Tuple[int, int]]) -> str:
+def route_of(recs: Iterable[Rec], reciter: str, tuning_ayat: Set[Tuple[int, int]],
+             surah: Optional[int] = None) -> str:
+    """qasr_munfasil if the reciter's median munfasil on these ayat (of one surah, if given) is
+    under 3 harakat.  Reciters switch route between recordings (e.g. qasr in Juz ʿAmma only),
+    so the tuning null is cleaned per reciter and surah, while a held-out reciter's route is
+    read from the tuning ayat alone."""
     v = [m["harakat"] for r, s, a, ms in recs if r == reciter and (s, a) in tuning_ayat and ms.status == "ok"
+         and (surah is None or s == surah)
          for k, m in ms.measured.items() if ":madd_munfasil:" in k and "harakat" in m]
     return "qasr_munfasil" if v and float(np.median(v)) < 3.0 else "shatibiyyah"
+
+
+def surah_routes(recs: List[Rec], reciters: Iterable[str], ayat: Set[Tuple[int, int]]) -> Dict:
+    """(reciter, surah) -> route, for cleaning the tuning null."""
+    out = {}
+    for r in reciters:
+        for s in {s for s, _ in ayat}:
+            out[(r, s)] = route_of(recs, r, ayat, s)
+    return out
 
 
 @dataclass
@@ -95,7 +110,7 @@ def judge(recs: Iterable[Rec], assessor_for, mode: str, reciters: Set[str], ayat
     for r, s, a, ms in recs:
         if r not in reciters or (s, a) not in ayat:
             continue
-        route = (routes or {}).get(r, "shatibiyyah")
+        route = (routes or {}).get((r, s)) or (routes or {}).get(r, "shatibiyyah")
         if route not in cache:
             cache[route] = assessor_for(mode, reference, route, abstain)
         asr = cache[route]
@@ -114,10 +129,10 @@ def null_findings(res: Result) -> List[Tuple[str, str, Optional[float]]]:
     out = []
     for _, e in res.flags:
         if e.detector in ("acoustic", "both"):
-            out.append((res.mode, group_of("acoustic", e.measure), e.excursion))
+            out.append((res.mode, rule_group(group_of("acoustic", e.measure), e.rule_id), e.excursion))
         if e.detector in ("phonemes", "both"):
-            out.append((res.mode, e.ph_group or group_of("phonemes", "phonemes", e.rule_id, e.ph_failure or e.failure),
-                        e.ph_excursion))
+            g = e.ph_group or group_of("phonemes", "phonemes", e.rule_id, e.ph_failure or e.failure)
+            out.append((res.mode, rule_group(g, e.rule_id), e.ph_excursion))
     return out
 
 
@@ -128,18 +143,20 @@ def scored_counts(recs: Iterable[Rec], reciters: Set[str], ayat: Set[Tuple[int, 
         if r not in reciters or (s, a) not in ayat or ms.status != "ok":
             continue
         for inst in ms.an.instances:
-            for m in ms.measured.get(inst.key(s, a), {}):
-                c[f"acoustic:{m}"] += 1
-            if inst.rule_id.startswith("madd_"):
-                c["phonemes:madd"] += 1
-            if inst.rule_id.startswith(("ghunnah", "noon_", "meem_")):
-                c["phonemes:nasal"] += 1
-            if inst.rule_id == "noon_ikhfa":
-                c["phonemes:plain_noon_share"] += 1
-            if inst.rule_id.startswith("qalqalah"):
-                c["phonemes:no_burst"] += 1
-            for g in ("phonemes:wrong_phone", "phonemes:no_nasal", "phonemes:other", "phonemes:extra_nasal"):
+            rid = inst.rule_id
+            groups = [f"acoustic:{m}" for m in ms.measured.get(inst.key(s, a), {})]
+            if rid.startswith("madd_") or rid in ("shaddah",):
+                groups.append("phonemes:madd")
+            if rid.startswith(("ghunnah", "noon_", "meem_")) or rid.startswith("idgham"):
+                groups.append("phonemes:nasal")
+            if rid == "noon_ikhfa":
+                groups.append("phonemes:plain_noon_share")
+            if rid.startswith("qalqalah"):
+                groups.append("phonemes:no_burst")
+            groups += ["phonemes:wrong_phone", "phonemes:no_nasal", "phonemes:other", "phonemes:extra_nasal"]
+            for g in groups:
                 c[g] += 1
+                c[rule_group(g, rid)] += 1
     return dict(c)
 
 
@@ -147,6 +164,8 @@ def fit_abstain(recs: List[Rec], assessor_for, tuning_reciters: Set[str], tuning
                 routes: Optional[Dict[str, str]] = None) -> Tuple[Abstain, Dict[str, Result]]:
     ref = build_reference(recs, tuning_reciters, tuning_ayat)
     items, null = [], {}
+    routes = dict(routes or {})
+    routes.update(surah_routes(recs, tuning_reciters, tuning_ayat))
     for mode in ("learner", "teacher"):
         r = judge(recs, assessor_for, mode, tuning_reciters, tuning_ayat, ref, exclude_self=True, routes=routes)
         null[mode] = r

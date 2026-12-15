@@ -12,9 +12,11 @@ is *flagged* only when its excursion is larger than every null excursion of its
 group (``tau``); otherwise it is reported as *unsure*: the value is unusual, but
 certified reciters have produced values as unusual, so a human should listen.
 
-Groups are per detector and measure (``acoustic:echo_ms``, ``phonemes:madd``).
-A group with fewer than ``MIN_NULL_RULE_INSTANCES`` scored instances on the
-tuning set has no evidence either way, so all of its findings are unsure.
+Groups are per detector, measure and rule (``acoustic:harakat:madd_munfasil``,
+``phonemes:madd:madd_tabii``), because one measure is clean for one rule and noisy
+for another.  A rule group scored fewer than ``MIN_NULL_RULE_INSTANCES`` times on
+the tuning set falls back to its measure group (``acoustic:harakat``); if that is
+also too small there is no evidence either way, so its findings are unsure.
 
 ``fit`` builds the table; ``validation/heldout.py`` fits it on the tuning
 reciters x tuning ayat and tests it on held-out reciters x evaluation ayat.
@@ -33,6 +35,7 @@ MIN_NULL_RULE_INSTANCES = 30
 
 
 def group_of(detector: str, measure: str, rule_id: str = "", failure: str = "") -> str:
+    """Measure group, e.g. ``acoustic:harakat`` or ``phonemes:madd``; see :func:`rule_group`."""
     if detector == "phonemes":
         if measure == "phoneme_count":
             nasal = rule_id.startswith(("ghunnah", "noon_", "meem_")) or failure in ("not_geminated",)
@@ -41,16 +44,33 @@ def group_of(detector: str, measure: str, rule_id: str = "", failure: str = "") 
     return f"acoustic:{measure}"
 
 
+def rule_group(group: str, rule_id: str) -> str:
+    return f"{group}:{rule_id}" if rule_id else group
+
+
 @dataclass
 class Abstain:
     # mode -> group -> {"tau": float, "null": [excursions], "n_scored": int}
     table: Dict[str, Dict[str, Dict]] = field(default_factory=dict)
     meta: Dict = field(default_factory=dict)
 
+    def _resolve(self, group: str) -> str:
+        """The finest group with enough evidence: rule group, else its measure group."""
+        if group.startswith("phonemes:contradicted"):
+            return "phonemes:contradicted"
+        scored = self.meta.get("scored", {})
+        if scored.get(group, 0) >= MIN_NULL_RULE_INSTANCES or group.count(":") < 2:
+            return group
+        return group.rsplit(":", 1)[0]
+
     def decide(self, mode: str, group: str, excursion: Optional[float]) -> Tuple[str, float]:
-        """("flag" | "unsure", confidence in [0, 1])."""
+        """("flag" | "unsure", confidence in [0, 1]).  ``group`` may name a rule group
+        (``acoustic:harakat:madd_munfasil``); see :meth:`_resolve`."""
+        group = self._resolve(group)
         g = self.table.get(mode, {}).get(group)
         if excursion is None:
+            return "unsure", 0.0
+        if group == "phonemes:contradicted":
             return "unsure", 0.0
         if g is None:
             # never seen misfiring on the tuning set: only trust it if the group was scored enough
@@ -85,8 +105,10 @@ def fit(null_findings: Iterable[Tuple[str, str, float]], scored: Dict[str, int],
     ``tau`` is the largest null excursion (times 1 + margin)."""
     table: Dict[str, Dict[str, Dict]] = {}
     for mode, group, e in null_findings:
-        g = table.setdefault(mode, {}).setdefault(group, {"null": []})
-        g["null"].append(float(1e9 if e is None else e))
+        names = [group] + ([group.rsplit(":", 1)[0]] if group.count(":") >= 2 else [])
+        for name in names:      # rule group and its measure group
+            g = table.setdefault(mode, {}).setdefault(name, {"null": []})
+            g["null"].append(float(1e9 if e is None else e))
     for mode, groups in table.items():
         for group, g in groups.items():
             g["null"] = sorted(g["null"])

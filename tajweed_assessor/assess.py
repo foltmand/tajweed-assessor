@@ -10,7 +10,7 @@ import numpy as np
 from .acoustics import load_audio, measure_instance, speaker_norm
 from .align import Segment
 from . import gate as gate_mod
-from .abstain import Abstain, group_of
+from .abstain import Abstain, group_of, rule_group
 from .config import Mode, get_mode
 from .rules import REGISTRY, Analysis, analyse
 from .rules.variants import ROUTE_LENGTHS
@@ -205,8 +205,8 @@ class Assessor:
                     return Measurement(surah, ayah, an, segs, None, {}, None, span, [], 0.0, "unassessable",
                                        [f"the model could not follow this recording (heard script differs from "
                                         f"the ayah by {span.cer:.0%}); nothing was judged"])
-                if gate_mod.needs_crop(span, dur):
-                    t0, t1 = gate_mod.crop_bounds(span, dur)
+                t0, t1 = gate_mod.crop_bounds(span, dur)
+                if gate_mod.needs_crop(span, dur) and t1 - t0 >= 0.5:
                     y = y[int(t0 * sr):int(t1 * sr)]
                     offset, wav_path = t0, None
                     segs = self.align(an, y, sr)
@@ -268,6 +268,7 @@ class Assessor:
         if self.phonemes is not None and "phonemes" in self.detectors:
             errors = self._merge_phonemes(an, segs, errors, surah, ayah, ms.duration,
                                           heard=ms.heard, emission=ms.emission)
+        self._mark_contradicted(an, measured, errors, surah, ayah)
         for e in errors:
             e.start += ms.offset
             e.end += ms.offset
@@ -283,16 +284,29 @@ class Assessor:
         return Report(surah, ayah, self.mode.name, an.utterance.text, ms.norm.unit, errors, unscored, notes,
                       unsure, "ok", list(ms.notes))
 
+    def _mark_contradicted(self, an: Analysis, measured, errors: List[LahnError], surah: int, ayah: int):
+        """A madd length that only the phonemes detector reports, at a madd whose calibrated
+        duration was measured and judged acceptable, is contradicted: on certified reciters
+        the CTC madd-letter count collapses on long held vowels (e.g. a 2.3 s munfasil heard
+        as 2), while the duration measure does not.  Such a finding goes to its own abstain
+        group, so it is reported as unsure and does not inflate the null of real findings."""
+        for e in errors:
+            if e.detector != "phonemes" or e.ph_len is None or not e.rule_id.startswith("madd_"):
+                continue
+            inst = next((i for i in an.instances if i.rule_id == e.rule_id and i.word == e.word_index), None)
+            if inst is not None and "harakat" in measured.get(inst.key(surah, ayah), {}):
+                e.ph_group = "phonemes:contradicted"
+
     def _verdict(self, e: LahnError) -> str:
         """flag | unsure.  A finding both detectors report is flagged if either is confident."""
         mode = self.mode.name
         verdicts = []
         if e.detector in ("acoustic", "both"):
-            verdicts.append(self.abstain.decide(mode, group_of("acoustic", e.measure), e.excursion))
+            verdicts.append(self.abstain.decide(mode, rule_group(group_of("acoustic", e.measure), e.rule_id),
+                                                e.excursion))
         if e.detector in ("phonemes", "both"):
-            verdicts.append(self.abstain.decide(mode, e.ph_group or group_of("phonemes", "phonemes", e.rule_id,
-                                                                             e.ph_failure or e.failure),
-                                                e.ph_excursion))
+            g = e.ph_group or group_of("phonemes", "phonemes", e.rule_id, e.ph_failure or e.failure)
+            verdicts.append(self.abstain.decide(mode, rule_group(g, e.rule_id), e.ph_excursion))
         e.confidence = max(c for _, c in verdicts)
         return "flag" if any(v == "flag" for v, _ in verdicts) else "unsure"
 
