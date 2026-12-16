@@ -81,7 +81,7 @@ fieldset{margin:.8em 0;border:1px solid #c9c9c9;border-radius:6px}label{display:
 .ar{direction:rtl;unicode-bidi:isolate;color:#444}button{font-size:1em;padding:.5em 1em;margin:.3em .3em .3em 0}
 textarea,input[type=text]{width:100%;box-sizing:border-box;font-size:1em}audio{width:100%}#prog{color:#555}
 </style></head><body>
-<h2>The noon of «أَنتَ» (Al-Ma'idah 109) <span class="ar">· نون «أَنتَ»</span></h2>
+<h2>The noon of «أَنتَ» (Al-Ma'idah 109)</h2><h2 dir="rtl" lang="ar">نون «أَنتَ» (المائدة ١٠٩)</h2>
 <p>Your name / <span class="ar">الاسم</span>: <input type="text" id="who"></p>
 <div id="general"></div><hr>
 <p id="prog"></p><div class="ayah">__AYAH__</div><audio id="au" controls></audio>
@@ -129,7 +129,7 @@ def window(y, n0, n1):
 def main(feat, qdat_dir, ea_dir, mq_dir, out):
     feat, out = Path(feat), Path(out)
     rng = np.random.default_rng(SEED)
-    rows = lib.clips(feat, "all", bench_only=True)
+    rows = lib.clips(feat, "everyone", bench_only=True)
     learners = [r for r in rows if r["kind"] != "certified"]
     cert = [r for r in rows if r["kind"] == "certified"]
     cert = [cert[i] for i in sorted(rng.choice(len(cert), 20, replace=False))]
@@ -157,7 +157,8 @@ def main(feat, qdat_dir, ea_dir, mq_dir, out):
         key.append(dict(task_id=name, clip=r["clip"], speaker=r["speaker"], group="certified" if r["kind"] == "certified" else "learner",
                         kind_qdat_bench="" if r["kind"] == "certified" else r["kind"],
                         qdat_label="" if r["qdat_wrong"] is None else ("wrong" if r["qdat_wrong"] else "correct"),
-                        sealed=r["speaker"] in lib.SEALED, repeat=bool(r.get("repeat"))))
+                        sealed=r["speaker"] in lib.SEALED, repeat=bool(r.get("repeat")), person=r["person"],
+                        same_audio_as=lib.SAME_AUDIO.get(r["clip"], "")))
     with open(out / "_analyst" / "PRIVATE_key.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(key[0])); w.writeheader(); w.writerows(key)
     order = [k["task_id"] for k in key]

@@ -28,9 +28,11 @@ def clips(feat, which="development", bench_only=True):
     person: the speaker, or the first of the speaker ids that share recordings with it.  Identical audio
     comes once (the annotated clip if there is one).  A clip that was not annotated carries its person's
     kind only where all annotated clips of that person agree on the kind; otherwise it is left out."""
-    assert which in ("development", "sealed", "all")
+    assert which in ("development", "sealed", "all", "everyone")
     feat = Path(feat)
-    allowed = DEV if which == "development" else (SEALED if which == "sealed" else DEV | SEALED)
+    everyone = which == "everyone"          # the teachers' set: every annotated clip as it is, twins included
+    allowed = DEV if which == "development" else (SEALED if which == "sealed" else
+                                                  DEV_AS_DRAWN | SEALED_AS_DRAWN if everyone else DEV | SEALED)
     rows = []
     for p in sorted((feat / "certified").glob("*.npz")):
         if p.stem in allowed:
@@ -53,7 +55,7 @@ def clips(feat, which="development", bench_only=True):
             continue
         row = dict(clip=p.stem, speaker=sp, person=person, kind=KIND[sp], annotated=annotated, path=p,
                    female=str(d["meta_gender"]) == "0", qdat_wrong=str(d["meta_concealment"]) == "0")
-        twin = SAME_AUDIO.get(p.stem)
+        twin = None if everyone else SAME_AUDIO.get(p.stem)
         if twin is not None and twin in seen:
             if annotated and not rows[seen[twin]]["annotated"]:
                 rows[seen[twin]] = row

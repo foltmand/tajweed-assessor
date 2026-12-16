@@ -4,6 +4,8 @@
 (dupes.py); they are kept together in every fold and drawn together in the bootstrap.
 
     python analyse.py explore TABLES SCOPE [GRID_JSON]  cross-validated results on the development speakers
+    python analyse.py diagnose TABLES SCOPE SPEC [FIT [C [POSITIVES [NEGATIVES]]]]
+                                                        development only: learning curve; a person's other clips
     python analyse.py freeze  TABLES CONFIG_JSON [DIR]  fit the chosen systems on the development speakers
                                                         -> frozen.json and frozen.npz (next to this file
                                                         unless DIR is given)
@@ -87,26 +89,34 @@ def c_of(spec, C):
     return C if C is not None else (0.1 if spec.startswith("acoustic") else 0.001)
 
 
-def oof(X, y, groups, fit_mask, C, seeds=(0, 1, 2)):
+def oof(X, y, groups, fit_mask, C, seeds=(0, 1, 2), n_people=None):
     """Cross-validated scores for every clip (mean over repeats): a clip is always scored by models
-    fitted without its speaker.  Fitted only on clips with fit_mask and y >= 0."""
+    fitted without its speaker.  Fitted only on clips with fit_mask and y >= 0.
+    ``n_people``: fit each fold on that many people of each side only (for the learning curve)."""
     out = np.zeros(len(y))
     strat = np.where(y < 0, 2, y)
     for seed in seeds:
+        rng = np.random.default_rng(seed)
         for tr, te in StratifiedGroupKFold(5, shuffle=True, random_state=seed).split(X, strat, groups):
             tr = tr[fit_mask[tr] & (y[tr] >= 0)]
+            if n_people is not None:
+                keep = set()
+                for side in (0, 1):
+                    people = np.unique(groups[tr][y[tr] == side])
+                    keep |= set(rng.choice(people, min(n_people, len(people)), replace=False))
+                tr = tr[np.isin(groups[tr], list(keep))]
             out[te] += model(C).fit(X[tr], y[tr]).decision_function(X[te])
     return out / len(seeds)
 
 
-def oof_system(T, spec, C=None, fit="bench", positives="held", negatives="hidden"):
+def oof_system(T, spec, C=None, fit="bench", positives="held", negatives="hidden", n_people=None):
     """Cross-validated score of a system (one feature set, or several joined by "|"), and for each
     part the mean and spread of its cross-validated scores on the clips it is fitted on."""
     y = roles(T, positives, negatives)
     fm = fit_mask_of(T, fit)
     total, scale = np.zeros(len(y)), []
     for part in spec.split("|"):
-        s = oof(features(T, part), y, T["person"], fm, c_of(part, C))
+        s = oof(features(T, part), y, T["person"], fm, c_of(part, C), n_people=n_people)
         m, sd = float(s[fm & (y >= 0)].mean()), float(s[fm & (y >= 0)].std())
         scale.append((m, sd))
         total += (s - m) / sd
@@ -200,6 +210,57 @@ def explore(tables, scope, grid=None):
     json.dump(res, open(Path(tables) / f"explore_{scope}_{tag}.json", "w"), indent=1)
 
 
+def diagnose(tables, scope, spec, fit="bench", C=None, positives="held", negatives="hidden"):
+    """Development speakers only.  (1) Does more labelled data help?  AUC when each fold is fitted on
+    fewer people.  (2) Is a speaker's kind steady across the speaker's clips?  AUC when a person is
+    scored by the mean over the clips that were not annotated (scope "all" only)."""
+    T = load(tables, "development", scope)
+    C = None if C in (None, "None") else float(C)
+    y = roles(T, positives, negatives)
+    n_held = len(set(T["person"][(y == 1) & T["annotated"]])); n_hid = len(set(T["person"][(T["kind"] == "hidden") & T["annotated"]]))
+    out = dict(spec=spec, fit=fit, scope=scope, people=dict(held=n_held, hidden=n_hid), learning_curve=[])
+    for n in (5, 10, 15, 20, None):
+        aucs = []
+        for rep in range(3 if n else 1):                       # other draws of the people
+            s, _ = oof_system(T, spec, C, fit, positives, negatives, n_people=n) if n is None else \
+                (sum(oof(features(T, part), y, T["person"], fit_mask_of(T, fit), c_of(part, C), seeds=(10 * rep, 10 * rep + 1, 10 * rep + 2),
+                         n_people=n) for part in spec.split("|")), None)
+            aucs.append(auc(s, T))
+        out["learning_curve"].append(dict(people_per_side=n or "all", auc=float(np.mean(aucs))))
+        print(f"fitted on {n or 'all'} people of each side: AUC {np.mean(aucs):.3f}", flush=True)
+    if scope == "all":
+        s, _ = oof_system(T, spec, C, fit, positives, negatives)
+        a, lo, hi = auc_ci(s, T)
+        rest = {}
+        for p in set(T["person"]):
+            m = (T["person"] == p) & ~T["annotated"]
+            if m.any():
+                rest[p] = float(s[m].mean())
+        ann = T["annotated"] & np.isin(T["kind"], ["held_clear", "hidden"]) & np.isin(T["person"], list(rest))
+        own = s[ann]
+        others = np.array([rest[p] for p in T["person"][ann]])
+        lab = (T["kind"][ann] == "held_clear").astype(int)
+        both = (own + others) / 2
+        grp = T["person"][ann]
+        ci = lambda v: lib.boot_ci(lambda i: float(roc_auc_score(lab[i], v[i])) if len(set(lab[i])) > 1 else None, grp)
+        out["one_clip"] = dict(auc=a, lo=lo, hi=hi)
+        out["annotated_clip_people_with_other_clips"] = dict(n=int(ann.sum()), auc=float(roc_auc_score(lab, own)))
+        out["mean_of_other_clips"] = dict(auc=float(roc_auc_score(lab, others)), ci=ci(others))
+        out["mean_of_all_clips"] = dict(auc=float(roc_auc_score(lab, both)), ci=ci(both))
+        safe = (lab == 0) & (T["qdat_wrong"][ann] == 0)
+        out["found_above_every_both_correct_hidden"] = dict(one_clip=float((own[lab == 1] > own[safe].max()).mean()),
+                                                            mean_of_other_clips=float((others[lab == 1] > others[safe].max()).mean()))
+        # how much of the score's variance lies between people (hidden and held separately)
+        for k in ("held_clear", "hidden"):
+            m = T["kind"] == k
+            ppl = T["person"][m]; v = s[m]
+            means = {p: v[ppl == p].mean() for p in set(ppl)}
+            within = np.mean([(v[i] - means[ppl[i]]) ** 2 for i in range(len(v))])
+            out[f"share_of_variance_between_people_{k}"] = float(1 - within / v.var())
+        print(json.dumps({k: v for k, v in out.items() if k != "learning_curve"}, indent=1))
+    json.dump(out, open(Path(tables) / f"diagnose_{scope}_{spec.replace(':', '-').replace('|', '+')}_{fit}.json", "w"), indent=1)
+
+
 # ------------------------------------------------------------------ freezing
 def frozen_arrays(pipe):
     imp, sc, lr = pipe.steps[0][1], pipe.steps[1][1], pipe.steps[2][1]
@@ -251,7 +312,7 @@ def freeze(tables, config, out=None):
         assert np.allclose(ref, frozen_score(T, name, FJ, FZ), atol=1e-6), name
     cert = T["kind"] == "certified"
     FJ["share_limit_logit"] = limit_from(logit(T["share"][cert]))
-    FJ["share_limit"] = float(1 / (1 + np.exp(-FJ["share_limit_logit"])))
+    FJ["share_limit"] = float(f"{1 / (1 + np.exp(-FJ['share_limit_logit'])):.3g}")      # three figures, as the module would hold it
     FJ["share_development"] = dict(certified_readings=int(cert.sum()), highest_certified=float(T["share"][cert].max()))
     print("plain-noon share: development certified readings", int(cert.sum()), "highest", float(T["share"][cert].max()),
           "limit (share)", FJ["share_limit"])
@@ -456,6 +517,8 @@ def module(tables, which, bench_csv, certified_csv, out):
 if __name__ == "__main__":
     if sys.argv[1] == "module":
         module(*sys.argv[2:7])
+    elif sys.argv[1] == "diagnose":
+        diagnose(*sys.argv[2:9])
     elif sys.argv[1] == "explore":
         explore(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
     elif sys.argv[1] == "freeze":
