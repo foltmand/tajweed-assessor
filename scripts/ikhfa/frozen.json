@@ -1,0 +1,189 @@
+{
+ "config": {
+  "scope": "all",
+  "t2_system": "M",
+  "systems": {
+   "A": {
+    "spec": "acoustic:abr+ref+anti",
+    "C": 0.1,
+    "fit": "bench",
+    "positives": "held",
+    "negatives": "hidden"
+   },
+   "B": {
+    "spec": "muaalem:4:all|wavlm:12:ref",
+    "C": null,
+    "fit": "bench",
+    "positives": "held",
+    "negatives": "hidden"
+   },
+   "M": {
+    "spec": "muaalem:4:all",
+    "C": null,
+    "fit": "bench",
+    "positives": "held",
+    "negatives": "hidden+certified"
+   }
+  },
+  "within_system": {
+   "spec": "muaalem:16:all",
+   "C": null
+  }
+ },
+ "systems": {
+  "A": {
+   "spec": "acoustic:abr+ref+anti",
+   "C": 0.1,
+   "fit": "bench",
+   "positives": "held",
+   "negatives": "hidden",
+   "parts": [
+    {
+     "spec": "acoustic:abr+ref+anti",
+     "C": 0.1,
+     "mu": -0.4550547275554251,
+     "sd": 1.1650410787629308
+    }
+   ],
+   "limit": 3.1569032324954756,
+   "note_levels": {
+    "p90": 0.6743130473130992,
+    "p97.5": 1.2421747926113866
+   },
+   "highest_safe_development": 2.066354111253196,
+   "development": {
+    "auc": 0.8166666666666667,
+    "lo": 0.7074874821522874,
+    "hi": 0.9095201566070962,
+    "auc_with_certified": 0.7553030303030303,
+    "recall_at_limit": 0.0,
+    "recall_above_every_safe": 0.03333333333333333,
+    "found_at_note_levels": {
+     "p90": 0.4666666666666667,
+     "p97.5": 0.3
+    }
+   },
+   "fitted_on": {
+    "clips": 72,
+    "held": 30,
+    "other": 42,
+    "people": 69
+   }
+  },
+  "B": {
+   "spec": "muaalem:4:all|wavlm:12:ref",
+   "C": null,
+   "fit": "bench",
+   "positives": "held",
+   "negatives": "hidden",
+   "parts": [
+    {
+     "spec": "muaalem:4:all",
+     "C": 0.001,
+     "mu": -0.5551083666031008,
+     "sd": 1.3905672111856053
+    },
+    {
+     "spec": "wavlm:12:ref",
+     "C": 0.001,
+     "mu": -0.4599614457951652,
+     "sd": 1.0938954369946188
+    }
+   ],
+   "limit": 2.1516640917432026,
+   "note_levels": {
+    "p90": 0.5141858917793661,
+    "p97.5": 0.8617054737598274
+   },
+   "highest_safe_development": 0.9671721409824214,
+   "development": {
+    "auc": 0.9531746031746031,
+    "lo": 0.9027080344332855,
+    "hi": 0.9895676890237053,
+    "auc_with_certified": 0.9518939393939394,
+    "recall_at_limit": 0.0,
+    "recall_above_every_safe": 0.4666666666666667,
+    "found_at_note_levels": {
+     "p90": 0.8333333333333334,
+     "p97.5": 0.5
+    }
+   },
+   "fitted_on": {
+    "clips": 72,
+    "held": 30,
+    "other": 42,
+    "people": 69
+   }
+  },
+  "M": {
+   "spec": "muaalem:4:all",
+   "C": null,
+   "fit": "bench",
+   "positives": "held",
+   "negatives": "hidden+certified",
+   "parts": [
+    {
+     "spec": "muaalem:4:all",
+     "C": 0.001,
+     "mu": -1.7319969459105344,
+     "sd": 1.6066244037178408
+    }
+   ],
+   "limit": 2.6051787594451685,
+   "note_levels": {
+    "p90": 0.5820483789271176,
+    "p97.5": 1.1059123614697017
+   },
+   "highest_safe_development": 1.3393614012648125,
+   "development": {
+    "auc": 0.9388888888888889,
+    "lo": 0.8789396162653683,
+    "hi": 0.9817752598402245,
+    "auc_with_certified": 0.9700757575757575,
+    "recall_at_limit": 0.0,
+    "recall_above_every_safe": 0.4666666666666667,
+    "found_at_note_levels": {
+     "p90": 0.9333333333333333,
+     "p97.5": 0.5666666666666667
+    }
+   },
+   "fitted_on": {
+    "clips": 118,
+    "held": 30,
+    "other": 88,
+    "people": 115
+   }
+  }
+ },
+ "systems_within": {
+  "spec": "muaalem:16:all",
+  "C": null,
+  "parts": [
+   {
+    "spec": "muaalem:16:all",
+    "C": 0.001,
+    "mu": 0.1689465194940567,
+    "sd": 2.1370677947998047
+   }
+  ],
+  "development": {
+   "auc": 0.6482456140350877,
+   "lo": 0.47005606523955146,
+   "hi": 0.8047566546722745,
+   "wrong": 133,
+   "correct": 120,
+   "people": 29
+  },
+  "fitted_on": {
+   "clips": 253,
+   "wrong": 133,
+   "people": 29
+  }
+ },
+ "share_limit_logit": -3.4903001325051832,
+ "share_limit": 0.0296,
+ "share_development": {
+  "certified_readings": 46,
+  "highest_certified": 0.0010765193767110297
+ }
+}

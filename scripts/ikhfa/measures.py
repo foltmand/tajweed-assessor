@@ -91,6 +91,9 @@ def measure(wav, v0, n0, n1, t1, max_formant=5000.0, r0=None, r1=None):
         else:
             out["anti_dip_hz"], out["anti_dip_depth"] = NAN, 0.0
         out["anti_murmur_index"] = nasal_murmur_index(wav, SR, n0 + 0.2 * dn, n1 - 0.2 * dn)
+    else:                                                                  # a nasal under about 70 ms: no spectrum
+        out.update({k: NAN for k in ("anti_band_500_1500", "anti_band_1500_3000", "anti_band_3000_5000", "anti_centroid",
+                                     "anti_dip_hz", "anti_dip_depth", "anti_murmur_index")})
 
     # ---- formants
     fm = snd.to_formant_burg(time_step=0.005, max_number_of_formants=5, maximum_formant=max_formant, window_length=0.025)

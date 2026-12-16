@@ -296,8 +296,8 @@ def within(tables, spec, C=None, kind="held_clear"):
     ppl = T["person"][m]
     per = {p: y[ppl == p].mean() for p in set(ppl)}
     res = dict(spec=spec, kind=kind, clips=int(m.sum()),
-               people=dict(all_wrong=sum(v == 1 for v in per.values()), all_correct=sum(v == 0 for v in per.values()),
-                           mixed=sum(0 < v < 1 for v in per.values())),
+               people=dict(all_wrong=int(sum(v == 1 for v in per.values())), all_correct=int(sum(v == 0 for v in per.values())),
+                           mixed=int(sum(0 < v < 1 for v in per.values()))),
                every_clip=within_auc(sc, y, ppl))
     ann = T["annotated"][m]
     res["annotated_clips"] = within_auc(sc[ann], y[ann], ppl[ann])
