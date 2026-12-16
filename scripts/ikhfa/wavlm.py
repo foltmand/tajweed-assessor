@@ -5,6 +5,7 @@
 """
 import sys
 from pathlib import Path
+import os
 import numpy as np, torch
 from transformers import WavLMModel
 
@@ -13,7 +14,7 @@ only = None
 if len(sys.argv) > 4:
     import pyarrow.parquet as pq
     only = set(pq.ParquetFile(sys.argv[4]).read(columns=["id"]).column("id").to_pylist())
-torch.set_num_threads(2)
+torch.set_num_threads(int(os.environ.get("WAVLM_THREADS", "2")))
 model = WavLMModel.from_pretrained(wdir).eval()
 for sub in ("certified", "qdat"):
     (out / sub).mkdir(parents=True, exist_ok=True)

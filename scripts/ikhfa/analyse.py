@@ -6,6 +6,9 @@
     python analyse.py explore TABLES SCOPE [GRID_JSON]  cross-validated results on the development speakers
     python analyse.py diagnose TABLES SCOPE SPEC [FIT [C [POSITIVES [NEGATIVES]]]]
                                                         development only: learning curve; a person's other clips
+    python analyse.py within  TABLES SPEC [C [KIND]]    development only: among the speakers of one kind (held
+                                                        clear noon unless named), can QDAT's own label, wrong
+                                                        or correct, be told from the sound?
     python analyse.py freeze  TABLES CONFIG_JSON [DIR]  fit the chosen systems on the development speakers
                                                         -> frozen.json and frozen.npz (next to this file
                                                         unless DIR is given)
@@ -261,6 +264,51 @@ def diagnose(tables, scope, spec, fit="bench", C=None, positives="held", negativ
     json.dump(out, open(Path(tables) / f"diagnose_{scope}_{spec.replace(':', '-').replace('|', '+')}_{fit}.json", "w"), indent=1)
 
 
+# ------------------------------------------------------------------ QDAT's label within one kind
+def within_auc(score, wrong, groups):
+    """AUC of QDAT-wrong against QDAT-correct clips, with a 95% interval over people."""
+    def fn(i):
+        return float(roc_auc_score(wrong[i], score[i])) if len(set(wrong[i])) > 1 else None
+    counts = dict(wrong=int(wrong.sum()), correct=int((1 - wrong).sum()), people=len(set(groups)))
+    if len(set(wrong)) < 2:
+        return dict(auc=None, lo=None, hi=None, **counts)
+    lo, hi = lib.boot_ci(fn, groups)
+    return dict(auc=fn(np.arange(len(wrong))), lo=lo, hi=hi, **counts)
+
+
+def within_scores(T, spec, C=None, kind="held_clear"):
+    """Cross-validated scores (people kept apart) of a classifier for QDAT's label among the clips of
+    the speakers of one kind.  Every clip has QDAT's label; the kind of a clip that the second
+    annotator did not hear is its speaker's."""
+    m = (T["kind"] == kind) & (T["qdat_wrong"] >= 0)
+    y = T["qdat_wrong"][m].astype(int)
+    total = np.zeros(int(m.sum()))
+    for part in spec.split("|"):
+        sc = oof(features(T, part)[m], y, T["person"][m], np.ones(int(m.sum()), bool), c_of(part, C))
+        total += (sc - sc.mean()) / sc.std()
+    return m, y, total / len(spec.split("|"))
+
+
+def within(tables, spec, C=None, kind="held_clear"):
+    T = load(tables, "development", "all")
+    C = None if C in (None, "None") else float(C)
+    m, y, sc = within_scores(T, spec, C, kind)
+    ppl = T["person"][m]
+    per = {p: y[ppl == p].mean() for p in set(ppl)}
+    res = dict(spec=spec, kind=kind, clips=int(m.sum()),
+               people=dict(all_wrong=sum(v == 1 for v in per.values()), all_correct=sum(v == 0 for v in per.values()),
+                           mixed=sum(0 < v < 1 for v in per.values())),
+               every_clip=within_auc(sc, y, ppl))
+    ann = T["annotated"][m]
+    res["annotated_clips"] = within_auc(sc[ann], y[ann], ppl[ann])
+    # one value per person: the mean score against the majority label (people with one label only)
+    one = [(np.mean(sc[ppl == p]), int(per[p])) for p in per if per[p] in (0.0, 1.0)]
+    v, lab = np.array([a for a, _ in one]), np.array([b for _, b in one])
+    res["per_person_mean"] = within_auc(v, lab, np.arange(len(v)))
+    print(json.dumps(res, indent=1))
+    json.dump(res, open(Path(tables) / f"within_{kind}_{spec.replace(':', '-').replace('|', '+')}.json", "w"), indent=1)
+
+
 # ------------------------------------------------------------------ freezing
 def frozen_arrays(pipe):
     imp, sc, lr = pipe.steps[0][1], pipe.steps[1][1], pipe.steps[2][1]
@@ -271,7 +319,7 @@ def frozen_arrays(pipe):
 
 def frozen_score(T, name, FJ, FZ):
     """Score of clips under a frozen system, from plain arrays (no fitted object is loaded)."""
-    parts = FJ["systems"][name]["parts"]
+    parts = (FJ["systems_within"] if name == "within" else FJ["systems"][name])["parts"]
     total = np.zeros(len(T["kind"]))
     for i, part in enumerate(parts):
         X = features(T, part["spec"]).astype(np.float64)
@@ -310,6 +358,21 @@ def freeze(tables, config, out=None):
         ref = sum((model(p["C"]).fit(features(T, p["spec"])[fm], y[fm]).decision_function(features(T, p["spec"])) - p["mu"]) / p["sd"]
                   for p in c["parts"]) / len(c["parts"])
         assert np.allclose(ref, frozen_score(T, name, FJ, FZ), atol=1e-6), name
+    if cfg.get("within_system"):                     # QDAT's label among held-clear speakers, every clip
+        w = cfg["within_system"]
+        Ta = T if cfg["scope"] == "all" else load(tables, "development", "all")
+        m, y, sc = within_scores(Ta, w["spec"], w.get("C"))
+        parts = []
+        for i, part in enumerate(w["spec"].split("|")):
+            X = features(Ta, part)[m]
+            pipe = model(c_of(part, w.get("C"))).fit(X, y)
+            for k, v in frozen_arrays(pipe).items():
+                FZ[f"within/{i}/{k}"] = v
+            d = pipe.decision_function(X)
+            parts.append(dict(spec=part, C=c_of(part, w.get("C")), mu=float(d.mean()), sd=float(d.std())))
+        FJ["systems_within"] = dict(w, parts=parts, development=within_auc(sc, y, Ta["person"][m]),
+                                    fitted_on=dict(clips=int(m.sum()), wrong=int(y.sum()), people=len(set(Ta["person"][m]))))
+        print("QDAT's label among held-clear speakers (development, cross-validated):", FJ["systems_within"]["development"])
     cert = T["kind"] == "certified"
     FJ["share_limit_logit"] = limit_from(logit(T["share"][cert]))
     FJ["share_limit"] = float(f"{1 / (1 + np.exp(-FJ['share_limit_logit'])):.3g}")      # three figures, as the module would hold it
@@ -469,6 +532,36 @@ def sealed(tables, rows_pkl, out, which="sealed", frozen=None):
     ref = cert | both_ok                             # readings nobody calls wrong (annotated clips and certified)
     res["missed_errors"] = missed_table(sa, Ta, missed, s[ref], sp[ref], Ta["share"] > lim, c)
     print("errors the module says nothing about (sealed speakers, all clips):", json.dumps(res["missed_errors"], indent=1))
+    # the curve the task asks for, with QDAT's label as "error": errors the module says nothing about that
+    # a limit would find, against certified readings and learners' correct readings it would flag
+    ok_hid = (Ta["qdat_wrong"] == 0) & (Ta["kind"] == "hidden")          # correct by QDAT, speaker heard as hidden
+    ok_held = (Ta["qdat_wrong"] == 0) & (Ta["kind"] == "held_clear")     # correct by QDAT, speaker heard with a held clear noon
+
+    def at(t):
+        return dict(limit=float(t), missed_errors_found=int((sa[missed] > t).sum()),
+                    missed_errors_found_share=float((sa[missed] > t).mean()) if missed.any() else 0.0,
+                    certified_flagged=int((s[cert] > t).sum()),
+                    correct_clips_of_hidden_speakers_flagged=int((sa[ok_hid] > t).sum()),
+                    correct_clips_of_held_speakers_flagged=int((sa[ok_held] > t).sum()))
+    rows = [at(t) for t in np.concatenate([[-np.inf], np.sort(np.unique(np.concatenate([sa, s[cert]])))])]
+    write_csv(out / "curve_missed_errors.csv", rows)
+    res["curve_missed_errors"] = dict(
+        missed_errors=int(missed.sum()), certified=int(cert.sum()), correct_clips_of_hidden_speakers=int(ok_hid.sum()),
+        correct_clips_of_held_speakers=int(ok_held.sum()), at_the_limit=at(c["limit"]),
+        at_note_levels={q: at(level) for q, level in c["note_levels"].items()},
+        no_certified_flagged=next(r for r in rows if r["certified_flagged"] == 0),
+        no_certified_and_no_correct_hidden_flagged=next(r for r in rows if r["certified_flagged"] == 0
+                                                        and r["correct_clips_of_hidden_speakers_flagged"] == 0))
+    print("missed errors found against readings flagged:", json.dumps(res["curve_missed_errors"], indent=1))
+
+    # ---- QDAT's label among the held-clear speakers: does anything in the sound follow it?
+    hm = (Ta["kind"] == "held_clear") & (Ta["qdat_wrong"] >= 0)
+    yw = Ta["qdat_wrong"][hm].astype(int)
+    res["qdat_label_within_held_clear"] = dict(t2_score=within_auc(sa[hm], yw, Ta["person"][hm]))
+    if "systems_within" in FJ:
+        res["qdat_label_within_held_clear"]["fitted_for_it"] = within_auc(frozen_score(Ta, "within", FJ, FZ)[hm], yw, Ta["person"][hm])
+        res["qdat_label_within_held_clear"]["development_cross_validated"] = FJ["systems_within"]["development"]
+    print("QDAT's label among held-clear speakers:", json.dumps(res["qdat_label_within_held_clear"], indent=1))
     (out / "sealed.json").write_text(json.dumps(res, indent=1))
     np.savez_compressed(out / "sealed_scores.npz", clip=Tb["clip"], speaker=sp, kind=kind, score=s, share=share, tier=tier,
                         qdat_wrong=Tb["qdat_wrong"], all_clip=Ta["clip"], all_speaker=Ta["person"], all_kind=Ta["kind"],
@@ -519,6 +612,8 @@ if __name__ == "__main__":
         module(*sys.argv[2:7])
     elif sys.argv[1] == "diagnose":
         diagnose(*sys.argv[2:9])
+    elif sys.argv[1] == "within":
+        within(*sys.argv[2:6])
     elif sys.argv[1] == "explore":
         explore(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
     elif sys.argv[1] == "freeze":

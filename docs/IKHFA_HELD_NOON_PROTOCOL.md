@@ -133,3 +133,15 @@ be had, cut or followed is reported and left out.
   nobody calls wrong (certified readings and learner clips both annotations call correct), at most
   1. If a set of clips sounded like correct readings, half of it would fall below that median; if
   all of it sounded different, none would.
+
+**A7. Two more things reported from the sealed speakers, with no pass rule attached** (added before
+the systems were frozen):
+- the curve with QDAT's own label as the error: for every limit of the T2 score, how many of the
+  QDAT ikhfa errors the module says nothing about (every clip of the sealed speakers) lie above it,
+  against the sealed certified readings above it and against the clips QDAT calls correct, of
+  speakers heard as hidden and of speakers heard with a held clear noon;
+- QDAT's label among the held-clear speakers. QDAT calls about half of the speakers with a held
+  clear noon wrong and half correct. Reported: AUC of QDAT-wrong against QDAT-correct clips over
+  every clip of the sealed held-clear speakers, for the T2 score and for a classifier fitted for
+  exactly this on the development speakers (people kept apart, interval over people). If neither is
+  above chance, nothing we measure in the sound follows QDAT's split of these speakers.
