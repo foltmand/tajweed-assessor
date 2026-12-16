@@ -15,10 +15,14 @@ The scripts behind [`docs/IKHFA_HELD_NOON.md`](../../docs/IKHFA_HELD_NOON.md). T
 | `lib.py` | Shared: who is sealed, each clip's kind, which speaker ids are one person, the bootstrap. |
 | `analyse.py` | Cross-validation on the development speakers, freezing, and the single scoring of the sealed speakers. |
 | `frozen.json`, `frozen.npz` | The systems and limits as frozen before the sealed speakers were scored. |
-| `share_rule.py`, `module_run.py` | The plain-noon share rule applied to the module's report from outside the package, and the run that records the report without and with it. |
+| `freeze_config.json` | The choices made on the development speakers that `analyse.py freeze` turns into the frozen systems. |
+| `share_rule.py`, `module_run.py` | The plain-noon share rule applied to the module's report from outside the package, and the run that records the report without and with it. Since the rule passed and went into the package, the run also records whether the package gives the same report. |
 | `reserve.py` | Fetches and cuts 5:109 of the 35 reserve reciters (run only for a test that passed on the sealed speakers). |
 | `kit.py`, `kit_kappa.py` | The blind set for two teachers, and kappa from the labels they return. |
-| `render_examples.py`, `render_curve.py` | The pictures in the report. |
+| `single_measures.py` | Each measure on its own, development speakers. |
+| `posthoc.py`, `effect.py`, `share_detail.py` | Looked at after the tests, nothing set from them: scores by group, the rule's effect on every QDAT clip, and what the model's output holds over the nasal. |
+| `render_examples.py`, `render_scores.py`, `render_curve.py` | The pictures in the report. |
+| `results/` | Every result file the report quotes (listed at the end of the report). |
 
 ## Order of a run
 
@@ -41,6 +45,17 @@ python module_run.py MODEL CACHE W/sealed_bench.csv . qdat QDAT_DIR IDS.txt
 python module_run.py MODEL CACHE W/sealed_certified.csv . files LIST.tsv
 python analyse.py sealed W/tables QDAT_ROWS_B.pkl W/out
 python analyse.py module W/tables sealed W/sealed_bench.csv W/sealed_certified.csv W/out
+python reserve.py ...                                   # only for a test that passed; see its first lines
+python module_run.py MODEL CACHE W/reserve.csv . files W/reserve/list.tsv
+
+# after the tests (descriptive)
+python posthoc.py W/tables QDAT_ROWS_B.pkl W/out
+python single_measures.py W/tables W/out/single_measures.csv
+python module_run.py MODEL CACHE W/qdat_all.csv . qdat QDAT_DIR ALL_IDS.txt
+python effect.py QDAT_DIR W/qdat_all.csv W/all_certified.csv W/out/qdat_effect.json
+python share_detail.py MODEL CACHE QDAT_DIR W/out/share_detail_qdat.csv
+python render_scores.py W/out docs/img/held-noon/scores.png
+python render_curve.py W/out docs/img/held-noon/curve.png
 ```
 
 `QDAT_ROWS_B.pkl` is the module's stored verdict on every QDAT clip (project files, `validation-results/ikhfa-kinds/`).

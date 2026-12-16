@@ -98,7 +98,9 @@ class Report:
             lines.append(f"  {e.lahn:5s} {e.rule_en} ({e.failure}){tag} word {e.word_index + 1} «{e.word}» "
                          f"@ {e.start:.2f}-{e.end:.2f}s  {e.measure}={e.value:.2f}"
                          + (f" ref {e.ref_median:.2f} [{e.ref_range[0]:.2f},{e.ref_range[1]:.2f}] n={e.n_reciters}"
-                            if e.ref_median is not None else " (uncalibrated)")
+                            if e.ref_median is not None
+                            else f" limit {e.ref_range[1]:.3g}" if e.measure == "plain_noon_share" and e.ref_range
+                            else " (uncalibrated)")
                          + (f"  P(teacher marks it wrong)={e.confidence:.2f}"
                             if e.confidence is not None and e.p_reciters is not None else ""))
         for e in self.unsure:
@@ -522,10 +524,50 @@ class Assessor:
             if e.measure == "seconds":
                 e.confidence = self.norms.p_error(e.rule_id, e.failure, e.z, e.detector == "both")
         notes = _consistency(an, ms.measured) if "khafi" in self.mode.report else []
+        self._plain_noon(ms, errors, unsure)
         errors.sort(key=lambda e: (e.start, e.lahn))
         unsure.sort(key=lambda e: (e.start, e.lahn))
         return Report(surah, ayah, self.mode.name, an.utterance.text, ms.norm.unit, errors, unscored, notes,
                       unsure, "ok", list(ms.notes) + route_notes)
+
+    def _plain_noon(self, ms: "Measurement", errors: List[LahnError], unsure: List[LahnError]) -> None:
+        """An ikhfa read as a clear noon, by the model's own output, at the places that have a limit
+        (phonemes.IKHFA_PLAIN_NOON_AT).  Where the plain-noon share over the nasal is above the
+        place's limit, the ikhfa there is a flag: an unsure note about it becomes the flag, and
+        where nothing was listed a finding is added.  Nothing else changes.  Called at the end of
+        the norms path, when the times of ``errors`` and ``unsure`` already hold ``ms.offset``."""
+        at = getattr(self.phonemes, "ikhfa_at", None)
+        inv = getattr(self.aligner, "inv_vocab", None)
+        rule = REGISTRY["noon_ikhfa"]
+        lahn = rule.severity.get("no_nasal", "khafi")
+        if (not at or inv is None or ms.emission is None or lahn not in self.mode.report
+                or "phonemes" not in self.detectors):
+            return
+        from .phonemes import NASAL_CHAR
+        pos = {sg.phone_index: sg for sg in ms.segs}
+        words = ms.an.utterance.words
+        shares = self.phonemes.ikhfa_posterior(ms.an, ms.segs, ms.emission, inv, ms.duration)
+        for k, share in sorted(shares.items()):
+            inst = ms.an.instances[k]
+            limit = at.get((ms.surah, ms.ayah, inst.word))
+            key = (inst.rule_id, inst.word)
+            if limit is None or share <= limit or any((e.rule_id, e.word_index) == key for e in errors):
+                continue
+            e = next((e for e in unsure if (e.rule_id, e.word_index) == key), None)
+            if e is not None:
+                unsure.remove(e)
+                if e.detector == "acoustic":
+                    e.detector = "both"
+            else:
+                sg = pos[inst.phone_idx[0]]
+                e = LahnError(lahn, inst.rule_id, rule.name_en, rule.name_ar, "no_nasal", ms.surah, ms.ayah, inst.word,
+                              words[inst.word] if inst.word < len(words) else "", inst.char,
+                              ms.an.phones[inst.phone_idx[0]].letter, sg.start + ms.offset, sg.end + ms.offset,
+                              "plain_noon_share", float(share), None, [0.0, limit], 0, None, False, None,
+                              detector="phonemes", heard="ن", expected_ph=NASAL_CHAR * 3)
+            e.ph_failure, e.ph_group = "no_nasal", "phonemes:plain_noon_share"
+            e.ph_excursion = float(np.log10(max(share, 1e-12) / limit))
+            errors.append(e)
 
     def _mark_contradicted(self, an: Analysis, measured, errors: List[LahnError], surah: int, ayah: int):
         """A madd length that only the phonemes detector reports, at a madd whose calibrated

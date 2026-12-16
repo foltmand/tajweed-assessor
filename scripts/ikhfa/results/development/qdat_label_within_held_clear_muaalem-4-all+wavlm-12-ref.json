@@ -1,0 +1,34 @@
+{
+ "spec": "muaalem:4:all|wavlm:12:ref",
+ "kind": "held_clear",
+ "clips": 253,
+ "people": {
+  "all_wrong": 14,
+  "all_correct": 13,
+  "mixed": 2
+ },
+ "every_clip": {
+  "auc": 0.5664160401002506,
+  "lo": 0.3780741957265745,
+  "hi": 0.7429811234506639,
+  "wrong": 133,
+  "correct": 120,
+  "people": 29
+ },
+ "annotated_clips": {
+  "auc": 0.5133928571428572,
+  "lo": 0.280952380952381,
+  "hi": 0.7301739926739925,
+  "wrong": 16,
+  "correct": 14,
+  "people": 29
+ },
+ "per_person_mean": {
+  "auc": 0.5934065934065934,
+  "lo": 0.3552051083591331,
+  "hi": 0.800028409090909,
+  "wrong": 14,
+  "correct": 13,
+  "people": 27
+ }
+}

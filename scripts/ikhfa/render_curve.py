@@ -1,9 +1,12 @@
-"""The whole curve on the sealed speakers: held clear noons found against correct readings flagged.
+"""The whole curve on the sealed speakers: errors found against correct readings flagged, for every limit
+of the frozen score M.
 
-    python render_curve.py OUT_DIR [TITLE]      reads OUT_DIR/curve_held_clear.csv and sealed.json, writes OUT_DIR/curve.png
+    python render_curve.py RESULTS_DIR [OUT.png]     reads curve_missed_errors.csv and sealed.json
 
-One axis, two lines: the share of certified readings above each limit, and the share of learner clips with
-a hidden noon above it.  The point reached by the limit that was set beforehand is marked.
+"Errors" are the QDAT ikhfa errors the module says nothing about (every clip of the sealed speakers).
+One axis, two lines: the same errors read against the certified readings above each limit, and against
+the clips QDAT calls correct of the speakers heard as hidden.  The limit set beforehand and the two
+note levels are marked.
 """
 import csv
 import json
@@ -18,31 +21,32 @@ INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 BLUE, ORANGE = "#257de0", "#f47230"          # the first two slots of the default palette (validated as a pair)
 
 
-def main(out, title="Held clear noons found against correct readings flagged (sealed speakers)"):
-    out = Path(out)
-    rows = list(csv.DictReader(open(out / "curve_held_clear.csv")))
-    res = json.loads((out / "sealed.json").read_text())
-    n = res["clips"]
-    y = [100 * float(r["found_share"]) for r in rows]
-    xc = [100 * int(r["certified"]) / n["certified"] for r in rows]
-    xh = [100 * int(r["hidden"]) / n["hidden"] for r in rows]
+def main(results, out=None):
+    results = Path(results)
+    rows = list(csv.DictReader(open(results / "curve_missed_errors.csv")))
+    res = json.loads((results / "sealed.json").read_text())
+    c = res["curve_missed_errors"]
+    n_err, n_cert, n_ok = c["missed_errors"], c["certified"], c["correct_clips_of_hidden_speakers"]
+    y = [100 * int(r["missed_errors_found"]) / n_err for r in rows]
+    xc = [100 * int(r["certified_flagged"]) / n_cert for r in rows]
+    xh = [100 * int(r["correct_clips_of_hidden_speakers_flagged"]) / n_ok for r in rows]
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "text.color": INK, "axes.labelcolor": INK2,
                          "xtick.color": INK2, "ytick.color": INK2})
-    fig, ax = plt.subplots(figsize=(7.2, 5.2))
-    ax.plot(xc, y, color=BLUE, lw=2, drawstyle="steps-post", solid_joinstyle="round", solid_capstyle="round",
-            label=f"certified readings ({n['certified']})")
-    ax.plot(xh, y, color=ORANGE, lw=2, drawstyle="steps-post", solid_joinstyle="round", solid_capstyle="round",
-            label=f"learner clips heard as a hidden noon ({n['hidden']})")
-    t2 = res["T2"]
-    px, py = 100 * t2["certified_flagged"]["share"], 100 * t2["held_found"]["share"]
-    ax.plot([px], [py], "o", ms=9, color=INK, mec="white", mew=2, zorder=5, clip_on=False)
-    ax.annotate(f"limit set beforehand:\n{t2['held_found']['n']} of {t2['held_found']['of']} found, "
-                f"{t2['certified_flagged']['n']} certified and {t2['hidden_flagged']['n']} hidden flagged",
-                (px, py), xytext=(12, 14), textcoords="offset points", fontsize=9, color=INK,
-                arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
-    ax.set_xlim(-1.5, 100); ax.set_ylim(-2, 102)
+    fig, ax = plt.subplots(figsize=(7.6, 5.4))
+    kw = dict(lw=2, drawstyle="steps-post", solid_joinstyle="round", solid_capstyle="round")
+    ax.plot(xc, y, color=BLUE, label=f"certified readings ({n_cert})", **kw)
+    ax.plot(xh, y, color=ORANGE, label=f"learners' clips that QDAT calls correct,\nspeakers heard as hidden ({n_ok})", **kw)
+    marks = [("limit set beforehand", c["at_the_limit"], (14, 16))]
+    marks += [(f"note level {q[1:]}", c["at_note_levels"][q], off) for q, off in (("p97.5", (14, -6)), ("p90", (14, -8)))]
+    for name, d, off in marks:
+        px, py = 100 * d["correct_clips_of_hidden_speakers_flagged"] / n_ok, 100 * d["missed_errors_found"] / n_err
+        ax.plot([px], [py], "o", ms=9, color=INK, mec="white", mew=2, zorder=5, clip_on=False)
+        ax.annotate(f"{name}: {d['missed_errors_found']} of {n_err} errors,\n{d['correct_clips_of_hidden_speakers_flagged']} of {n_ok} correct clips, "
+                    f"{d['certified_flagged']} certified", (px, py), xytext=off, textcoords="offset points", fontsize=9, color=INK,
+                    va="top" if off[1] < 0 else "bottom")
+    ax.set_xlim(-1.5, 100); ax.set_ylim(-2, 104)
     ax.set_xlabel("correct readings above the limit, %")
-    ax.set_ylabel(f"held clear noons above the limit, % of {n['held_clear']}")
+    ax.set_ylabel(f"errors above the limit, % of {n_err}")
     ax.grid(True, color=GRID, lw=1); ax.set_axisbelow(True)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
@@ -50,10 +54,12 @@ def main(out, title="Held clear noons found against correct readings flagged (se
         ax.spines[s].set_color(AXIS)
     ax.tick_params(length=0)
     ax.legend(loc="lower right", frameon=False, fontsize=9, title="Each limit, read against", title_fontsize=9, alignment="left")
-    ax.set_title(title, loc="left", fontsize=11, color=INK, pad=12)
+    ax.set_title("Errors the module misses that a limit on the score would find,\nagainst correct readings it would flag (sealed speakers)",
+                 loc="left", fontsize=11, color=INK, pad=12)
     fig.tight_layout()
-    fig.savefig(out / "curve.png", dpi=200)
-    print(out / "curve.png")
+    out = Path(out) if out else results / "curve.png"
+    fig.savefig(out, dpi=200)
+    print(out)
 
 
 if __name__ == "__main__":

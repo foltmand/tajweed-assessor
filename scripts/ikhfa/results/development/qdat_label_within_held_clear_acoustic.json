@@ -1,0 +1,34 @@
+{
+ "spec": "acoustic",
+ "kind": "held_clear",
+ "clips": 253,
+ "people": {
+  "all_wrong": 14,
+  "all_correct": 13,
+  "mixed": 2
+ },
+ "every_clip": {
+  "auc": 0.4447994987468672,
+  "lo": 0.2617991947435142,
+  "hi": 0.620882608611997,
+  "wrong": 133,
+  "correct": 120,
+  "people": 29
+ },
+ "annotated_clips": {
+  "auc": 0.5133928571428571,
+  "lo": 0.2772488038277512,
+  "hi": 0.7211872009569376,
+  "wrong": 16,
+  "correct": 14,
+  "people": 29
+ },
+ "per_person_mean": {
+  "auc": 0.42857142857142855,
+  "lo": 0.21418425324675325,
+  "hi": 0.6590971528471528,
+  "wrong": 14,
+  "correct": 13,
+  "people": 27
+ }
+}

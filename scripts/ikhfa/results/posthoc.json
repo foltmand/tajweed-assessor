@@ -1,0 +1,730 @@
+{
+ "note": "written after the sealed speakers were scored; descriptive only",
+ "systems": {
+  "A": {
+   "limit": 3.1569032324954756,
+   "note_levels": {
+    "p90": 0.6743130473130992,
+    "p97.5": 1.2421747926113866
+   },
+   "scores": {
+    "certified": {
+     "n": 22,
+     "p0": -2.1738984795847394,
+     "p10": -0.9914247545325723,
+     "p25": -0.40184427217405977,
+     "p50": -0.07934363206753396,
+     "p75": 0.3708679475456029,
+     "p90": 0.8073792038269434,
+     "p100": 1.1433375670287893
+    },
+    "learners_both_correct_annotated": {
+     "n": 21,
+     "p0": -3.203979568398802,
+     "p10": -1.62103346595514,
+     "p25": -1.2465125785380973,
+     "p50": -0.4838222605291713,
+     "p75": -0.0726160293672419,
+     "p90": 0.15870511955267602,
+     "p100": 1.2928502925677205
+    },
+    "hidden_annotated": {
+     "n": 22,
+     "p0": -3.203979568398802,
+     "p10": -1.6124171982609043,
+     "p25": -1.2454330524122572,
+     "p50": -0.46917392531063573,
+     "p75": -0.07151236172010364,
+     "p90": 0.157866513905129,
+     "p100": 1.2928502925677205
+    },
+    "held_clear_annotated": {
+     "n": 15,
+     "p0": -0.7061257430329761,
+     "p10": -0.4013016601539795,
+     "p25": -0.11068852699262255,
+     "p50": 0.7276205992611796,
+     "p75": 1.1648001640014165,
+     "p90": 1.7014511752437649,
+     "p100": 1.9010639020112359
+    },
+    "short_clear_annotated": {
+     "n": 16,
+     "p0": -0.8220933313234096,
+     "p10": -0.6600486922544673,
+     "p25": -0.47710848576985926,
+     "p50": 0.3838015839251941,
+     "p75": 0.8444306422055857,
+     "p90": 1.199747200179769,
+     "p100": 1.3039716985923153
+    },
+    "hidden_speakers_qdat_correct_all_clips": {
+     "n": 188,
+     "p0": -3.429126090544217,
+     "p10": -1.9524649246533328,
+     "p25": -1.3771575847109738,
+     "p50": -0.8248628024752265,
+     "p75": 0.08241688578689552,
+     "p90": 0.49310222750974214,
+     "p100": 1.456334409813603
+    },
+    "hidden_speakers_qdat_wrong_all_clips": {
+     "n": 12,
+     "p0": -0.9298901605652976,
+     "p10": -0.710221269986912,
+     "p25": -0.4702739401719865,
+     "p50": 0.08523737032329223,
+     "p75": 0.25275126435600814,
+     "p90": 0.6236432532825167,
+     "p100": 1.0206211025445682
+    },
+    "held_speakers_qdat_correct_all_clips": {
+     "n": 75,
+     "p0": -1.177222760735392,
+     "p10": -0.4905794574065234,
+     "p25": -0.009231940615585802,
+     "p50": 0.563969198566288,
+     "p75": 1.0080076872978148,
+     "p90": 1.2466421763648037,
+     "p100": 1.9010639020112359
+    },
+    "held_speakers_qdat_wrong_all_clips": {
+     "n": 65,
+     "p0": -2.086437615509587,
+     "p10": -0.115668954572659,
+     "p25": 0.3211158390137551,
+     "p50": 0.929964158141774,
+     "p75": 1.6977003996774094,
+     "p90": 2.390952268337415,
+     "p100": 3.539176429543676
+    },
+    "missed_errors": {
+     "n": 60,
+     "p0": -0.9298901605652976,
+     "p10": -0.30824057859408205,
+     "p25": 0.2004402162752473,
+     "p50": 0.9167898705187953,
+     "p75": 1.7127630290053515,
+     "p90": 2.4478895245340646,
+     "p100": 3.0448649005007717
+    }
+   },
+   "missed_like_correct": {
+    "held_clear": {
+     "as_set_beforehand_certified_and_learners": {
+      "share": 0.09302325581395349,
+      "lo": 0.0,
+      "hi": 0.4,
+      "reference_readings": 43,
+      "missed": 43
+     },
+     "learners_both_correct_annotated": {
+      "share": 0.046511627906976744,
+      "lo": 0.0,
+      "hi": 0.2417748917748917,
+      "reference_readings": 21,
+      "missed": 43
+     },
+     "hidden_speakers_qdat_correct_all_clips": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.18181818181818182,
+      "reference_readings": 188,
+      "missed": 43
+     },
+     "auc_against_correct_clips_of_hidden_speakers": {
+      "auc": 0.9090796635329044,
+      "lo": 0.7868897515260656,
+      "hi": 0.9797188053853282
+     }
+    },
+    "hidden": {
+     "as_set_beforehand_certified_and_learners": {
+      "share": 1.0,
+      "lo": 0.4444444444444444,
+      "hi": 1.0,
+      "reference_readings": 43,
+      "missed": 10
+     },
+     "learners_both_correct_annotated": {
+      "share": 0.6,
+      "lo": 0.0,
+      "hi": 1.0,
+      "reference_readings": 21,
+      "missed": 10
+     },
+     "hidden_speakers_qdat_correct_all_clips": {
+      "share": 0.2,
+      "lo": 0.0,
+      "hi": 1.0,
+      "reference_readings": 188,
+      "missed": 10
+     },
+     "auc_against_correct_clips_of_hidden_speakers": {
+      "auc": 0.7143617021276596,
+      "lo": 0.5621890547263682,
+      "hi": 0.8287750190985483
+     }
+    },
+    "short_clear": {
+     "as_set_beforehand_certified_and_learners": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "reference_readings": 43,
+      "missed": 7
+     },
+     "learners_both_correct_annotated": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "reference_readings": 21,
+      "missed": 7
+     },
+     "hidden_speakers_qdat_correct_all_clips": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "reference_readings": 188,
+      "missed": 7
+     },
+     "auc_against_correct_clips_of_hidden_speakers": {
+      "auc": 0.959726443768997,
+      "lo": 0.9295277547638774,
+      "hi": 0.9862355700969195
+     }
+    },
+    "all": {
+     "as_set_beforehand_certified_and_learners": {
+      "share": 0.23333333333333334,
+      "lo": 0.028975155279503107,
+      "hi": 0.5218104062722733,
+      "reference_readings": 43,
+      "missed": 60
+     },
+     "learners_both_correct_annotated": {
+      "share": 0.13333333333333333,
+      "lo": 0.0,
+      "hi": 0.4110297590930558,
+      "reference_readings": 21,
+      "missed": 60
+     },
+     "hidden_speakers_qdat_correct_all_clips": {
+      "share": 0.03333333333333333,
+      "lo": 0.0,
+      "hi": 0.3414982578397211,
+      "reference_readings": 188,
+      "missed": 60
+     },
+     "auc_against_correct_clips_of_hidden_speakers": {
+      "auc": 0.8825354609929078,
+      "lo": 0.7697881578947369,
+      "hi": 0.9551459226745451
+     }
+    }
+   },
+   "held_against_hidden_women_only": {
+    "auc": 0.8529411764705882,
+    "lo": 0.6874553571428571,
+    "hi": 0.9739600243506494,
+    "held": 12,
+    "hidden": 17
+   }
+  },
+  "B": {
+   "limit": 2.1516640917432026,
+   "note_levels": {
+    "p90": 0.5141858917793661,
+    "p97.5": 0.8617054737598274
+   },
+   "scores": {
+    "certified": {
+     "n": 22,
+     "p0": -1.5038198235411657,
+     "p10": -1.4656520193709432,
+     "p25": -1.102299556515225,
+     "p50": -0.7080375741125555,
+     "p75": -0.2802484706425142,
+     "p90": 0.35822238907559906,
+     "p100": 0.526788649645679
+    },
+    "learners_both_correct_annotated": {
+     "n": 21,
+     "p0": -1.7096701571215682,
+     "p10": -1.3725061832615184,
+     "p25": -1.2405298429212577,
+     "p50": -0.9520068336026402,
+     "p75": 0.09814587912007122,
+     "p90": 0.1692077810742326,
+     "p100": 0.6099201921622833
+    },
+    "hidden_annotated": {
+     "n": 22,
+     "p0": -1.7096701571215682,
+     "p10": -1.3718256701095095,
+     "p25": -1.2256892454248218,
+     "p50": -0.9325068885288628,
+     "p75": 0.1301864468115813,
+     "p90": 0.39876339945863193,
+     "p100": 1.0306426751320041
+    },
+    "held_clear_annotated": {
+     "n": 15,
+     "p0": -0.14422905757300805,
+     "p10": 0.29777533890909763,
+     "p25": 0.654176357278393,
+     "p50": 0.967014999367208,
+     "p75": 1.0794542127891853,
+     "p90": 1.172711751211825,
+     "p100": 1.5310324617911042
+    },
+    "short_clear_annotated": {
+     "n": 16,
+     "p0": 0.08291893919516873,
+     "p10": 0.29091667137488425,
+     "p25": 0.5125395616480468,
+     "p50": 0.7319329136879333,
+     "p75": 1.1321076994505967,
+     "p90": 1.1725750424930768,
+     "p100": 1.4763755850352074
+    },
+    "hidden_speakers_qdat_correct_all_clips": {
+     "n": 188,
+     "p0": -2.318959102879739,
+     "p10": -1.582928085628636,
+     "p25": -1.3126886776765825,
+     "p50": -0.8882965643474132,
+     "p75": 0.03456653130043601,
+     "p90": 0.623701824017102,
+     "p100": 1.4132870009622593
+    },
+    "hidden_speakers_qdat_wrong_all_clips": {
+     "n": 12,
+     "p0": -1.135570041062091,
+     "p10": -0.10033577522618853,
+     "p25": 0.11543607762630849,
+     "p50": 0.6410331021025728,
+     "p75": 0.9919430983136948,
+     "p90": 1.027982883974503,
+     "p100": 1.251321823332848
+    },
+    "held_speakers_qdat_correct_all_clips": {
+     "n": 75,
+     "p0": -1.1292025745912335,
+     "p10": 0.02979089695023935,
+     "p25": 0.3468741702631229,
+     "p50": 0.6230563744280477,
+     "p75": 0.9552272781464581,
+     "p90": 1.096236442679864,
+     "p100": 1.5085144249901106
+    },
+    "held_speakers_qdat_wrong_all_clips": {
+     "n": 65,
+     "p0": -0.48243722363094593,
+     "p10": 0.4341152846649007,
+     "p25": 0.6802631721828465,
+     "p50": 0.967014999367208,
+     "p75": 1.2074564775176742,
+     "p90": 1.4469411251088868,
+     "p100": 1.7314394506068809
+    },
+    "missed_errors": {
+     "n": 60,
+     "p0": -1.135570041062091,
+     "p10": 0.3709201555257507,
+     "p25": 0.7257593154635865,
+     "p50": 1.0359949333608673,
+     "p75": 1.291507580371269,
+     "p90": 1.534204620984725,
+     "p100": 1.6825414982368962
+    }
+   },
+   "missed_like_correct": {
+    "held_clear": {
+     "as_set_beforehand_certified_and_learners": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "reference_readings": 43,
+      "missed": 43
+     },
+     "learners_both_correct_annotated": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.08695652173913043,
+      "reference_readings": 21,
+      "missed": 43
+     },
+     "hidden_speakers_qdat_correct_all_clips": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.1,
+      "reference_readings": 188,
+      "missed": 43
+     },
+     "auc_against_correct_clips_of_hidden_speakers": {
+      "auc": 0.9480455220188027,
+      "lo": 0.8604676988198594,
+      "hi": 0.9942932637119579
+     }
+    },
+    "hidden": {
+     "as_set_beforehand_certified_and_learners": {
+      "share": 0.2,
+      "lo": 0.0,
+      "hi": 1.0,
+      "reference_readings": 43,
+      "missed": 10
+     },
+     "learners_both_correct_annotated": {
+      "share": 0.2,
+      "lo": 0.0,
+      "hi": 1.0,
+      "reference_readings": 21,
+      "missed": 10
+     },
+     "hidden_speakers_qdat_correct_all_clips": {
+      "share": 0.2,
+      "lo": 0.0,
+      "hi": 1.0,
+      "reference_readings": 188,
+      "missed": 10
+     },
+     "auc_against_correct_clips_of_hidden_speakers": {
+      "auc": 0.8303191489361702,
+      "lo": 0.3227994227994228,
+      "hi": 0.9507312985627953
+     }
+    },
+    "short_clear": {
+     "as_set_beforehand_certified_and_learners": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "reference_readings": 43,
+      "missed": 7
+     },
+     "learners_both_correct_annotated": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "reference_readings": 21,
+      "missed": 7
+     },
+     "hidden_speakers_qdat_correct_all_clips": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "reference_readings": 188,
+      "missed": 7
+     },
+     "auc_against_correct_clips_of_hidden_speakers": {
+      "auc": 0.9962006079027356,
+      "lo": 0.9583333333333334,
+      "hi": 1.0
+     }
+    },
+    "all": {
+     "as_set_beforehand_certified_and_learners": {
+      "share": 0.03333333333333333,
+      "lo": 0.0,
+      "hi": 0.14294425087107965,
+      "reference_readings": 43,
+      "missed": 60
+     },
+     "learners_both_correct_annotated": {
+      "share": 0.03333333333333333,
+      "lo": 0.0,
+      "hi": 0.17647058823529413,
+      "reference_readings": 21,
+      "missed": 60
+     },
+     "hidden_speakers_qdat_correct_all_clips": {
+      "share": 0.03333333333333333,
+      "lo": 0.0,
+      "hi": 0.16,
+      "reference_readings": 188,
+      "missed": 60
+     },
+     "auc_against_correct_clips_of_hidden_speakers": {
+      "auc": 0.9340425531914893,
+      "lo": 0.8518490729625183,
+      "hi": 0.9842242999821651
+     }
+    }
+   },
+   "held_against_hidden_women_only": {
+    "auc": 0.946078431372549,
+    "lo": 0.8526120857699805,
+    "hi": 1.0,
+    "held": 12,
+    "hidden": 17
+   }
+  },
+  "M": {
+   "limit": 2.6051787594451685,
+   "note_levels": {
+    "p90": 0.5820483789271176,
+    "p97.5": 1.1059123614697017
+   },
+   "scores": {
+    "certified": {
+     "n": 22,
+     "p0": -1.914106067608936,
+     "p10": -1.5526395402442354,
+     "p25": -1.325952921950488,
+     "p50": -1.1024834407068131,
+     "p75": -0.7439708276987812,
+     "p90": -0.3025815118857812,
+     "p100": -0.13108605718880034
+    },
+    "learners_both_correct_annotated": {
+     "n": 21,
+     "p0": -0.9198206454244902,
+     "p10": -0.7685757215156976,
+     "p25": -0.6618925665215747,
+     "p50": -0.09969380394779716,
+     "p75": 0.44186528239078876,
+     "p90": 0.9873382094731915,
+     "p100": 1.1217696251995963
+    },
+    "hidden_annotated": {
+     "n": 22,
+     "p0": -0.9198206454244902,
+     "p10": -0.7584336455315477,
+     "p25": -0.6330684719780093,
+     "p50": -0.08876499074746153,
+     "p75": 0.5673988014832738,
+     "p90": 1.0729636163759317,
+     "p100": 1.3862795886735684
+    },
+    "held_clear_annotated": {
+     "n": 15,
+     "p0": 0.3557908646347872,
+     "p10": 0.8204715483594858,
+     "p25": 1.1521295347954452,
+     "p50": 1.490238952567201,
+     "p75": 1.5902897376343648,
+     "p90": 1.8060784067212106,
+     "p100": 2.286577392835873
+    },
+    "short_clear_annotated": {
+     "n": 16,
+     "p0": 0.41630971165922837,
+     "p10": 0.46959007297062283,
+     "p25": 0.7025531773662566,
+     "p50": 1.0447383612630796,
+     "p75": 1.374021851516404,
+     "p90": 1.5347152394495827,
+     "p100": 1.8861797453669271
+    },
+    "hidden_speakers_qdat_correct_all_clips": {
+     "n": 188,
+     "p0": -1.4856607698396322,
+     "p10": -0.9241732815373442,
+     "p25": -0.7060728120724418,
+     "p50": -0.13895169332727392,
+     "p75": 0.6085325789686514,
+     "p90": 1.1016005284581258,
+     "p100": 1.951461255120115
+    },
+    "hidden_speakers_qdat_wrong_all_clips": {
+     "n": 12,
+     "p0": -1.0260658337938775,
+     "p10": 0.10220267905678804,
+     "p25": 0.34300987505896485,
+     "p50": 1.061423159344356,
+     "p75": 1.224972906796502,
+     "p90": 1.3703680046408302,
+     "p100": 1.4980468359660712
+    },
+    "held_speakers_qdat_correct_all_clips": {
+     "n": 75,
+     "p0": -0.2835738201073102,
+     "p10": 0.6087573222878694,
+     "p25": 0.8969509747064799,
+     "p50": 1.269824606330679,
+     "p75": 1.5116767810119014,
+     "p90": 1.6875213028380815,
+     "p100": 1.9794412971526079
+    },
+    "held_speakers_qdat_wrong_all_clips": {
+     "n": 65,
+     "p0": 0.05647988040267305,
+     "p10": 0.7486320574155622,
+     "p25": 1.056664230426799,
+     "p50": 1.3200194455577063,
+     "p75": 1.6528374758107378,
+     "p90": 1.9569787488960027,
+     "p100": 2.286577392835873
+    },
+    "missed_errors": {
+     "n": 60,
+     "p0": -1.0260658337938775,
+     "p10": 0.7452419512050288,
+     "p25": 1.1252646721388309,
+     "p50": 1.4340306852163076,
+     "p75": 1.7869408596642289,
+     "p90": 2.1429232806920444,
+     "p100": 2.367032472528172
+    }
+   },
+   "missed_like_correct": {
+    "held_clear": {
+     "as_set_beforehand_certified_and_learners": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "reference_readings": 43,
+      "missed": 43
+     },
+     "learners_both_correct_annotated": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.04449612403100747,
+      "reference_readings": 21,
+      "missed": 43
+     },
+     "hidden_speakers_qdat_correct_all_clips": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.12513297872340412,
+      "reference_readings": 188,
+      "missed": 43
+     },
+     "auc_against_correct_clips_of_hidden_speakers": {
+      "auc": 0.9393864423552697,
+      "lo": 0.8401143206540934,
+      "hi": 0.9895103498068389
+     }
+    },
+    "hidden": {
+     "as_set_beforehand_certified_and_learners": {
+      "share": 0.2,
+      "lo": 0.0,
+      "hi": 1.0,
+      "reference_readings": 43,
+      "missed": 10
+     },
+     "learners_both_correct_annotated": {
+      "share": 0.2,
+      "lo": 0.0,
+      "hi": 1.0,
+      "reference_readings": 21,
+      "missed": 10
+     },
+     "hidden_speakers_qdat_correct_all_clips": {
+      "share": 0.2,
+      "lo": 0.0,
+      "hi": 1.0,
+      "reference_readings": 188,
+      "missed": 10
+     },
+     "auc_against_correct_clips_of_hidden_speakers": {
+      "auc": 0.7563829787234042,
+      "lo": 0.0505817601095078,
+      "hi": 0.9304342319346071
+     }
+    },
+    "short_clear": {
+     "as_set_beforehand_certified_and_learners": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "reference_readings": 43,
+      "missed": 7
+     },
+     "learners_both_correct_annotated": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "reference_readings": 21,
+      "missed": 7
+     },
+     "hidden_speakers_qdat_correct_all_clips": {
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "reference_readings": 188,
+      "missed": 7
+     },
+     "auc_against_correct_clips_of_hidden_speakers": {
+      "auc": 0.9977203647416414,
+      "lo": 0.9695571095571096,
+      "hi": 1.0
+     }
+    },
+    "all": {
+     "as_set_beforehand_certified_and_learners": {
+      "share": 0.03333333333333333,
+      "lo": 0.0,
+      "hi": 0.13953488372093023,
+      "reference_readings": 43,
+      "missed": 60
+     },
+     "learners_both_correct_annotated": {
+      "share": 0.03333333333333333,
+      "lo": 0.0,
+      "hi": 0.16,
+      "reference_readings": 21,
+      "missed": 60
+     },
+     "hidden_speakers_qdat_correct_all_clips": {
+      "share": 0.03333333333333333,
+      "lo": 0.0,
+      "hi": 0.24261363636363534,
+      "reference_readings": 188,
+      "missed": 60
+     },
+     "auc_against_correct_clips_of_hidden_speakers": {
+      "auc": 0.9156914893617021,
+      "lo": 0.8205925760767941,
+      "hi": 0.9758078257789872
+     }
+    }
+   },
+   "held_against_hidden_women_only": {
+    "auc": 0.9558823529411764,
+    "lo": 0.8666435185185185,
+    "hi": 1.0,
+    "held": 12,
+    "hidden": 17
+   }
+  }
+ },
+ "women_by_kind_annotated_sealed": {
+  "held_clear": {
+   "women": 12,
+   "of": 15
+  },
+  "hidden": {
+   "women": 17,
+   "of": 22
+  },
+  "short_clear": {
+   "women": 12,
+   "of": 16
+  }
+ },
+ "counts": {
+  "missed": 60,
+  "by_kind": {
+   "held_clear": 43,
+   "hidden": 10,
+   "short_clear": 7
+  },
+  "people_with_missed": {
+   "held_clear": 7,
+   "hidden": 3,
+   "short_clear": 2
+  },
+  "qdat_wrong_all": 222,
+  "qdat_wrong_by_tier": {
+   "-": 0,
+   "flag": 80,
+   "ok": 60,
+   "unsure": 82
+  },
+  "clips": 507
+ }
+}

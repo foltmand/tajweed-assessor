@@ -3,7 +3,9 @@ fitted, and no rule or limit depends on it: the frozen systems are only read aga
 
     python posthoc.py TABLES ROWS_PKL OUT_DIR
 
-1. Scores of the frozen systems by group (quantiles), sealed speakers.
+1. Scores of the frozen systems by group (quantiles), sealed speakers, and the T2 score and the share
+   of every sealed clip as tables (sealed_scores.csv: annotated clips and certified readings;
+   sealed_scores_all_clips.csv: every clip of the sealed speakers).
 2. The share of the missed errors that looks like correct readings, as the protocol defines it (A6),
    and with two other reference sets.  The reference of A6 mixes certified readings with learners'
    correct readings; system M was fitted with certified readings among its negatives and scores them
@@ -11,7 +13,10 @@ fitted, and no rule or limit depends on it: the frozen systems are only read aga
    learners only: the annotated clips both annotations call correct, and every clip that QDAT calls
    correct of the speakers heard as hidden.
 3. Missed errors of the speakers heard as hidden against those speakers' clips that QDAT calls correct.
+4. Held clear against hidden noon among the women only (most QDAT speakers are women, and the kinds do
+   not have quite the same mix), with the mix by kind.
 """
+import csv
 import json
 import sys
 from pathlib import Path
@@ -76,7 +81,23 @@ def main(tables, rows_pkl, out):
                 r["missed_like_correct"][k] = {rn: like(rs, rg, sa[m], Ta["person"][m]) for rn, (rs, rg) in refs.items()}
                 r["missed_like_correct"][k]["auc_against_correct_clips_of_hidden_speakers"] = \
                     auc_against(sa[ok_hid], Ta["person"][ok_hid], sa[m], Ta["person"][m])
+        hh = ann & ((kb == "held_clear") | (kb == "hidden")) & Tb["female"]
+        yy = (kb == "held_clear").astype(int)
+        fn = lambda i, s=s, hh=hh, yy=yy: float(roc_auc_score(yy[i][hh[i]], s[i][hh[i]])) if len(set(yy[i][hh[i]])) > 1 else None
+        lo, hi = lib.boot_ci(fn, Tb["person"])
+        r["held_against_hidden_women_only"] = dict(auc=fn(np.arange(len(s))), lo=lo, hi=hi, held=int((hh & (yy == 1)).sum()),
+                                                   hidden=int((hh & (yy == 0)).sum()))
         res["systems"][name] = r
+        if name == FJ["config"]["t2_system"]:              # the score and the share of every sealed clip, as a table
+            for fn, T, sc, col in (("sealed_scores.csv", Tb, s, "kind"), ("sealed_scores_all_clips.csv", Ta, sa, "kind_of_speaker")):
+                with open(out / fn, "w", newline="", encoding="utf-8") as f:
+                    w = csv.writer(f)
+                    w.writerow(["clip", "person", col, "qdat_wrong", "module_tier", f"score_{name}", "plain_noon_share"])
+                    for i in range(len(sc)):
+                        w.writerow([T["clip"][i], T["person"][i], T["kind"][i], "" if T["qdat_wrong"][i] < 0 else int(T["qdat_wrong"][i]),
+                                    tiers.get(str(T["clip"][i]), "-"), f"{sc[i]:.4f}", f"{T['share'][i]:.6g}"])
+    res["women_by_kind_annotated_sealed"] = {k: dict(women=int((ann & (kb == k) & Tb["female"]).sum()), of=int((ann & (kb == k)).sum()))
+                                             for k in ("held_clear", "hidden", "short_clear")}
     res["counts"] = dict(missed=int(missed.sum()), by_kind={k: int((missed & (Ta["kind"] == k)).sum()) for k in ("held_clear", "hidden", "short_clear")},
                          people_with_missed={k: len(set(Ta["person"][missed & (Ta["kind"] == k)])) for k in ("held_clear", "hidden", "short_clear")},
                          qdat_wrong_all=int((Ta["qdat_wrong"] == 1).sum()),
@@ -93,6 +114,9 @@ def main(tables, rows_pkl, out):
                     print(f"   missed {k:11s} like correct [{rn}]: {v['share']:.2f} ({v['lo']:.2f} to {v['hi']:.2f}), {v['missed']} missed against {v['reference_readings']}")
                 else:
                     print(f"   missed {k:11s} AUC against correct clips of hidden speakers: {v['auc']:.3f} ({v['lo']:.2f} to {v['hi']:.2f})")
+        w = r["held_against_hidden_women_only"]
+        print(f"   women only, held against hidden: AUC {w['auc']:.3f} ({w['lo']:.2f} to {w['hi']:.2f}), {w['held']} held, {w['hidden']} hidden")
+    print(json.dumps(res["women_by_kind_annotated_sealed"]))
     print(json.dumps(res["counts"], indent=1))
 
 
