@@ -1,0 +1,302 @@
+{
+ "m01": {
+  "kind": "hidden",
+  "speaker": "s108",
+  "file": "qdat/6e10cdfc.npz"
+ },
+ "m02": {
+  "kind": "held_clear",
+  "speaker": "s9",
+  "file": "qdat/840fca92.npz"
+ },
+ "m03": {
+  "kind": "certified",
+  "speaker": "Mohammad_al_Tablaway_128kbps",
+  "file": "certified/Mohammad_al_Tablaway_128kbps.npz"
+ },
+ "m04": {
+  "kind": "held_clear",
+  "speaker": "s75",
+  "file": "qdat/ffcafe76.npz"
+ },
+ "m05": {
+  "kind": "held_clear",
+  "speaker": "s111",
+  "file": "qdat/e34be16f.npz"
+ },
+ "m06": {
+  "kind": "certified",
+  "speaker": "Hudhaify_128kbps",
+  "file": "certified/Hudhaify_128kbps.npz"
+ },
+ "m07": {
+  "kind": "held_clear",
+  "speaker": "s21",
+  "file": "qdat/e0fbd0a7.npz"
+ },
+ "m08": {
+  "kind": "certified",
+  "speaker": "Nabil_Rifa3i_48kbps",
+  "file": "certified/Nabil_Rifa3i_48kbps.npz"
+ },
+ "m09": {
+  "kind": "held_clear",
+  "speaker": "s23",
+  "file": "qdat/79835c51.npz"
+ },
+ "m10": {
+  "kind": "certified",
+  "speaker": "tawfeeq-sayegh",
+  "file": "certified/tawfeeq-sayegh.npz"
+ },
+ "m11": {
+  "kind": "hidden",
+  "speaker": "s6",
+  "file": "qdat/d02919ca.npz"
+ },
+ "m12": {
+  "kind": "certified",
+  "speaker": "abdulbari-muhammad",
+  "file": "certified/abdulbari-muhammad.npz"
+ },
+ "m13": {
+  "kind": "hidden",
+  "speaker": "s29",
+  "file": "qdat/66ee573e.npz"
+ },
+ "m14": {
+  "kind": "held_clear",
+  "speaker": "s69",
+  "file": "qdat/20b5c7f1.npz"
+ },
+ "m15": {
+  "kind": "certified",
+  "speaker": "ibrahim-dosari",
+  "file": "certified/ibrahim-dosari.npz"
+ },
+ "m16": {
+  "kind": "hidden",
+  "speaker": "s156",
+  "file": "qdat/7fe073b6.npz"
+ },
+ "m17": {
+  "kind": "held_clear",
+  "speaker": "s14",
+  "file": "qdat/fc894109.npz"
+ },
+ "m18": {
+  "kind": "hidden",
+  "speaker": "s110",
+  "file": "qdat/3b3ced67.npz"
+ },
+ "m19": {
+  "kind": "held_clear",
+  "speaker": "s26",
+  "file": "qdat/a3c8dc35.npz"
+ },
+ "m20": {
+  "kind": "certified",
+  "speaker": "Muhammad_Jibreel_128kbps",
+  "file": "certified/Muhammad_Jibreel_128kbps.npz"
+ },
+ "m21": {
+  "kind": "hidden",
+  "speaker": "s123",
+  "file": "qdat/19f4e742.npz"
+ },
+ "m22": {
+  "kind": "certified",
+  "speaker": "Ayman_Sowaid_64kbps",
+  "file": "certified/Ayman_Sowaid_64kbps.npz"
+ },
+ "m23": {
+  "kind": "hidden",
+  "speaker": "s151",
+  "file": "qdat/95405b43.npz"
+ },
+ "m24": {
+  "kind": "hidden",
+  "speaker": "s109",
+  "file": "qdat/82b49f02.npz"
+ },
+ "m25": {
+  "kind": "certified",
+  "speaker": "saber-abdulhakam",
+  "file": "certified/saber-abdulhakam.npz"
+ },
+ "m26": {
+  "kind": "hidden",
+  "speaker": "s140",
+  "file": "qdat/4cda8623.npz"
+ },
+ "m27": {
+  "kind": "certified",
+  "speaker": "Minshawy_Murattal_128kbps",
+  "file": "certified/Minshawy_Murattal_128kbps.npz"
+ },
+ "m28": {
+  "kind": "held_clear",
+  "speaker": "s94",
+  "file": "qdat/d9305cac.npz"
+ },
+ "m29": {
+  "kind": "held_clear",
+  "speaker": "s141",
+  "file": "qdat/9feb98da.npz"
+ },
+ "m30": {
+  "kind": "held_clear",
+  "speaker": "s127",
+  "file": "qdat/a9f5eff0.npz"
+ },
+ "m31": {
+  "kind": "certified",
+  "speaker": "Saood_ash-Shuraym_128kbps",
+  "file": "certified/Saood_ash-Shuraym_128kbps.npz"
+ },
+ "m32": {
+  "kind": "certified",
+  "speaker": "Ali_Jaber_64kbps",
+  "file": "certified/Ali_Jaber_64kbps.npz"
+ },
+ "m33": {
+  "kind": "hidden",
+  "speaker": "s74",
+  "file": "qdat/f7d380c1.npz"
+ },
+ "m34": {
+  "kind": "certified",
+  "speaker": "Ahmed_Neana_128kbps",
+  "file": "certified/Ahmed_Neana_128kbps.npz"
+ },
+ "m35": {
+  "kind": "held_clear",
+  "speaker": "s41",
+  "file": "qdat/375d9822.npz"
+ },
+ "m36": {
+  "kind": "hidden",
+  "speaker": "s138",
+  "file": "qdat/35e1a3ee.npz"
+ },
+ "m37": {
+  "kind": "certified",
+  "speaker": "hassan-saleh",
+  "file": "certified/hassan-saleh.npz"
+ },
+ "m38": {
+  "kind": "hidden",
+  "speaker": "s132",
+  "file": "qdat/f9306349.npz"
+ },
+ "m39": {
+  "kind": "certified",
+  "speaker": "Akram_AlAlaqimy_128kbps",
+  "file": "certified/Akram_AlAlaqimy_128kbps.npz"
+ },
+ "m40": {
+  "kind": "certified",
+  "speaker": "khalid-abdulkafi",
+  "file": "certified/khalid-abdulkafi.npz"
+ },
+ "m41": {
+  "kind": "held_clear",
+  "speaker": "s129",
+  "file": "qdat/6aa31c6b.npz"
+ },
+ "m42": {
+  "kind": "hidden",
+  "speaker": "s20",
+  "file": "qdat/342fb6b7.npz"
+ },
+ "m43": {
+  "kind": "certified",
+  "speaker": "Ghamadi_40kbps",
+  "file": "certified/Ghamadi_40kbps.npz"
+ },
+ "m44": {
+  "kind": "held_clear",
+  "speaker": "s46",
+  "file": "qdat/723a6655.npz"
+ },
+ "m45": {
+  "kind": "held_clear",
+  "speaker": "s124",
+  "file": "qdat/0b4be2ed.npz"
+ },
+ "m46": {
+  "kind": "hidden",
+  "speaker": "s19",
+  "file": "qdat/0e26363f.npz"
+ },
+ "m47": {
+  "kind": "held_clear",
+  "speaker": "s104",
+  "file": "qdat/a80323bf.npz"
+ },
+ "m48": {
+  "kind": "certified",
+  "speaker": "ahmad-nufais",
+  "file": "certified/ahmad-nufais.npz"
+ },
+ "m49": {
+  "kind": "hidden",
+  "speaker": "s83",
+  "file": "qdat/c5be17db.npz"
+ },
+ "m50": {
+  "kind": "hidden",
+  "speaker": "s78",
+  "file": "qdat/613bfd21.npz"
+ },
+ "m51": {
+  "kind": "held_clear",
+  "speaker": "s48",
+  "file": "qdat/f1cc8378.npz"
+ },
+ "m52": {
+  "kind": "certified",
+  "speaker": "ahmad-hawashi",
+  "file": "certified/ahmad-hawashi.npz"
+ },
+ "m53": {
+  "kind": "held_clear",
+  "speaker": "s73",
+  "file": "qdat/b3eb6ebd.npz"
+ },
+ "m54": {
+  "kind": "held_clear",
+  "speaker": "s87",
+  "file": "qdat/082a23f9.npz"
+ },
+ "m55": {
+  "kind": "hidden",
+  "speaker": "s35",
+  "file": "qdat/f6f73fa4.npz"
+ },
+ "m56": {
+  "kind": "certified",
+  "speaker": "ahmad-tarabulsi",
+  "file": "certified/ahmad-tarabulsi.npz"
+ },
+ "m57": {
+  "kind": "hidden",
+  "speaker": "s137",
+  "file": "qdat/3e47380d.npz"
+ },
+ "m58": {
+  "kind": "held_clear",
+  "speaker": "s146",
+  "file": "qdat/bca968da.npz"
+ },
+ "m59": {
+  "kind": "hidden",
+  "speaker": "s4",
+  "file": "qdat/f3fe5709.npz"
+ },
+ "m60": {
+  "kind": "hidden",
+  "speaker": "s5",
+  "file": "qdat/9ce141f8.npz"
+ }
+}

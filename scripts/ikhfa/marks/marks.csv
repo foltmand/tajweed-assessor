@@ -1,0 +1,61 @@
+name,v0,n0,n1,t1,like_own_noon,mid_band,abrupt,note
+m01,1.44,1.60,2.23,2.30,2,1,1,murmur with weak bands at 1.6 2.4 3.1 kHz as in the doubled noon
+m02,1.24,1.38,2.13,2.235,1,1,0,F2 glides down and fades; bands at 2.2 3.0 3.7 kHz; more 1-2 kHz than the doubled noon
+m03,1.85,2.00,3.18,3.31,0,2,0,strong band 1.0-1.7 kHz through the nasal that the doubled noon lacks; vowel-nasal boundary unclear
+m04,1.26,1.35,1.80,1.88,2,0,1,same picture as the doubled noon: murmur below 0.8 kHz and a band near 3 kHz with 1-2 kHz empty
+m05,1.38,1.62,2.05,2.135,1,1,1,bands as the doubled noon plus weak energy near 1.6 kHz
+m06,1.68,1.82,2.58,2.705,1,2,0,dark band 1.1-1.7 kHz through the nasal; F2 glides into it with no break; boundary unclear
+m07,1.57,1.68,2.23,2.35,2,0,1,murmur and bands at 2.2 and 3.1 kHz as in the doubled noon; F2 stops at the boundary
+m08,1.12,1.31,1.70,1.79,1,0,0,noisy narrow-band recording; F2 and F3 fade over about 80 ms
+m09,1.57,1.76,2.34,2.44,2,1,1,murmur with bands near 1.7 2.6 3.3 kHz as in the doubled noon; F2 stops at the boundary
+m10,1.40,1.55,2.86,2.96,0,2,0,F2 carries on at 1.2-1.5 kHz through a long nasal; the doubled noon has no such band
+m11,1.57,1.78,2.86,2.99,0,2,0,F2 falls from 2.0 to 1.3 kHz and stays through the nasal; low band wider than in the doubled noon
+m12,1.93,2.08,3.10,3.24,1,2,0,strong band 1.3-1.5 kHz in the nasal (the doubled noon also has one near 1.5 kHz); band continues weakly into the closure
+m13,1.86,2.03,3.00,3.10,0,2,0,very strong band 1.5-2.1 kHz through the nasal; the doubled noon is a plain murmur; no visible vowel-nasal break
+m14,1.46,1.56,2.21,2.30,2,1,1,murmur with faint bands at 1.7 and 2.4-3.3 kHz like the doubled noon; F2 stops at the boundary
+m15,1.91,2.10,3.19,3.31,1,2,0,bands at 1.3-1.5 and 2.7 kHz; transition spread over about 150 ms
+m16,1.67,1.88,2.94,3.06,1,1,0,murmur with grey 1-2.2 kHz; pitch falls through the transition
+m17,1.75,1.93,2.54,2.655,2,1,1,plain murmur like the doubled noon; the vowel's harmonics above 0.6 kHz stop at once
+m18,1.56,1.74,2.85,2.975,0,2,0,bands at 1.6 2.5 and 3.7 kHz run on from the vowel through the nasal; the doubled noon has neither the 1.6 nor the 3.7 kHz band
+m19,2.00,2.22,3.24,3.345,2,0,0,noisy recording with a burst of outside noise over the vowel; weak plain murmur; boundary uncertain
+m20,1.32,1.37,1.95,2.06,2,2,0,strong bands at 1.7 and 2.9 kHz in the nasal and in the doubled noon alike; very short vowel after the hamza
+m21,1.50,1.62,2.25,2.37,1,2,1,band at 1.6-1.9 kHz through the nasal that the doubled noon lacks; clicks in the recording
+m22,1.80,1.97,2.82,2.93,2,1,0,murmur with bands near 1.5 and 2.8 kHz as in the doubled noon; gradual
+m23,1.56,1.61,2.36,2.45,1,2,1,band at 1.8-2.1 kHz darker than in the doubled noon; very short vowel
+m24,1.34,1.52,2.50,2.64,1,2,0,bands at 1.3-1.5 and 2.8 kHz with vibrato; no hamza gap; boundary unclear
+m25,1.30,1.52,2.18,2.25,1,1,0,heavy noise over the whole clip; boundaries uncertain; hardly any closure visible
+m26,1.35,1.46,2.08,2.18,2,1,0,murmur with bands at 1.9 and 2.5 kHz as in the doubled noon; creaky hamza
+m27,1.55,1.63,2.35,2.48,0,2,0,strong bands at 1.4-1.7 2.0-2.9 and 3.8 kHz through the nasal; the doubled noon has no 1.4-1.7 kHz band; no visible break
+m28,2.05,2.30,3.25,3.37,2,0,1,murmur with bands at 2.4 3.5 4.3 kHz exactly as in the doubled noon; F1 and F2 stop together
+m29,1.74,1.85,2.53,2.63,2,0,1,murmur with weak bands at 2.1 and 3.3 kHz as in the doubled noon; abrupt
+m30,1.52,1.74,2.51,2.61,2,0,1,murmur with a band at 4.2 kHz as in the doubled noon; faint traces near 1.4 and 2.1 kHz; abrupt
+m31,1.00,1.05,1.45,1.55,0,2,0,fast reading; dark bands at 1.3-1.6 and 4 kHz in the nasal that the doubled noon lacks; no break after the vowel
+m32,1.20,1.36,1.80,1.94,1,2,0,dark band 1.3-1.6 kHz continuing the vowel's F2; weaker in the doubled noon
+m33,1.46,1.60,2.28,2.385,1,2,0,band at 1.7-2.7 kHz in the nasal and in the doubled noon; F1 near 0.7 kHz stays through the first half of the nasal
+m34,1.53,1.75,2.33,2.455,0,2,0,dark band 1.2-1.5 kHz through the nasal with no break from the vowel; the doubled noon is weaker there
+m35,1.90,2.05,2.98,3.09,2,0,1,weak plain murmur like the doubled noon; breathy voice
+m36,1.63,1.80,2.64,2.755,1,1,0,F2 falls from 2.0 to 1.4 kHz across the first 150 ms of the nasal then fades; doubled noon has bands at 1.4 2.0 2.9 3.4 kHz
+m37,1.47,1.56,2.035,2.15,1,2,0,bands at 1.3 2.2 2.8 3.5 kHz through the nasal; the doubled noon has them weaker with vibrato
+m38,1.33,1.55,2.03,2.135,1,1,0,F2 near 1.8 kHz fades over the first 250 ms of the nasal; pitch glides down
+m39,1.94,2.05,2.65,2.75,0,2,0,dark band 0.8-1.6 kHz and a band at 3.7 kHz through the nasal; the doubled noon is a murmur with bands at 1.8 and 3.0 kHz
+m40,1.17,1.26,1.925,2.045,1,1,0,bands at 2.3 and 3.2 kHz as in the doubled noon; F2 fades over 100 ms
+m41,2.08,2.38,3.75,3.92,2,0,1,long weak murmur with a band at 3.2 kHz as in the doubled noon; F2 and the 600 Hz harmonic stop together
+m42,1.78,1.97,2.91,3.02,2,0,1,plain murmur as in the doubled noon; creaky hamza; abrupt
+m43,1.20,1.24,1.89,1.96,1,2,0,noisy; band 1.4-1.8 kHz runs on from the vowel through the nasal; the doubled noon also has it more weakly
+m44,1.05,1.13,1.55,1.63,2,0,1,plain murmur as in the doubled noon; F1 and F2 stop at once
+m45,1.30,1.47,1.87,1.975,2,0,1,plain murmur as in the doubled noon; the vowel's bands at 1.1 and 2.2 kHz stop within 20 ms
+m46,1.62,1.78,2.68,2.77,1,2,0,recording cut off above 3.3 kHz; bands at 1.1 1.9 2.4 2.9 kHz in the nasal and in the doubled noon; pitch peak in the vowel
+m47,1.53,1.63,2.49,2.54,1,2,0,band at 1.9-2.2 kHz carries the vowel's F2 through the whole nasal; also present in the doubled noon
+m48,2.10,2.25,3.03,3.10,1,2,0,noisy; bands at 1.5 2.6 3.7 kHz in the nasal and in the doubled noon; no visible break
+m49,1.19,1.31,1.89,1.98,2,2,0,bands at 1.5 and 2.6 kHz in the nasal just as in the doubled noon; F2 glides in from 1.9 kHz
+m50,1.26,1.35,1.995,2.075,2,2,1,band at 1.6-2.0 kHz in the nasal just as in the doubled noon; the 1 kHz energy of the vowel stops at once
+m51,1.17,1.35,1.77,1.84,0,2,0,vowel's bands at 1.0 1.6 2.4 kHz fade over 200 ms; a band at 3.2-3.8 kHz runs through; the doubled noon is a plain murmur
+m52,1.02,1.18,1.55,1.64,0,2,0,noisy; no hamza gap; band 1.3-1.7 kHz of the vowel weakens but runs on to the closure
+m53,1.02,1.21,1.46,1.55,2,0,1,short nasal (about 0.25 s); plain murmur with a band at 3.6 kHz as in the doubled noon; the vowel's bands stop at once
+m54,1.26,1.39,2.085,2.20,2,0,1,murmur with bands at 1.5 and 3.0 kHz exactly as in the doubled noon; abrupt
+m55,1.40,1.50,2.165,2.24,1,1,1,murmur with bands at 1.7 and 3.4 kHz; the doubled noon has patchy bands at 2.6 and 3.3 kHz
+m56,1.50,1.73,2.47,2.61,1,1,0,noisy above 3.5 kHz; F2 falls from 2.0 to 1.4 kHz and stays as a weak band; similar band in the doubled noon
+m57,1.97,2.15,2.97,3.10,1,2,0,band at 1.7-1.9 kHz continues the vowel's F2 through the nasal; the doubled noon has it too; two clicks in the nasal
+m58,1.44,1.47,1.93,1.985,2,1,1,weak murmur with bands at 1.8 and 4.0 kHz as in the doubled noon; almost no vowel after the hamza
+m59,1.72,1.78,2.82,2.965,1,2,0,bands at 1.8 2.6 3.3 kHz through a long nasal; the doubled noon shows the same bands a little weaker
+m60,1.15,1.21,1.83,1.91,0,2,0,strong bands at 1.7 2.7 and 4.0 kHz with full harmonics through the nasal; the doubled noon is a weak murmur
