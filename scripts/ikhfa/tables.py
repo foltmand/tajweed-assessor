@@ -2,7 +2,8 @@
 
     python tables.py FEAT WAVLM_OUT OUT development|sealed bench|all
 
-Writes OUT/<which>_<scope>.npz: clip, speaker, kind, annotated, female, qdat_wrong, share, bounds,
+Writes OUT/<which>_<scope>.npz: clip, speaker, person (speaker ids that share recordings are one person,
+see dupes.py), kind, annotated, female, qdat_wrong, share, bounds,
 measures [clips, measures] with measure_names, and for each of "muaalem", "muaalem_top", "wavlm"
 an array [clips, layers, 4 x 1024] (means over the vowel, over the nasal, over the doubled noon of
 «إِنَّكَ», the same reader's own clear noon with ghunnah, and over 60 ms either side of the nasal's start).
@@ -57,6 +58,7 @@ def main(feat, wavlm, out, which, scope):
             print(n, len(rows), flush=True)
     np.savez_compressed(out / f"{which}_{scope}.npz",
                         clip=np.array([k["clip"] for k in keep]), speaker=np.array([k["speaker"] for k in keep]),
+                        person=np.array([k["person"] for k in keep]),
                         kind=np.array([k["kind"] for k in keep]), annotated=np.array([k["annotated"] for k in keep]),
                         female=np.array([k["female"] for k in keep]),
                         qdat_wrong=np.array([-1 if k["qdat_wrong"] is None else int(k["qdat_wrong"]) for k in keep]),

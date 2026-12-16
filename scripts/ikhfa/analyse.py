@@ -1,9 +1,14 @@
 """Classifiers for held clear noon against hidden noon, with speakers kept apart.
 
+"Speaker" here is the person: QDAT lists some people under two speaker ids with the same recordings
+(dupes.py); they are kept together in every fold and drawn together in the bootstrap.
+
     python analyse.py explore TABLES SCOPE [GRID_JSON]  cross-validated results on the development speakers
     python analyse.py freeze  TABLES CONFIG_JSON [DIR]  fit the chosen systems on the development speakers
                                                         -> frozen.json and frozen.npz (next to this file
                                                         unless DIR is given)
+    python analyse.py module  TABLES WHICH BENCH_CSV CERTIFIED_CSV OUT
+                                                        the share rule through the module (module_run.py output)
     python analyse.py sealed  TABLES ROWS_PKL OUT       score the sealed speakers with the frozen systems
                                                         (run once) -> OUT/sealed.json, curve_*.csv
                                                         (two more arguments, "development" and a DIR holding
@@ -36,7 +41,7 @@ import lib
 warnings.filterwarnings("ignore", category=FutureWarning, module="sklearn")   # newer versions rename C
 HERE = Path(__file__).parent
 Z_FLAG, KAPPA = 3.5, 1.5                      # the module's margin rule (norms.py)
-LEAN_PCT = 90.0                               # "the sound leans to a clear noon": above this percentile of safe readings
+NOTE_PCTS = (90.0, 97.5)                      # levels that 10% and 2.5% of the safe development readings exceed
 
 
 def load(tables, which, scope):
@@ -101,7 +106,7 @@ def oof_system(T, spec, C=None, fit="bench", positives="held", negatives="hidden
     fm = fit_mask_of(T, fit)
     total, scale = np.zeros(len(y)), []
     for part in spec.split("|"):
-        s = oof(features(T, part), y, T["speaker"], fm, c_of(part, C))
+        s = oof(features(T, part), y, T["person"], fm, c_of(part, C))
         m, sd = float(s[fm & (y >= 0)].mean()), float(s[fm & (y >= 0)].std())
         scale.append((m, sd))
         total += (s - m) / sd
@@ -129,7 +134,7 @@ def auc(score, T, extra_neg=False, idx=None, annotated_only=True):
 
 
 def auc_ci(score, T, extra_neg=False, annotated_only=True):
-    lo, hi = lib.boot_ci(lambda i: auc(score, T, extra_neg, i, annotated_only), T["speaker"])
+    lo, hi = lib.boot_ci(lambda i: auc(score, T, extra_neg, i, annotated_only), T["person"])
     return auc(score, T, extra_neg, None, annotated_only), lo, hi
 
 
@@ -160,7 +165,9 @@ def evaluate(T, spec, C=None, fit="bench", positives="held", negatives="hidden")
     return dict(spec=spec, C=C, fit=fit, positives=positives, negatives=negatives, auc=a, lo=lo, hi=hi,
                 auc_with_certified=auc(s, T, True), recall_at_limit=float((s[held] > lim).mean()),
                 recall_above_every_safe=float((s[held] > s[safe].max()).mean()), limit=lim,
-                highest_safe=float(s[safe].max()), lean_level=float(np.percentile(s[safe], LEAN_PCT)),
+                highest_safe=float(s[safe].max()),
+                note_levels={f"p{q:g}": float(np.percentile(s[safe], q)) for q in NOTE_PCTS},
+                found_at_note_levels={f"p{q:g}": float((s[held] > np.percentile(s[safe], q)).mean()) for q in NOTE_PCTS},
                 scale=scale), s
 
 
@@ -174,7 +181,7 @@ def explore(tables, scope, grid=None):
     T = load(tables, "development", scope)
     kind = T["kind"]
     print("development clips:", {str(k): int((kind == k).sum()) for k in np.unique(kind)}, "annotated:", int(T["annotated"].sum()),
-          "speakers:", len(set(T["speaker"])))
+          "people:", len(set(T["person"])))
     res = []
     if grid:
         jobs = [(g["spec"], g.get("C"), g.get("fit", "bench"), g.get("positives", "held"), g.get("negatives", "hidden"))
@@ -228,12 +235,12 @@ def freeze(tables, config, out=None):
             for k, v in frozen_arrays(pipe).items():
                 FZ[f"{name}/{i}/{k}"] = v
             parts.append(dict(spec=part, C=c_of(part, c.get("C")), mu=mu, sd=sd))
-        FJ["systems"][name] = dict(c, parts=parts, limit=r["limit"], lean_level=r["lean_level"],
+        FJ["systems"][name] = dict(c, parts=parts, limit=r["limit"], note_levels=r["note_levels"],
                                    highest_safe_development=r["highest_safe"],
                                    development={k: r[k] for k in ("auc", "lo", "hi", "auc_with_certified", "recall_at_limit",
-                                                                  "recall_above_every_safe")},
+                                                                  "recall_above_every_safe", "found_at_note_levels")},
                                    fitted_on=dict(clips=int(fm.sum()), held=int((y[fm] == 1).sum()), other=int((y[fm] == 0).sum()),
-                                                  speakers=len(set(T["speaker"][fm]))))
+                                                  people=len(set(T["person"][fm]))))
         show(r)
     for name in FJ["systems"]:                       # the plain arrays must give what the fitted objects gave
         c = FJ["systems"][name]
@@ -278,6 +285,40 @@ def curve(score, T, pos, groups_of_interest):
     return rows
 
 
+def like_correct(score, groups, is_ref, idx=None):
+    """Share of the scored clips that look like correct readings: twice the share that score below the
+    median of the reference readings, at most 1.  (If a set of clips sounded like correct readings, half
+    of it would fall below their median; if all of it sounded different, none would.)"""
+    w = np.ones(len(score)) if idx is None else np.bincount(idx, minlength=len(score)).astype(float)
+    r, m = is_ref & (w > 0), ~is_ref & (w > 0)
+    if not r.any() or not m.any():
+        return None
+    order = np.argsort(score[r])
+    cw = np.cumsum(w[r][order])
+    med = score[r][order][np.searchsorted(cw, cw[-1] / 2)]
+    return float(min(1.0, 2 * (w[m] * (score[m] < med)).sum() / w[m].sum()))
+
+
+def missed_table(score_all, Ta, missed, ref_score, ref_groups, share_above, c):
+    """By the kind of the speaker: how many missed errors, how many score above the flag limit and the note
+    levels, and the share that looks like correct readings (with a 95% interval over people)."""
+    out = {}
+    for k in ("held_clear", "hidden", "short_clear", "all"):
+        m = missed & ((Ta["kind"] == k) if k != "all" else np.ones(len(missed), bool))
+        d = dict(missed=int(m.sum()), above_flag_limit=int((m & (score_all > c["limit"])).sum()),
+                 share_above_its_limit=int((m & share_above).sum()))
+        for q, level in c["note_levels"].items():
+            d[f"above_{q}"] = int((m & (score_all > level)).sum())
+        if m.sum():
+            sc = np.concatenate([ref_score, score_all[m]])
+            gr = np.concatenate([ref_groups, Ta["person"][m]])
+            isref = np.concatenate([np.ones(len(ref_score), bool), np.zeros(int(m.sum()), bool)])
+            lo, hi = lib.boot_ci(lambda i: like_correct(sc, gr, isref, i), gr)
+            d["like_correct_readings"] = dict(share=like_correct(sc, gr, isref), lo=lo, hi=hi)
+        out[k] = d
+    return out
+
+
 def write_csv(path, rows):
     import csv
     with open(path, "w", newline="") as f:
@@ -296,7 +337,7 @@ def sealed(tables, rows_pkl, out, which="sealed", frozen=None):
     Tb, Ta = load(tables, which, "bench"), load(tables, which, "all")
     for T in (Tb, Ta):
         assert which != "sealed" or not (set(T["speaker"]) & lib.DEV), "a development speaker among the sealed tables"
-    kind, ann, sp = Tb["kind"], Tb["annotated"], Tb["speaker"]
+    kind, ann, sp = Tb["kind"], Tb["annotated"], Tb["person"]
     held, hid, cert, short = (kind == "held_clear") & ann, (kind == "hidden") & ann, kind == "certified", (kind == "short_clear") & ann
     both_ok = hid & (Tb["qdat_wrong"] == 0)
     res["clips"] = dict(held_clear=int(held.sum()), hidden=int(hid.sum()), short_clear=int(short.sum()), certified=int(cert.sum()),
@@ -325,11 +366,14 @@ def sealed(tables, rows_pkl, out, which="sealed", frozen=None):
               held_found=rate_ci(flag, held, sp), held_found_qdat_wrong=rate_ci(flag, held & (Tb["qdat_wrong"] == 1), sp),
               hidden_flagged=rate_ci(flag, hid, sp), short_found=rate_ci(flag, short, sp))
     t2["passes"] = bool(t2["certified_flagged"]["n"] == 0 and t2["both_correct_flagged"]["n"] == 0 and t2["held_found"]["share"] >= 0.20)
-    lean = s > c["lean_level"]
-    t2["lean"] = dict(level=c["lean_level"], held=rate_ci(lean, held, sp), hidden=rate_ci(lean, hid, sp), certified=rate_ci(lean, cert, sp),
-                      short=rate_ci(lean, short, sp))
+    t2["note_levels"] = {}
+    for q, level in c["note_levels"].items():
+        m = s > level
+        t2["note_levels"][q] = dict(level=level, held=rate_ci(m, held, sp), hidden=rate_ci(m, hid, sp),
+                                    hidden_both_correct=rate_ci(m, both_ok, sp), certified=rate_ci(m, cert, sp),
+                                    short=rate_ci(m, short, sp))
     res["T2"] = t2
-    print("T2", json.dumps({k: v for k, v in t2.items() if k != "lean"}, indent=1))
+    print("T2", json.dumps(t2, indent=1))
     rows = curve(s, Tb, held, dict(certified=cert, hidden=hid, hidden_both_correct=both_ok, short_clear=short))
     write_csv(out / "curve_held_clear.csv", rows)
     res["curve_held_clear_summary"] = [next(r for r in rows if r["certified"] <= k and r["hidden_both_correct"] <= j)
@@ -352,30 +396,67 @@ def sealed(tables, rows_pkl, out, which="sealed", frozen=None):
     print("T3", json.dumps(t3, indent=1))
     write_csv(out / "curve_short_clear.csv", curve(share, Tb, short, dict(certified=cert, hidden=hid, hidden_both_correct=both_ok, held_clear=held)))
 
+    # ---- the model's own output: does the plain-noon share tell a held clear noon from a hidden one?
+    a, lo, hi = auc_ci(logit(share), Tb)
+    res["share_auc_held_vs_hidden"] = dict(auc=a, lo=lo, hi=hi)
+    print(f"plain-noon share, held clear against hidden: AUC {a:.3f} ({lo:.2f} to {hi:.2f})")
+
     # ---- the errors the module says nothing about, every clip of the sealed speakers
     sa = frozen_score(Ta, name, FJ, FZ)
     tier_a = np.array([tiers.get(str(cl), "-") for cl in Ta["clip"]])
     missed = (Ta["qdat_wrong"] == 1) & (tier_a == "ok")
-    tab = {}
-    for k in ("held_clear", "hidden", "short_clear"):
-        m = missed & (Ta["kind"] == k)
-        tab[k] = dict(missed=int(m.sum()), above_limit=int((m & (sa > c["limit"])).sum()),
-                      lean_to_clear_noon=int((m & (sa > c["lean_level"])).sum()),
-                      share_above_limit=int((m & (Ta["share"] > lim)).sum()))
-    tab["all"] = dict(missed=int(missed.sum()), lean_to_clear_noon=int((missed & (sa > c["lean_level"])).sum()),
-                      no_support=rate_ci(~(sa > c["lean_level"]) & ~(Ta["share"] > lim), missed, Ta["speaker"]))
-    correct = (Ta["qdat_wrong"] == 0) & (Ta["kind"] != "certified")
-    tab["labelled_correct"] = dict(clips=int(correct.sum()), lean_to_clear_noon=int((correct & (sa > c["lean_level"])).sum()))
-    res["missed_errors_sealed_all_clips"] = tab
-    print("missed errors (sealed speakers, all clips):", json.dumps(tab, indent=1))
+    ref = cert | both_ok                             # readings nobody calls wrong (annotated clips and certified)
+    res["missed_errors"] = missed_table(sa, Ta, missed, s[ref], sp[ref], Ta["share"] > lim, c)
+    print("errors the module says nothing about (sealed speakers, all clips):", json.dumps(res["missed_errors"], indent=1))
     (out / "sealed.json").write_text(json.dumps(res, indent=1))
     np.savez_compressed(out / "sealed_scores.npz", clip=Tb["clip"], speaker=sp, kind=kind, score=s, share=share, tier=tier,
-                        qdat_wrong=Tb["qdat_wrong"], all_clip=Ta["clip"], all_speaker=Ta["speaker"], all_kind=Ta["kind"],
+                        qdat_wrong=Tb["qdat_wrong"], all_clip=Ta["clip"], all_speaker=Ta["person"], all_kind=Ta["kind"],
                         all_score=sa, all_share=Ta["share"], all_tier=tier_a, all_qdat_wrong=Ta["qdat_wrong"])
 
 
+def module(tables, which, bench_csv, certified_csv, out):
+    """T3 through the module's own code: what module_run.py wrote for the annotated learner clips and the
+    certified readings of the development or the sealed speakers, without and with the share rule."""
+    import csv
+    Tb = load(tables, which, "bench")
+    meta = {str(c): (str(k), str(p), int(q)) for c, k, p, q in zip(Tb["clip"], Tb["kind"], Tb["person"], Tb["qdat_wrong"])}
+    L = [r for r in csv.DictReader(open(bench_csv, encoding="utf-8")) if r["clip"] in meta and r["mode"] == "teacher"]
+    C = [r for r in csv.DictReader(open(certified_csv, encoding="utf-8")) if r["clip"] in meta]
+    assert which != "sealed" or not ({meta[r["clip"]][1] for r in L + C} & lib.DEV)
+    kind = np.array([meta[r["clip"]][0] for r in L]); person = np.array([meta[r["clip"]][1] for r in L])
+    wrong = np.array([meta[r["clip"]][2] for r in L])
+    before = np.array([r["before"] or r["status"] for r in L]); after = np.array([r["after"] or r["status"] for r in L])
+    new = (after == "flag") & (before != "flag")
+    res = dict(learner_clips=len(L), certified_readings=len({r["clip"] for r in C}),
+               not_followed=[r["clip"] for r in L + C if r["status"] != "ok"],
+               word_not_found=[r["clip"] for r in L + C if r["status"] == "ok" and r["word_found"] != "1"],
+               read_with_silence_added=int(sum(r["padded"] == "1" for r in L)),
+               by_kind={k: {f"{b} -> {a}": int(((kind == k) & (before == b) & (after == a)).sum())
+                            for b in sorted(set(before[kind == k])) for a in sorted(set(after[(kind == k) & (before == b)]))}
+                        for k in ("short_clear", "held_clear", "hidden")})
+    uns = (kind == "short_clear") & (before == "unsure")
+    res["unsure_to_flag"] = rate_ci(after == "flag", uns, person)
+    res["short_flagged_before"] = rate_ci(before == "flag", kind == "short_clear", person)
+    res["short_flagged_after"] = rate_ci(after == "flag", kind == "short_clear", person)
+    res["both_correct_newly_flagged"] = int((new & (kind == "hidden") & (wrong == 0)).sum())
+    res["hidden_newly_flagged"] = int((new & (kind == "hidden")).sum())
+    res["held_newly_flagged"] = int((new & (kind == "held_clear")).sum())
+    res["certified"] = {m: dict(readings=sum(r["mode"] == m for r in C),
+                                flagged_by_the_rule=sum(r["mode"] == m and r["after"] == "flag" and r["before"] != "flag" for r in C),
+                                flags_of_any_kind_before=sum(int(r["flags_before"] or 0) for r in C if r["mode"] == m),
+                                flags_of_any_kind_after=sum(int(r["flags_after"] or 0) for r in C if r["mode"] == m))
+                        for m in ("teacher", "learner")}
+    res["passes"] = bool(res["certified"]["teacher"]["flagged_by_the_rule"] == 0 and res["certified"]["learner"]["flagged_by_the_rule"] == 0
+                         and res["both_correct_newly_flagged"] == 0 and uns.sum() > 0 and res["unsure_to_flag"]["share"] >= 0.5)
+    print(json.dumps(res, indent=1))
+    Path(out).mkdir(parents=True, exist_ok=True)
+    (Path(out) / f"module_{which}.json").write_text(json.dumps(res, indent=1))
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "explore":
+    if sys.argv[1] == "module":
+        module(*sys.argv[2:7])
+    elif sys.argv[1] == "explore":
         explore(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
     elif sys.argv[1] == "freeze":
         freeze(*sys.argv[2:5])

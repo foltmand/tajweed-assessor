@@ -81,3 +81,55 @@ with zero flags. If neither test passes on the sealed speakers, the reserve stay
 
 Changed only by a test that passes on the sealed speakers and on the reserve reciters. Otherwise
 nothing in `tajweed_assessor/` changes and the result is reported as it is.
+
+## Amendments, made before any sealed speaker was scored
+
+**A1 (16 Dec). QDAT lists some people twice.** Found while reading the clips: 102 groups of
+byte-identical audio (210 of the 1,505 clips), 74 of them under two different speaker ids. Eight
+people appear under two or three ids: s6 = s8, s39 = s46, s65 = s66 = s95, s74 = s140, s78 = s80,
+s91 = s102, s96 = s142, s111 = s117. `scripts/ikhfa/dupes.py` finds them and writes
+`scripts/ikhfa/persons.json` (identical files; a second check, on loudness contours, for the same
+recording stored in another form found no further pair across speakers). Two of those people
+straddle the sealed line: s102 and s142 are sealed, s91 and s96 were drawn for development.
+
+- The sealed list stays as drawn.
+- s91 and s96 are dropped from development (fitting, limits, cross-validation).
+- Speaker ids that share recordings are one person: kept in one fold, drawn together in the bootstrap.
+- Identical audio is used once in any table.
+- A clip that was not annotated carries its person's kind only where all annotated clips of that
+  person agree (s111's annotated take was heard as a held clear noon, s117's as a short one).
+- What had already happened: the annotated clip of s91 had been in the first exploratory
+  cross-validations on development speakers (totals only; it was not among the 60 clips whose
+  spectrograms were looked at). The annotated clip of s96 had not been in any table. Nothing was
+  frozen. Every development number in the report comes from the corrected tables.
+- Seven identical recordings carry opposite QDAT ikhfa labels (correct under s111, wrong under s117).
+
+**A2. Boundaries.** No extra boundary rule: the module's boundaries are used as they are. Against
+the 60 hand marks (module minus mark): nasal start median 0 ms, mean absolute 36 ms; nasal end
+median 0 ms, mean absolute 23 ms; vowel start +10 ms and 22 ms; end of the ta -5 ms and 10 ms.
+
+**A3. T3 is scored through the module's own code.** `scripts/ikhfa/share_rule.py` is applied to the
+module's report (`module_run.py`). It takes the share from the model output the module aligned on;
+for a clip the module read again with silence added at both ends that differs a little from the
+clip's own pass. "Becomes a flag" means: the unsure note about the ikhfa of «أَنتَ» is replaced by a
+flag. The table of shares from the clip's own pass is reported beside it.
+
+**A4. Scope of the rule, if T3 passes:** the word «أَنتَ» in 5:109, teacher mode (the error is a
+lahn khafi), with the limit as frozen. No other word, and no other place of this word, is covered:
+none has been tested.
+
+**A5. The reserve pass rule, made exact:** the module with the rule on, in teacher and in learner
+mode, on 5:109 of the 35 reserve reciters, must raise no flag of any kind. A reading that cannot
+be had, cut or followed is reported and left out.
+
+**A6. Also reported from the sealed speakers, with no pass rule attached:**
+- how many held clear noons, hidden noons and certified readings score above two "note" levels of
+  the T2 score: the levels that 10% and 2.5% of the safe development readings exceed in
+  cross-validation;
+- whether the model's own output (the plain-noon share) tells a held clear noon from a hidden one
+  (AUC);
+- of the QDAT ikhfa errors the module says nothing about, the share that looks like correct
+  readings: twice the share whose T2 score lies below the median score of the sealed readings
+  nobody calls wrong (certified readings and learner clips both annotations call correct), at most
+  1. If a set of clips sounded like correct readings, half of it would fall below that median; if
+  all of it sounded different, none would.
