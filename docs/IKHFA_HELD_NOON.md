@@ -161,11 +161,11 @@ Shares on readings the limit was not set on: certified 0.011 at most (Yasser Ad-
 
 ## 7. What the rule does on all of QDAT (looked at after the test)
 
-All 1,505 clips in teacher mode. 1,500 get a verdict, and the model cannot follow 5. QDAT's own label is the error. Intervals over people. (`scripts/ikhfa/effect.py`, `results/qdat_effect.json`)
+All 1,505 clips in teacher mode. 1,500 get a verdict, and the model cannot follow 5. QDAT's own label is the error. The 5 are all errors by that label and are not in the table: with them the errors number 701, and the flagged shares are 32% and 56% all the same. Intervals over people. (`scripts/ikhfa/effect.py`, `results/qdat_effect.json`)
 
 | | Before | With the rule |
 |---|---|---|
-| Ikhfa errors flagged, all speakers | 221 of 696, 32% (25 to 40) | **393 of 696, 57%** (46 to 67) |
+| Ikhfa errors flagged, all speakers | 221 of 696, 32% (25 to 40) | **393 of 696, 56%** (46 to 67) |
 | Ikhfa errors flagged, sealed speakers only | 80 of 227, 35% (22 to 48) | 148 of 227, 65% (47 to 81) |
 | Errors flagged or "unsure", all speakers | 475 of 696, 68% | 476 of 696, 68% |
 | Clips QDAT calls correct that are flagged | 0 of 804 | **2 of 804** |
