@@ -1,0 +1,7 @@
+{"scope": "all", "t2_system": "M",
+ "systems": {
+  "A": {"spec": "acoustic:abr+ref+anti", "C": 0.1, "fit": "bench", "positives": "held", "negatives": "hidden"},
+  "B": {"spec": "muaalem:4:all|wavlm:12:ref", "C": null, "fit": "bench", "positives": "held", "negatives": "hidden"},
+  "M": {"spec": "muaalem:4:all", "C": null, "fit": "bench", "positives": "held", "negatives": "hidden+certified"}
+ },
+ "within_system": {"spec": "muaalem:16:all", "C": null}}

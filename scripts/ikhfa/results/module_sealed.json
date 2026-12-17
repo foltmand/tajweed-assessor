@@ -1,0 +1,59 @@
+{
+ "learner_clips": 53,
+ "certified_readings": 22,
+ "not_followed": [],
+ "word_not_found": [],
+ "read_with_silence_added": 2,
+ "by_kind": {
+  "short_clear": {
+   "flag -> flag": 8,
+   "unsure -> flag": 8
+  },
+  "held_clear": {
+   "ok -> ok": 11,
+   "unsure -> unsure": 4
+  },
+  "hidden": {
+   "ok -> ok": 22
+  }
+ },
+ "unsure_to_flag": {
+  "n": 8,
+  "of": 8,
+  "share": 1.0,
+  "lo": 1.0,
+  "hi": 1.0
+ },
+ "short_flagged_before": {
+  "n": 8,
+  "of": 16,
+  "share": 0.5,
+  "lo": 0.25,
+  "hi": 0.75
+ },
+ "short_flagged_after": {
+  "n": 16,
+  "of": 16,
+  "share": 1.0,
+  "lo": 1.0,
+  "hi": 1.0
+ },
+ "both_correct_newly_flagged": 0,
+ "hidden_newly_flagged": 0,
+ "held_newly_flagged": 0,
+ "certified": {
+  "teacher": {
+   "readings": 22,
+   "flagged_by_the_rule": 0,
+   "flags_of_any_kind_before": 0,
+   "flags_of_any_kind_after": 0
+  },
+  "learner": {
+   "readings": 22,
+   "flagged_by_the_rule": 0,
+   "flags_of_any_kind_before": 0,
+   "flags_of_any_kind_after": 0
+  }
+ },
+ "passes": true
+}

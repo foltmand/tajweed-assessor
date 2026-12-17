@@ -87,6 +87,16 @@ DEFAULT_LETTERS: Dict[str, bool] = {"teacher": False, "learner": False}
 # shin, «مِن شَرِّ»), and only a limit that removes all QDAT gain (0.1) spared them.  Pass
 # ikhfa_max={"teacher": limit} to experiment; see docs/VALIDATION.md.
 IKHFA_PLAIN_NOON_MAX: Dict[str, float] = {}
+# The same share, used only at the places that have a limit of their own: (surah, ayah, 0-based
+# word) -> limit.  A limit is set from certified readings of that very word and tested on reciters
+# and learners it was not set on.  Teacher mode only (a clear noon in place of an ikhfa is a lahn
+# khafi).  One place today, «أَنتَ» in 5:109.  The limit is the module's margin rule on the logit of
+# the share over 46 certified readings (highest 0.0011).  Tested once on readings it was not set
+# on: 22 more certified readings (highest 0.011), 30 readings of reserve reciters (highest 0.0002)
+# and 21 learner clips that two annotations call correct stay below it, and all 16 short clear
+# noons of unseen learners are above it (lowest 0.44).  See docs/IKHFA_HELD_NOON.md.
+# It does not see a clear noon that is held as long as an ikhfa: the model writes that as ں.
+IKHFA_PLAIN_NOON_AT: Dict[Tuple[int, int, int], float] = {(5, 109, 12): 0.0296}
 
 
 @dataclass
@@ -234,14 +244,18 @@ class PhonemeDetector:
               separately for madd and nasal (ghunnah, ikhfa) counts and for the short and long side
     letters:  per mode, whether letter and vowel substitutions (lahn jali) are reported
     strict:   reproduce the app server: any difference from the single default length is an error
+    ikhfa_at: places where an ikhfa read as a clear noon is flagged by the model's plain-noon share
+              (see IKHFA_PLAIN_NOON_AT); pass {} to switch it off
     """
 
     def __init__(self, tol: Optional[Dict[str, float]] = None, letters: Optional[Dict[str, bool]] = None,
                  strict: bool = False, moshaf: Optional[Dict[str, object]] = None,
-                 ikhfa_max: Optional[Dict[str, float]] = None):
+                 ikhfa_max: Optional[Dict[str, float]] = None,
+                 ikhfa_at: Optional[Dict[Tuple[int, int, int], float]] = None):
         self.tol = {m: dict(v) for m, v in (tol or DEFAULT_TOL).items()}
         self.letters = dict(letters or DEFAULT_LETTERS)
         self.ikhfa_max = dict(IKHFA_PLAIN_NOON_MAX if ikhfa_max is None else ikhfa_max)
+        self.ikhfa_at = dict(IKHFA_PLAIN_NOON_AT if ikhfa_at is None else ikhfa_at)
         self.strict = strict
         self.moshaf_items = tuple(sorted((moshaf or {}).items()))
 

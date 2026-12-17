@@ -1,0 +1,60 @@
+{
+ "spec": "muaalem:4:all",
+ "fit": "bench",
+ "scope": "all",
+ "people": {
+  "held": 29,
+  "hidden": 40
+ },
+ "learning_curve": [
+  {
+   "people_per_side": 5,
+   "auc": 0.9156084656084656
+  },
+  {
+   "people_per_side": 10,
+   "auc": 0.9259259259259259
+  },
+  {
+   "people_per_side": 15,
+   "auc": 0.9291005291005291
+  },
+  {
+   "people_per_side": 20,
+   "auc": 0.9346560846560846
+  },
+  {
+   "people_per_side": "all",
+   "auc": 0.9388888888888889
+  }
+ ],
+ "one_clip": {
+  "auc": 0.9388888888888889,
+  "lo": 0.8789396162653683,
+  "hi": 0.9817752598402245
+ },
+ "annotated_clip_people_with_other_clips": {
+  "n": 70,
+  "auc": 0.9430272108843538
+ },
+ "mean_of_other_clips": {
+  "auc": 0.9302721088435374,
+  "ci": [
+   0.8560955940204563,
+   0.9858964311550519
+  ]
+ },
+ "mean_of_all_clips": {
+  "auc": 0.9481292517006803,
+  "ci": [
+   0.8890593583355189,
+   0.9895661625708885
+  ]
+ },
+ "found_above_every_both_correct_hidden": {
+  "one_clip": 0.5,
+  "mean_of_other_clips": 0.6071428571428571
+ },
+ "share_of_variance_between_people_held_clear": 0.7703673905615618,
+ "share_of_variance_between_people_hidden": 0.8450768646812566
+}

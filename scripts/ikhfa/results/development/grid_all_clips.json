@@ -1,0 +1,228 @@
+[
+{
+"spec": "acoustic",
+"C": 0.1,
+"fit": "bench"
+},
+{
+"spec": "acoustic",
+"C": 0.1,
+"fit": "all"
+},
+{
+"spec": "acoustic:abr+ref",
+"C": 0.1,
+"fit": "bench"
+},
+{
+"spec": "acoustic:abr+ref",
+"C": 0.1,
+"fit": "all"
+},
+{
+"spec": "acoustic:abr+ref+anti",
+"C": 0.1,
+"fit": "bench"
+},
+{
+"spec": "acoustic:abr+ref+anti",
+"C": 0.1,
+"fit": "all"
+},
+{
+"spec": "acoustic:abr+ref+anti+form",
+"C": 0.1,
+"fit": "bench"
+},
+{
+"spec": "acoustic:abr+ref+anti+form",
+"C": 0.1,
+"fit": "all"
+},
+{
+"spec": "acoustic:abr+ref+dur",
+"C": 0.1,
+"fit": "bench"
+},
+{
+"spec": "acoustic:abr+ref+dur",
+"C": 0.1,
+"fit": "all"
+},
+{
+"spec": "acoustic:abr+ref+anti+nas+stab",
+"C": 0.1,
+"fit": "bench"
+},
+{
+"spec": "acoustic:abr+ref+anti+nas+stab",
+"C": 0.1,
+"fit": "all"
+},
+{
+"spec": "muaalem:4:nasal",
+"fit": "all"
+},
+{
+"spec": "muaalem:4:all",
+"fit": "all"
+},
+{
+"spec": "muaalem:6:nasal",
+"fit": "all"
+},
+{
+"spec": "muaalem:6:all",
+"fit": "all"
+},
+{
+"spec": "muaalem:8:nasal",
+"fit": "all"
+},
+{
+"spec": "muaalem:8:all",
+"fit": "all"
+},
+{
+"spec": "muaalem:16:nasal",
+"fit": "all"
+},
+{
+"spec": "muaalem:16:all",
+"fit": "all"
+},
+{
+"spec": "muaalem:4:ref",
+"fit": "all"
+},
+{
+"spec": "muaalem:16:ref",
+"fit": "all"
+},
+{
+"spec": "wavlm:12:ref",
+"fit": "all"
+},
+{
+"spec": "wavlm:12:all",
+"fit": "all"
+},
+{
+"spec": "wavlm:20:ref",
+"fit": "all"
+},
+{
+"spec": "muaalem_top:0:all",
+"fit": "all"
+},
+{
+"spec": "muaalem:4:all",
+"C": 0.0003,
+"fit": "all"
+},
+{
+"spec": "muaalem:4:all",
+"C": 0.003,
+"fit": "all"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref",
+"fit": "bench",
+"negatives": "hidden"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref",
+"fit": "bench",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref",
+"fit": "all",
+"negatives": "hidden"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref",
+"fit": "all",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all|muaalem:16:all",
+"fit": "bench",
+"negatives": "hidden"
+},
+{
+"spec": "muaalem:4:all|muaalem:16:all",
+"fit": "bench",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all|muaalem:16:all",
+"fit": "all",
+"negatives": "hidden"
+},
+{
+"spec": "muaalem:4:all|muaalem:16:all",
+"fit": "all",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all|muaalem:8:all|muaalem:16:all",
+"fit": "bench",
+"negatives": "hidden"
+},
+{
+"spec": "muaalem:4:all|muaalem:8:all|muaalem:16:all",
+"fit": "bench",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all|muaalem:8:all|muaalem:16:all",
+"fit": "all",
+"negatives": "hidden"
+},
+{
+"spec": "muaalem:4:all|muaalem:8:all|muaalem:16:all",
+"fit": "all",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref|wavlm:20:ref",
+"fit": "bench",
+"negatives": "hidden"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref|wavlm:20:ref",
+"fit": "bench",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref|wavlm:20:ref",
+"fit": "all",
+"negatives": "hidden"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref|wavlm:20:ref",
+"fit": "all",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all",
+"fit": "all",
+"positives": "held+short"
+},
+{
+"spec": "muaalem:4:all",
+"fit": "bench",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref",
+"fit": "all",
+"positives": "held+short"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref",
+"fit": "bench",
+"negatives": "hidden+certified"
+}
+]

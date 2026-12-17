@@ -1,0 +1,222 @@
+{
+ "clips": 4227,
+ "errors": 1907,
+ "correct": 2320,
+ "recount": {
+  "teacher": {
+   "flags": 135,
+   "flags_on_errors": 133,
+   "flags_on_correct": 2,
+   "found_with_unsure": 1335,
+   "noted_on_correct": 69,
+   "not_followed": 113
+  },
+  "learner": {
+   "flags": 45,
+   "flags_on_errors": 45,
+   "flags_on_correct": 0,
+   "found_with_unsure": 925,
+   "noted_on_correct": 33,
+   "not_followed": 113
+  },
+  "auc_length": 0.9468,
+  "auc_clips": 3952
+ },
+ "table": {
+  "label 0": {
+   "unsure": 1202,
+   "flag": 133,
+   "not followed": 103,
+   "nothing, measured": 381,
+   "nothing, not measured": 88
+  },
+  "label 1": {
+   "nothing, measured": 2167,
+   "not followed": 10,
+   "unsure": 67,
+   "nothing, not measured": 74,
+   "flag": 2
+  }
+ },
+ "nasal_seconds": {
+  "errors": {
+   "n": 1716,
+   "median": 0.33,
+   "q1": 0.282,
+   "q3": 0.43
+  },
+  "correct": {
+   "n": 2236,
+   "median": 0.76,
+   "q1": 0.645,
+   "q3": 0.92
+  },
+  "errors_judged_fine": {
+   "n": 381,
+   "median": 0.53,
+   "q1": 0.47,
+   "q3": 0.605
+  },
+  "errors, train": {
+   "n": 1429,
+   "median": 0.32,
+   "q1": 0.279,
+   "q3": 0.405
+  },
+  "errors, test": {
+   "n": 287,
+   "median": 0.415,
+   "q1": 0.325,
+   "q3": 0.535
+  }
+ },
+ "found_among_measured_errors": [
+  1335,
+  1716
+ ],
+ "readers_with_errors": {
+  "n": 121,
+  "median_share_found": 0.706,
+  "under_half_found": 37
+ },
+ "not_measured": {
+  "clips": 162,
+  "errors": 88,
+  "last_word_reported_missing": 162,
+  "by_ayah": {
+   "114:4": 15,
+   "114:5": 137,
+   "35:20": 10
+  },
+  "stop_in_mid_sound": 128,
+  "tail_db_median": -3.3,
+  "measured_clips": 3952,
+  "measured_stop_in_mid_sound": 1028,
+  "measured_tail_db_median": -21.8
+ },
+ "flags_on_correct": {
+  "clips": 2,
+  "readers": 1,
+  "ayat": [
+   "114:6"
+  ],
+  "ages": [
+   "11"
+  ],
+  "gender_codes": [
+   "0"
+  ],
+  "nasals": [
+   [
+    [
+     "ٱلْجِنَّةِ",
+     0.55
+    ],
+    [
+     "وَٱلنَّاسِ",
+     0.23
+    ]
+   ],
+   [
+    [
+     "ٱلْجِنَّةِ",
+     0.64
+    ],
+    [
+     "وَٱلنَّاسِ",
+     0.22
+    ]
+   ]
+  ],
+  "flagged_word": [
+   "وَٱلنَّاسِ"
+  ],
+  "reader": {
+   "clips": 50,
+   "errors": 44,
+   "correct_by_tier": {
+    "flag": 2,
+    "unsure": 4
+   },
+   "correct_by_ayah": {
+    "114:6": 6
+   }
+  }
+ },
+ "curve": [
+  {
+   "correct_noted_at_most": 0.0,
+   "z_below": -4.05,
+   "errors_found": 29,
+   "correct_noted": 0,
+   "share_found": 0.015,
+   "share_of_noted_that_are_errors": 1.0
+  },
+  {
+   "correct_noted_at_most": 0.005,
+   "z_below": -3.08,
+   "errors_found": 602,
+   "correct_noted": 11,
+   "share_found": 0.316,
+   "share_of_noted_that_are_errors": 0.982
+  },
+  {
+   "correct_noted_at_most": 0.01,
+   "z_below": -2.32,
+   "errors_found": 1115,
+   "correct_noted": 23,
+   "share_found": 0.585,
+   "share_of_noted_that_are_errors": 0.98
+  },
+  {
+   "correct_noted_at_most": 0.02,
+   "z_below": -1.93,
+   "errors_found": 1274,
+   "correct_noted": 45,
+   "share_found": 0.668,
+   "share_of_noted_that_are_errors": 0.966
+  },
+  {
+   "correct_noted_at_most": 0.03,
+   "z_below": -1.73,
+   "errors_found": 1352,
+   "correct_noted": 68,
+   "share_found": 0.709,
+   "share_of_noted_that_are_errors": 0.952
+  },
+  {
+   "correct_noted_at_most": 0.05,
+   "z_below": -1.51,
+   "errors_found": 1420,
+   "correct_noted": 114,
+   "share_found": 0.745,
+   "share_of_noted_that_are_errors": 0.926
+  },
+  {
+   "correct_noted_at_most": 0.1,
+   "z_below": -1.21,
+   "errors_found": 1527,
+   "correct_noted": 230,
+   "share_found": 0.801,
+   "share_of_noted_that_are_errors": 0.869
+  },
+  {
+   "correct_noted_at_most": 0.2,
+   "z_below": -0.88,
+   "errors_found": 1598,
+   "correct_noted": 461,
+   "share_found": 0.838,
+   "share_of_noted_that_are_errors": 0.776
+  }
+ ],
+ "readers": {
+  "n": 169,
+  "with_both_gender_codes": 3,
+  "with_two_age_groups": 6,
+  "clips_with_another_gender_code": 1
+ },
+ "not_followed": {
+  "clips": 113,
+  "errors": 103
+ }
+}

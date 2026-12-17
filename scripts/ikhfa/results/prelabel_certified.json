@@ -1,0 +1,115 @@
+{
+ "gates": {
+  "certified_clear_max": 0.01,
+  "certified_hidden_min": 0.6666666666666666,
+  "written_clear_called_hidden_max": 0.05
+ },
+ "t_hidden": 0.11205053697340003,
+ "hafs": {
+  "readers": 8,
+  "recordings": 479,
+  "places": 534,
+  "share_clear": 0,
+  "share_above_limit": 1,
+  "highest_share": 0.0828710593333141,
+  "pre_labels": {
+   "hidden": 488,
+   "uncertain": 46
+  },
+  "n": {
+   "n": 534,
+   "min": -1.9673943786327897,
+   "q25": -1.1554652770962772,
+   "median": -0.6662166530120677,
+   "q75": -0.23830864935194762,
+   "max": 0.7278550195909248
+  },
+  "per_reader": {
+   "Abdullah_Basfar_192kbps": {
+    "places": 67,
+    "hidden": 61,
+    "clear": 0
+   },
+   "Abdullah_Matroud_128kbps": {
+    "places": 67,
+    "hidden": 60,
+    "clear": 0
+   },
+   "Ayman_Sowaid_64kbps": {
+    "places": 67,
+    "hidden": 53,
+    "clear": 0
+   },
+   "Muhammad_Ayyoub_128kbps": {
+    "places": 67,
+    "hidden": 67,
+    "clear": 0
+   },
+   "Muhsin_Al_Qasim_192kbps": {
+    "places": 67,
+    "hidden": 66,
+    "clear": 0
+   },
+   "Parhizgar_48kbps": {
+    "places": 65,
+    "hidden": 65,
+    "clear": 0
+   },
+   "Sahl_Yassin_128kbps": {
+    "places": 67,
+    "hidden": 49,
+    "clear": 0
+   },
+   "khalefa_al_tunaiji_64kbps": {
+    "places": 67,
+    "hidden": 67,
+    "clear": 0
+   }
+  },
+  "gate_clear_holds": true,
+  "gate_hidden_holds": true
+ },
+ "warsh": {
+  "readers": 3,
+  "recordings": 157,
+  "places": 176,
+  "share_clear": 0,
+  "share_above_limit": 0,
+  "highest_share": 0.002492161723396171,
+  "pre_labels": {
+   "hidden": 157,
+   "uncertain": 19
+  },
+  "n": {
+   "n": 176,
+   "min": -1.7334906672337087,
+   "q25": -1.0568598290783209,
+   "median": -0.7430750845857651,
+   "q75": -0.41950268375575517,
+   "max": 1.1704880513037723
+  },
+  "per_reader": {
+   "warsh_Abdul_Basit_128kbps": {
+    "places": 42,
+    "hidden": 25,
+    "clear": 0
+   },
+   "warsh_ibrahim_aldosary_128kbps": {
+    "places": 67,
+    "hidden": 65,
+    "clear": 0
+   },
+   "warsh_yassin_al_jazaery_64kbps": {
+    "places": 67,
+    "hidden": 67,
+    "clear": 0
+   }
+  },
+  "gate_clear_holds": true,
+  "gate_hidden_holds": true
+ },
+ "other_letters_after_the_noon": {
+  "places": 593,
+  "share_clear": 4
+ }
+}

@@ -1,0 +1,200 @@
+[
+{
+"spec": "acoustic",
+"C": 0.1
+},
+{
+"spec": "acoustic:abr+ref+anti",
+"C": 0.1
+},
+{
+"spec": "acoustic:abr+ref",
+"C": 0.1
+},
+{
+"spec": "acoustic:abr",
+"C": 0.1
+},
+{
+"spec": "acoustic:ref",
+"C": 0.1
+},
+{
+"spec": "muaalem:2:nasal"
+},
+{
+"spec": "muaalem:2:ref"
+},
+{
+"spec": "muaalem:2:all"
+},
+{
+"spec": "muaalem:4:nasal"
+},
+{
+"spec": "muaalem:4:ref"
+},
+{
+"spec": "muaalem:4:all"
+},
+{
+"spec": "muaalem:6:nasal"
+},
+{
+"spec": "muaalem:6:ref"
+},
+{
+"spec": "muaalem:6:all"
+},
+{
+"spec": "muaalem:8:nasal"
+},
+{
+"spec": "muaalem:8:ref"
+},
+{
+"spec": "muaalem:8:all"
+},
+{
+"spec": "muaalem:10:nasal"
+},
+{
+"spec": "muaalem:10:ref"
+},
+{
+"spec": "muaalem:10:all"
+},
+{
+"spec": "muaalem:12:nasal"
+},
+{
+"spec": "muaalem:12:ref"
+},
+{
+"spec": "muaalem:12:all"
+},
+{
+"spec": "muaalem:16:nasal"
+},
+{
+"spec": "muaalem:16:ref"
+},
+{
+"spec": "muaalem:16:all"
+},
+{
+"spec": "muaalem:20:nasal"
+},
+{
+"spec": "muaalem:20:ref"
+},
+{
+"spec": "muaalem:20:all"
+},
+{
+"spec": "muaalem:24:nasal"
+},
+{
+"spec": "muaalem:24:ref"
+},
+{
+"spec": "muaalem:24:all"
+},
+{
+"spec": "muaalem_top:0:all"
+},
+{
+"spec": "wavlm:4:nasal"
+},
+{
+"spec": "wavlm:4:ref"
+},
+{
+"spec": "wavlm:4:all"
+},
+{
+"spec": "wavlm:8:nasal"
+},
+{
+"spec": "wavlm:8:ref"
+},
+{
+"spec": "wavlm:8:all"
+},
+{
+"spec": "wavlm:12:nasal"
+},
+{
+"spec": "wavlm:12:ref"
+},
+{
+"spec": "wavlm:12:all"
+},
+{
+"spec": "wavlm:16:nasal"
+},
+{
+"spec": "wavlm:16:ref"
+},
+{
+"spec": "wavlm:16:all"
+},
+{
+"spec": "wavlm:20:nasal"
+},
+{
+"spec": "wavlm:20:ref"
+},
+{
+"spec": "wavlm:20:all"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all|muaalem:16:all"
+},
+{
+"spec": "muaalem:4:all|muaalem:16:all",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:all"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:all",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all|muaalem:16:all|wavlm:12:ref|wavlm:20:ref"
+},
+{
+"spec": "muaalem:4:all|muaalem:16:all|wavlm:12:ref|wavlm:20:ref",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref|acoustic:abr+ref+anti"
+},
+{
+"spec": "muaalem:4:all|wavlm:12:ref|acoustic:abr+ref+anti",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:6:all|wavlm:12:ref"
+},
+{
+"spec": "muaalem:6:all|wavlm:12:ref",
+"negatives": "hidden+certified"
+},
+{
+"spec": "muaalem:4:nasal|wavlm:12:ref"
+},
+{
+"spec": "muaalem:4:nasal|wavlm:12:ref",
+"negatives": "hidden+certified"
+}
+]

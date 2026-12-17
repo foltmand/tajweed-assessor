@@ -1,0 +1,487 @@
+{
+ "note": "written after the tests; descriptive only.  QDAT's own ikhfa label is the error.",
+ "clips_run": 1505,
+ "clips_with_a_verdict": 1500,
+ "not_followed": [
+  "140ba812",
+  "68a9b9e1",
+  "94a34e95",
+  "d436ef91",
+  "d7c4f020"
+ ],
+ "word_not_found": [],
+ "package_gives_the_same_report": {
+  "n": 1500,
+  "of": 1500
+ },
+ "all_clips": {
+  "everyone": {
+   "clips": 1500,
+   "people": 152,
+   "errors_flagged_before": {
+    "n": 221,
+    "of": 696,
+    "share": 0.3175287356321839,
+    "lo": 0.24537650997899157,
+    "hi": 0.3952104130361414
+   },
+   "errors_flagged_after": {
+    "n": 393,
+    "of": 696,
+    "share": 0.5646551724137931,
+    "lo": 0.46336196075535785,
+    "hi": 0.6741215081329561
+   },
+   "errors_flagged_or_unsure_before": {
+    "n": 475,
+    "of": 696,
+    "share": 0.6824712643678161,
+    "lo": 0.5828682450040339,
+    "hi": 0.7785249468234928
+   },
+   "errors_flagged_or_unsure_after": {
+    "n": 476,
+    "of": 696,
+    "share": 0.6839080459770115,
+    "lo": 0.583657261064819,
+    "hi": 0.7812102807049511
+   },
+   "correct_flagged_before": {
+    "n": 0,
+    "of": 804,
+    "share": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "correct_flagged_after": {
+    "n": 2,
+    "of": 804,
+    "share": 0.0024875621890547263,
+    "lo": 0.0,
+    "hi": 0.00632951551757373
+   },
+   "correct_flagged_or_unsure_before": {
+    "n": 24,
+    "of": 804,
+    "share": 0.029850746268656716,
+    "lo": 0.01049834367034396,
+    "hi": 0.053169712700896
+   },
+   "correct_flagged_or_unsure_after": {
+    "n": 24,
+    "of": 804,
+    "share": 0.029850746268656716,
+    "lo": 0.01049834367034396,
+    "hi": 0.053169712700896
+   }
+  },
+  "sealed_speakers": {
+   "clips": 493,
+   "people": 52,
+   "errors_flagged_before": {
+    "n": 80,
+    "of": 227,
+    "share": 0.3524229074889868,
+    "lo": 0.21863715928982247,
+    "hi": 0.48151008151008134
+   },
+   "errors_flagged_after": {
+    "n": 148,
+    "of": 227,
+    "share": 0.6519823788546255,
+    "lo": 0.46797669461008845,
+    "hi": 0.8073816263872458
+   },
+   "errors_flagged_or_unsure_before": {
+    "n": 164,
+    "of": 227,
+    "share": 0.7224669603524229,
+    "lo": 0.5522974048309675,
+    "hi": 0.8659327291918749
+   },
+   "errors_flagged_or_unsure_after": {
+    "n": 164,
+    "of": 227,
+    "share": 0.7224669603524229,
+    "lo": 0.5522974048309675,
+    "hi": 0.8659327291918749
+   },
+   "correct_flagged_before": {
+    "n": 0,
+    "of": 266,
+    "share": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "correct_flagged_after": {
+    "n": 1,
+    "of": 266,
+    "share": 0.0037593984962406013,
+    "lo": 0.0,
+    "hi": 0.012552301255230125
+   },
+   "correct_flagged_or_unsure_before": {
+    "n": 15,
+    "of": 266,
+    "share": 0.05639097744360902,
+    "lo": 0.009258192524321557,
+    "hi": 0.11843409459772772
+   },
+   "correct_flagged_or_unsure_after": {
+    "n": 15,
+    "of": 266,
+    "share": 0.05639097744360902,
+    "lo": 0.009258192524321557,
+    "hi": 0.11843409459772772
+   }
+  },
+  "other_speakers": {
+   "clips": 1007,
+   "people": 103,
+   "errors_flagged_before": {
+    "n": 141,
+    "of": 469,
+    "share": 0.3006396588486141,
+    "lo": 0.21408637205183934,
+    "hi": 0.3954549710554383
+   },
+   "errors_flagged_after": {
+    "n": 245,
+    "of": 469,
+    "share": 0.5223880597014925,
+    "lo": 0.3962044756472137,
+    "hi": 0.6535968933027757
+   },
+   "errors_flagged_or_unsure_before": {
+    "n": 311,
+    "of": 469,
+    "share": 0.6631130063965884,
+    "lo": 0.5408795143212951,
+    "hi": 0.7768415068708902
+   },
+   "errors_flagged_or_unsure_after": {
+    "n": 312,
+    "of": 469,
+    "share": 0.6652452025586354,
+    "lo": 0.5429404843224973,
+    "hi": 0.7785346516116023
+   },
+   "correct_flagged_before": {
+    "n": 0,
+    "of": 538,
+    "share": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "correct_flagged_after": {
+    "n": 1,
+    "of": 538,
+    "share": 0.0018587360594795538,
+    "lo": 0.0,
+    "hi": 0.0062250409307079875
+   },
+   "correct_flagged_or_unsure_before": {
+    "n": 9,
+    "of": 538,
+    "share": 0.016728624535315983,
+    "lo": 0.0037869904485758146,
+    "hi": 0.03564909972009856
+   },
+   "correct_flagged_or_unsure_after": {
+    "n": 9,
+    "of": 538,
+    "share": 0.016728624535315983,
+    "lo": 0.0037869904485758146,
+    "hi": 0.03564909972009856
+   }
+  }
+ },
+ "different_recordings_only": {
+  "everyone": {
+   "clips": 1392,
+   "people": 152,
+   "errors_flagged_before": {
+    "n": 216,
+    "of": 652,
+    "share": 0.3312883435582822,
+    "lo": 0.2553191489361702,
+    "hi": 0.40802046654074264
+   },
+   "errors_flagged_after": {
+    "n": 378,
+    "of": 652,
+    "share": 0.5797546012269938,
+    "lo": 0.47601238019169334,
+    "hi": 0.6869182700802781
+   },
+   "errors_flagged_or_unsure_before": {
+    "n": 452,
+    "of": 652,
+    "share": 0.6932515337423313,
+    "lo": 0.5918641715622822,
+    "hi": 0.7878981302385556
+   },
+   "errors_flagged_or_unsure_after": {
+    "n": 453,
+    "of": 652,
+    "share": 0.6947852760736196,
+    "lo": 0.5935540358971759,
+    "hi": 0.7892330447330447
+   },
+   "correct_flagged_before": {
+    "n": 0,
+    "of": 740,
+    "share": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "correct_flagged_after": {
+    "n": 2,
+    "of": 740,
+    "share": 0.002702702702702703,
+    "lo": 0.0,
+    "hi": 0.00693529501407217
+   },
+   "correct_flagged_or_unsure_before": {
+    "n": 23,
+    "of": 740,
+    "share": 0.031081081081081083,
+    "lo": 0.009962153642590286,
+    "hi": 0.05622124291780369
+   },
+   "correct_flagged_or_unsure_after": {
+    "n": 23,
+    "of": 740,
+    "share": 0.031081081081081083,
+    "lo": 0.009962153642590286,
+    "hi": 0.05622124291780369
+   }
+  },
+  "sealed_speakers": {
+   "clips": 475,
+   "people": 52,
+   "errors_flagged_before": {
+    "n": 80,
+    "of": 218,
+    "share": 0.3669724770642202,
+    "lo": 0.2362111870450156,
+    "hi": 0.49501906779661003
+   },
+   "errors_flagged_after": {
+    "n": 147,
+    "of": 218,
+    "share": 0.6743119266055045,
+    "lo": 0.4881763044200731,
+    "hi": 0.8260968830653166
+   },
+   "errors_flagged_or_unsure_before": {
+    "n": 162,
+    "of": 218,
+    "share": 0.7431192660550459,
+    "lo": 0.5747126436781609,
+    "hi": 0.8796325597749648
+   },
+   "errors_flagged_or_unsure_after": {
+    "n": 162,
+    "of": 218,
+    "share": 0.7431192660550459,
+    "lo": 0.5747126436781609,
+    "hi": 0.8796325597749648
+   },
+   "correct_flagged_before": {
+    "n": 0,
+    "of": 257,
+    "share": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "correct_flagged_after": {
+    "n": 1,
+    "of": 257,
+    "share": 0.0038910505836575876,
+    "lo": 0.0,
+    "hi": 0.013115832614322686
+   },
+   "correct_flagged_or_unsure_before": {
+    "n": 15,
+    "of": 257,
+    "share": 0.058365758754863814,
+    "lo": 0.009402923856678288,
+    "hi": 0.12264238619625446
+   },
+   "correct_flagged_or_unsure_after": {
+    "n": 15,
+    "of": 257,
+    "share": 0.058365758754863814,
+    "lo": 0.009402923856678288,
+    "hi": 0.12264238619625446
+   }
+  },
+  "other_speakers": {
+   "clips": 917,
+   "people": 102,
+   "errors_flagged_before": {
+    "n": 136,
+    "of": 434,
+    "share": 0.31336405529953915,
+    "lo": 0.22359509001108324,
+    "hi": 0.4091955203660107
+   },
+   "errors_flagged_after": {
+    "n": 231,
+    "of": 434,
+    "share": 0.532258064516129,
+    "lo": 0.40222775743214134,
+    "hi": 0.661232339089482
+   },
+   "errors_flagged_or_unsure_before": {
+    "n": 290,
+    "of": 434,
+    "share": 0.6682027649769585,
+    "lo": 0.5432650862068965,
+    "hi": 0.7848845329349097
+   },
+   "errors_flagged_or_unsure_after": {
+    "n": 291,
+    "of": 434,
+    "share": 0.6705069124423964,
+    "lo": 0.5460575572601556,
+    "hi": 0.7860705185851318
+   },
+   "correct_flagged_before": {
+    "n": 0,
+    "of": 483,
+    "share": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "correct_flagged_after": {
+    "n": 1,
+    "of": 483,
+    "share": 0.002070393374741201,
+    "lo": 0.0,
+    "hi": 0.006865185150235515
+   },
+   "correct_flagged_or_unsure_before": {
+    "n": 8,
+    "of": 483,
+    "share": 0.016563146997929608,
+    "lo": 0.0023576678367705135,
+    "hi": 0.03711100865473977
+   },
+   "correct_flagged_or_unsure_after": {
+    "n": 8,
+    "of": 483,
+    "share": 0.016563146997929608,
+    "lo": 0.0023576678367705135,
+    "hi": 0.03711100865473977
+   }
+  }
+ },
+ "moved": {
+  "flag -> flag": 221,
+  "ok -> flag": 1,
+  "ok -> ok": 1000,
+  "unsure -> flag": 173,
+  "unsure -> unsure": 105
+ },
+ "newly_flagged": {
+  "clips": 174,
+  "qdat_errors": 172,
+  "qdat_correct": 2,
+  "from_tier": {
+   "unsure": 173,
+   "ok": 1
+  },
+  "by_kind_of_speaker": {
+   "held_clear": 7,
+   "hidden": 3,
+   "not annotated": 0,
+   "short_clear": 164
+  },
+  "lowest_share": 0.0317706
+ },
+ "errors_after_the_rule_by_kind_of_speaker": {
+  "held_clear": {
+   "errors": 225,
+   "flag": 19,
+   "unsure": 55,
+   "ok": 151
+  },
+  "hidden": {
+   "errors": 43,
+   "flag": 1,
+   "unsure": 3,
+   "ok": 39
+  },
+  "not annotated": {
+   "errors": 0,
+   "flag": 0,
+   "unsure": 0,
+   "ok": 0
+  },
+  "short_clear": {
+   "errors": 428,
+   "flag": 373,
+   "unsure": 25,
+   "ok": 30
+  }
+ },
+ "correct_clips_newly_flagged": [
+  {
+   "clip": "9eac4ab2",
+   "qdat_id": "s100_10",
+   "kind_of_speaker": "hidden",
+   "sealed_speaker": true,
+   "before": "unsure",
+   "share": 0.960929
+  },
+  {
+   "clip": "88f86de6",
+   "qdat_id": "s132_9",
+   "kind_of_speaker": "hidden",
+   "sealed_speaker": false,
+   "before": "unsure",
+   "share": 0.820732
+  }
+ ],
+ "highest_share_not_flagged": 0.0115199,
+ "flags_on_the_labelled_rules_with_the_rule_on": {
+  "madd_munfasil": {
+   "errors": 650,
+   "errors_flagged": 289,
+   "correct": 850,
+   "correct_flagged": 0
+  },
+  "ghunnah_mushaddadah": {
+   "errors": 284,
+   "errors_flagged": 34,
+   "correct": 1215,
+   "correct_flagged": 0
+  },
+  "noon_ikhfa": {
+   "errors": 696,
+   "errors_flagged": 393,
+   "correct": 804,
+   "correct_flagged": 2
+  }
+ },
+ "certified": {
+  "teacher": {
+   "readings": 98,
+   "word_found": 98,
+   "flags_of_any_kind_before": 0,
+   "flags_of_any_kind_after": 0,
+   "package_gives_the_same_report": 98,
+   "highest_share": 0.0106207
+  },
+  "learner": {
+   "readings": 98,
+   "word_found": 98,
+   "flags_of_any_kind_before": 0,
+   "flags_of_any_kind_after": 0,
+   "package_gives_the_same_report": 98,
+   "highest_share": 0.0106207
+  }
+ }
+}
