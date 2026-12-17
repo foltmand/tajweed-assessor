@@ -11,6 +11,13 @@ riwayah" against what riwayah.py made of the heard script.  Between two teachers
 the kind, on error or not, and on the verdict.  Intervals are 95% bootstrap intervals over readers,
 because a reader's clips are alike; clips with no reader id count as one reader.  Repeats are used
 for the repeat agreement only.
+
+When the key holds the model's pre-labels (kit2.py --prelabels), the lines of
+docs/PRELABEL_PROTOCOL.md follow: for each pre-label, how often each teacher heard what the model
+said, on the first set and on the places of the second page that were kept as a check; whether the
+pre-label stands (each teacher matches it on at least 95% of the places both judged, and the two
+teachers agree with each other on at least 95% of them); what the teachers heard at the uncertain
+places; and the model's own call scored like a third annotator next to the kappa between the teachers.
 """
 import collections, csv, sys
 import numpy as np
@@ -41,6 +48,75 @@ def kap(name, tasks, a, b, labels, readers):
     print(f"  {name}: kappa {cohen_kappa(x, y, labels):.2f} (95% interval {lo:.2f} to {hi:.2f}), agree on {int((x == y).sum())} of {len(keep)}")
 
 
+STANDS_AT = 0.95                         # docs/PRELABEL_PROTOCOL.md, section 6
+HEARD = {"clear": "clear", "hidden": "hidden"}
+
+
+def rate(name, hits, readers_of):
+    """Share of True in hits with an interval over readers."""
+    hits = np.array(hits, bool)
+    if not len(hits):
+        print(f"    {name}: no places"); return None
+    lo, hi = boot_ci(lambda idx: hits[idx].mean(), readers_of) if len(set(readers_of)) > 1 else (float("nan"), float("nan"))
+    print(f"    {name}: {int(hits.sum())} of {len(hits)}, {hits.mean():.0%} (95% interval {lo:.0%} to {hi:.0%}), {len(set(readers_of))} readers")
+    return float(hits.mean())
+
+
+def prelabels(key, first, readers, teachers):
+    get = lambda lab, t, col: (lab.get(t) or {}).get(col, "")
+    heard = lambda lab, t: CLEAR.get(get(lab, t, "kind"), "")
+    print("\nPRE-LABELS (the model's, never shown to the teachers)")
+    held_back = [t for t in first if key[t].get("teachers_page") == "more-rest"]
+    print(f"  places held back from the teachers: {len(held_back)} of {len(first)}:", dict(collections.Counter(key[t]["pre_label"] for t in held_back)))
+    for name, lab in teachers.items():
+        print(f"\n  {name}:")
+        for pl in ("clear", "hidden"):
+            ts = [t for t in first if key[t]["pre_label"] == pl and heard(lab, t)]
+            print(f"   pre-label {pl}: the teacher heard a {HEARD[pl]} noon at")
+            rate("all judged places", [heard(lab, t) == HEARD[pl] for t in ts], [readers[t] for t in ts])
+            for pg, label in (("first", "first set"), ("more", "second page, kept as a check"), ("more-rest", "page held back, if it was sent")):
+                sub = [t for t in ts if key[t].get("teachers_page") == pg]
+                if sub:
+                    rate(label, [heard(lab, t) == HEARD[pl] for t in sub], [readers[t] for t in sub])
+            for call in sorted({key[t]["reader_riwayah_call"] for t in ts}):
+                sub = [t for t in ts if key[t]["reader_riwayah_call"] == call]
+                rate(f"readers called '{call or 'no call'}'", [heard(lab, t) == HEARD[pl] for t in sub], [readers[t] for t in sub])
+            other = collections.Counter(get(lab, t, "kind") for t in first if key[t]["pre_label"] == pl and get(lab, t, "kind") and not heard(lab, t))
+            if other:
+                print("    left out of these counts (the teacher's answer):", dict(other))
+        unc = collections.Counter(get(lab, t, "kind") for t in first if key[t]["pre_label"] == "uncertain" and get(lab, t, "kind"))
+        print("   at the uncertain places the teacher heard:", dict(unc))
+        model = lambda t: key[t].get("model_kind", "")
+        ts = [t for t in first if get(lab, t, "kind")]
+        kap("the model's call against this teacher, kind", ts, [model(t) for t in ts], [get(lab, t, "kind") for t in ts], KINDS[:3], readers)
+        kap("the model's call against this teacher, clear noon or hidden", ts, [CLEAR.get(model(t), "") for t in ts], [heard(lab, t) for t in ts], ["hidden", "clear"], readers)
+    if len(teachers) >= 2:
+        (na, la), (nb, lb) = list(teachers.items())[:2]
+        print(f"\n  does a pre-label stand? (places both teachers judged; line: {STANDS_AT:.0%} with each teacher and between them)")
+        for pl in ("clear", "hidden"):
+            ts = [t for t in first if key[t]["pre_label"] == pl and heard(la, t) and heard(lb, t)]
+            if not ts:
+                print(f"   pre-label {pl}: no place judged by both"); continue
+            print(f"   pre-label {pl}:")
+            g = [readers[t] for t in ts]
+            ma = rate(f"{na} matches", [heard(la, t) == HEARD[pl] for t in ts], g)
+            mb = rate(f"{nb} matches", [heard(lb, t) == HEARD[pl] for t in ts], g)
+            ab = rate("the two teachers agree", [heard(la, t) == heard(lb, t) for t in ts], g)
+            stands = min(ma, mb) >= STANDS_AT and ab >= STANDS_AT
+            print(f"    -> the pre-label {pl} {'STANDS' if stands else 'DOES NOT STAND'}"
+                  + ("" if stands else ": its places on the page held back go to the teachers"))
+        both = [t for t in first if get(la, t, "kind") and get(lb, t, "kind")]
+        print("\n  the model as a second teacher (places both teachers judged):")
+        for label, f, labels in (("kind", lambda lab, t: get(lab, t, "kind"), KINDS[:3]), ("clear noon or hidden", heard, ["hidden", "clear"])):
+            fm = (lambda t: key[t].get("model_kind", "")) if label == "kind" else (lambda t: CLEAR.get(key[t].get("model_kind", ""), ""))
+            keep = [t for t in both if f(la, t) in labels and f(lb, t) in labels and fm(t) in labels]
+            if len(keep) < 2:
+                print(f"   {label}: too few places"); continue
+            kap(f"{label}: the two teachers", keep, [f(la, t) for t in keep], [f(lb, t) for t in keep], labels, readers)
+            kap(f"{label}: the model and {na}", keep, [fm(t) for t in keep], [f(la, t) for t in keep], labels, readers)
+            kap(f"{label}: the model and {nb}", keep, [fm(t) for t in keep], [f(lb, t) for t in keep], labels, readers)
+
+
 def main(key_csv, *specs):
     key = {r["task_id"]: r for r in csv.DictReader(open(key_csv, encoding="utf-8"))}
     readers = {t: k["speaker"] for t, k in key.items()}
@@ -54,8 +130,9 @@ def main(key_csv, *specs):
         print("  verdict:", dict(collections.Counter(get(t, "verdict") for t in done)))
         for page in ("first", "more"):
             n, of = sum(key[t]["page"] == page for t in done), sum(key[t]["page"] == page for t in first)
+            sent = sum(key[t]["page"] == page and key[t].get("teachers_page", page) == page for t in first)
             if of:
-                print(f"  {page} set: {n} of {of} judged")
+                print(f"  {page} set: {n} of {of} judged" + (f" ({sent} were on the teachers' page)" if sent != of else ""))
         where = {(k["file"], k["word_index"]): t for t, k in key.items() if k["repeat"] != "True"}
         pairs = [(where[(k["file"], k["word_index"])], t) for t, k in key.items() if k["repeat"] == "True"]
         ts = [b for _, b in pairs]
@@ -99,6 +176,8 @@ def main(key_csv, *specs):
             kap("clear noon or hidden", ts, [CLEAR.get(k, "") for k in ga("kind")], [CLEAR.get(k, "") for k in gb("kind")], ["hidden", "clear"], readers)
             kap("error or not", ts, [ERR.get(v, "") for v in ga("verdict")], [ERR.get(v, "") for v in gb("verdict")], ["ok", "error"], readers)
             kap("verdict", ts, ga("verdict"), gb("verdict"), VERDICTS, readers)
+    if any(k.get("pre_label") for k in key.values()):
+        prelabels(key, first, readers, teachers)
 
 
 if __name__ == "__main__":

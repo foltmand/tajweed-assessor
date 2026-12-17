@@ -42,10 +42,16 @@ Only one thing is judged: the noon sakinah of «أَنتَ» before the ta (ikhf
 
 1. Work alone, and do not discuss the clips with the other teacher until both files are returned.
 2. Open `label.html` (double-click; it works offline and keeps your progress in the browser).
+   Press "Download labels" whenever you stop: the file is also your backup, and "Load a saved file"
+   brings its answers back, on this computer or on another one.
 3. First answer the two general questions at the top.
 4. For each clip, listen as often as you like and give:
-   - **what you hear**: a hidden noon (ikhfa); a clear noon, short; a clear noon held with ghunnah
-     (the tongue rests on the makhraj of the noon and the ghunnah is lengthened); or something else;
+   - **what you hear**: a hidden noon (ikhfa: the ghunnah is heard and the tip of the tongue does not
+     rest on the makhraj of the noon); a clear noon, short (the tongue rests on the makhraj of the
+     noon, as in izhar); a clear noon held with ghunnah (the tongue rests on the makhraj of the noon
+     and the ghunnah is lengthened); or something else.
+     A nasal sound is heard in all three. The question is not whether the noon can be heard, but
+     whether the tongue closes on the makhraj of the noon;
    - **your verdict** for this rule at this word: correct, lahn khafi, lahn jali, or cannot judge.
    Use the note for anything worth saying (for example "ikhfa, but the ghunnah is short").
 5. Some clips appear twice. Judge each as you hear it.
@@ -62,10 +68,13 @@ PROTOCOL_AR = """# كيفية أداء نون «أَنتَ»: تقييم دون 
 
 ١. يعمل كل معلّم وحده، ولا يناقش المقاطع مع المعلّم الآخر حتى يُسلَّم الملفان.
 ٢. افتح الملف `label.html` (يعمل دون إنترنت ويحفظ ما أنجزته في المتصفح).
+   واضغط «تنزيل النتائج» كلما توقفت عن العمل، فالملف نسخة احتياطية أيضًا، وزر «فتح ملف محفوظ» يعيد إجاباته على هذا الحاسوب أو على غيره.
 ٣. أجب أولًا عن السؤالين العامّين في أعلى الصفحة.
 ٤. لكل مقطع، استمع ما شئت ثم اختر:
-   - **ما تسمعه**: نون مخفاة (إخفاء)؛ نون مظهرة بلا تطويل؛ نون مظهرة مع تطويل الغنة (اللسان على مخرج النون
-     والغنة مطوّلة)؛ أو غير ذلك؛
+   - **ما تسمعه**: نون مخفاة (إخفاء: تُسمع الغنة وطرف اللسان غير ملتصق بمخرج النون)؛ نون مظهرة بلا تطويل
+     (طرف اللسان ملتصق بمخرج النون كما في الإظهار)؛ نون مظهرة مع تطويل الغنة (اللسان على مخرج النون
+     والغنة مطوّلة)؛ أو غير ذلك.
+     والغنة مسموعة في الأحوال الثلاثة، فليس السؤال: هل تُسمع النون؟ بل: هل يلتصق طرف اللسان بمخرج النون أم لا؟
    - **حكمك** في هذا الحكم عند هذه الكلمة: صحيح، لحن خفي، لحن جلي، أو لا أستطيع الحكم.
    واكتب في الملاحظة ما تراه مفيدًا (مثل: «إخفاء لكن الغنة قصيرة»).
 ٥. بعض المقاطع مكرر. احكم على كل مقطع كما تسمعه.
@@ -79,17 +88,22 @@ PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Noon
 .ayah{font-size:1.7em;direction:rtl;text-align:center;line-height:2;margin:.4em 0}.ayah b{color:#b3261e}
 fieldset{margin:.8em 0;border:1px solid #c9c9c9;border-radius:6px}label{display:block;padding:.25em 0}
 .ar{direction:rtl;unicode-bidi:isolate;color:#444}button{font-size:1em;padding:.5em 1em;margin:.3em .3em .3em 0}
-textarea,input[type=text]{width:100%;box-sizing:border-box;font-size:1em}audio{width:100%}#prog{color:#555}
+textarea,input[type=text]{width:100%;box-sizing:border-box;font-size:1em}audio{width:100%}#prog{color:#555}.hint{color:#555;font-size:.92em;margin:.2em 0 .5em}
 </style></head><body>
 <h2>The noon of «أَنتَ» (Al-Ma'idah 109)</h2><h2 dir="rtl" lang="ar">نون «أَنتَ» (المائدة ١٠٩)</h2>
 <p>Your name / <span class="ar">الاسم</span>: <input type="text" id="who"></p>
 <div id="general"></div><hr>
 <p id="prog"></p><div class="ayah">__AYAH__</div><audio id="au" controls></audio>
-<fieldset><legend>What do you hear? / <span class="ar">ماذا تسمع؟</span></legend><div id="kind"></div></fieldset>
+<fieldset><legend>What do you hear? / <span class="ar">ماذا تسمع؟</span></legend>
+<p class="hint">A nasal sound is heard in all of these. Hidden: the tip of the tongue does not rest on the makhraj of the noon. Clear: it does.<br>
+<span class="ar">الغنة مسموعة في الجميع. المخفاة: طرف اللسان غير ملتصق بمخرج النون. المظهرة: ملتصق به.</span></p><div id="kind"></div></fieldset>
 <fieldset><legend>Verdict / <span class="ar">الحكم</span></legend><div id="verdict"></div></fieldset>
 <p>Note / <span class="ar">ملاحظة</span>:<textarea id="note" rows="2"></textarea></p>
 <button id="prev">◀ Previous / السابق</button><button id="next">Next / التالي ▶</button>
 <button id="todo">First unanswered / أول مقطع بلا إجابة</button><button id="dl">Download labels / تنزيل النتائج</button>
+<button id="ld">Load a saved file / فتح ملف محفوظ</button><input type="file" id="lf" accept=".csv,text/csv" style="display:none">
+<p class="hint">Your answers are kept in this browser. "Download labels" also saves them as a file, at any time: keep the latest one as a backup. "Load a saved file" brings the answers of such a file back, here or on another computer.<br>
+<span class="ar">إجاباتك محفوظة في هذا المتصفح. زر «تنزيل النتائج» يحفظها في ملف في أي وقت، فاحتفظ بآخر ملف احتياطًا. وزر «فتح ملف محفوظ» يعيد إجابات ذلك الملف، هنا أو على حاسوب آخر.</span></p>
 <script>
 const TASKS=__TASKS__, KINDS=__KINDS__, VERDICTS=__VERDICTS__, GENERAL=__GENERAL__, KEY="anta-kit-__SET__";
 let S=JSON.parse(localStorage.getItem(KEY)||'{"i":0,"a":{},"g":{},"who":""}');
@@ -116,6 +130,17 @@ $("dl").onclick=()=>{let rows=["task_id,kind,verdict,notes"];for(const t of TASK
  for(const g of GENERAL)rows.push([g[0],"",S.g[g[0]]||"",q(S.g.note)].join(","));
  const b=new Blob(["\\ufeff"+rows.join("\\n")],{type:"text/csv"}),l=document.createElement("a");l.href=URL.createObjectURL(b);
  l.download="labels_"+(S.who||"teacher").replace(/[^\\w\\u0600-\\u06FF-]+/g,"_")+".csv";l.click()};
+function csv(s){const R=[];let r=[],f="",iq=false;s=s.replace(/^\\ufeff/,"");for(let i=0;i<s.length;i++){const c=s[i];
+ if(iq){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else iq=false}else f+=c}
+ else if(c==='"')iq=true;else if(c===","){r.push(f);f=""}else if(c==="\\n"){r.push(f);R.push(r);r=[];f=""}else if(c!=="\\r")f+=c}
+ r.push(f);R.push(r);return R}
+$("ld").onclick=()=>$("lf").click();
+$("lf").onchange=()=>{const fl=$("lf").files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{const R=csv(String(rd.result)),H=R[0]||[];
+ const col=(r,n)=>H.indexOf(n)<0?"":(r[H.indexOf(n)]||"");let n=0;
+ for(const r of R.slice(1)){const t=r[0];if(TASKS.includes(t)){const a={};if(col(r,"kind"))a.kind=col(r,"kind");if(col(r,"verdict"))a.verdict=col(r,"verdict");
+   if(col(r,"other_riwayah"))a.riw=true;if(col(r,"notes"))a.note=col(r,"notes");if(Object.keys(a).length){S.a[t]=a;n++}}
+  else if(GENERAL.some(g=>g[0]===t)){if(col(r,"verdict"))S.g[t]=col(r,"verdict");if(col(r,"notes"))S.g.note=col(r,"notes")}}
+ save();$("lf").value="";general();show();alert("Answers loaded for "+n+" clips / تم فتح إجابات "+n+" مقطعًا")};rd.readAsText(fl)};
 general();show();
 </script></body></html>"""
 

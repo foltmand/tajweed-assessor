@@ -8,7 +8,7 @@ recording's own).  The encoder is cut after LAYER (default 4): the layers above 
 below them, and "check" shows that on a file.  For every site with a placed nasal: the mean of the
 layer's frames whose centres fall in the nasal, exactly as tables.pool does for the held-noon study.
 
-OUT.npz: file, surah, ayah, word, next (the sound after the noon), n0, n1, share, speaker, dialect,
+OUT.npz: recording, surah, ayah, word, next (the sound after the noon), n0, n1, share, speaker, dialect,
 nasal [sites, 1024].  Recordings the model could not follow have no site and are left out.
 """
 import glob, json, sys, time
@@ -66,7 +66,7 @@ def main(model_dir, root, sites_dir, out, layer="4", part="0", of="1"):
         if n % 50 == 0:
             print(n, "of", len(files), "%.0f s" % (time.time() - t0), flush=True)
     cols["nasal"] = np.stack(cols["nasal"]).astype(np.float32) if cols["nasal"] else np.zeros((0, 1024), np.float32)
-    np.savez_compressed(out, **{k: np.asarray(v) for k, v in cols.items()})
+    np.savez_compressed(out, **{("recording" if k == "file" else k): np.asarray(v) for k, v in cols.items()})    # "file" is savez's own argument
     print(len(cols["file"]), "places from", len(set(cols["file"])), "recordings ->", out, "%.0f s" % (time.time() - t0))
 
 

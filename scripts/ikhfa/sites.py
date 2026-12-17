@@ -3,7 +3,7 @@ the reader reached, where its nasal lies, the letter after it, what the module s
 heard script.  One JSON per recording under OUT; a recording the model cannot follow is kept with its
 status.  Resumable.
 
-    python sites.py MODEL CACHE LIST.json AUDIO_ROOT OUT [MAX_SEC]
+    python sites.py MODEL CACHE LIST.json AUDIO_ROOT OUT [MAX_SEC [THREADS]]
 LIST.json: [{"file": relative path, "surah": s, "ayah": a, ...}]
 """
 import hashlib, json, sys, time
@@ -73,8 +73,8 @@ def record(asr, al, det, y, s, a):
     return out
 
 
-def main(model, cache, lst, root, out, max_sec="75"):
-    torch.set_num_threads(4)
+def main(model, cache, lst, root, out, max_sec="75", threads="4"):
+    torch.set_num_threads(int(threads))
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     al = muaalem_aligner(model, cache_dir=cache)
     det = PhonemeDetector()

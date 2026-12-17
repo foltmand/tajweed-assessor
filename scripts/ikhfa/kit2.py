@@ -17,14 +17,22 @@ and counted.
 
     python kit2.py OUT SITES_DIR AUDIO_ROOT --source recordquran --cap 20 --repeats 20 --first-name d1000
                    [--whole 15] [--riwayah RIWAYAH.json] [--font FONT.woff2 --font-licence LICENSE]
+                   [--prelabels PRELABELS.csv [--thin clear,hidden] [--thin-warsh clear] [--audit 0.2]]
 --first-name is a letter and a number: the clips are named d1000, d1001, ... in random order.
+--prelabels (prelabel.py places, made from the key of a first build) writes the model's pre-labels
+into the key.  With --thin, the second page is split by docs/PRELABEL_PROTOCOL.md: the teachers' page
+keeps every place whose pre-label is not named and a random share (--audit) of each named one, drawn
+within each reader; the others go on a third page that is held back (label_more_rest.html).  --thin-warsh
+names the pre-labels that may leave out clips of readers whose script looks like Warsh or mixed
+(default: the same).  Names, clips and the first page do not change.
 --font puts a Quran font inside the page, so the words look the same on every computer (the kits in
 the project files use Amiri Quran, SIL Open Font License, from the npm package @fontsource/amiri-quran).
 Writes OUT/{label.html, label_more.html, clips/, tasks.csv, labels_TEMPLATE.csv, PROTOCOL.md,
 PROTOCOL_ar.md, PROTOCOL_more.md, PROTOCOL_more_ar.md, CREDITS.md} and OUT/_analyst/{PRIVATE_key.csv,
 counts.json, README.md} (not for the teachers).  With --zips it also writes, beside OUT, what goes to
 the teachers: OUT_FOR_TEACHERS.zip with the first set and OUT-more_FOR_TEACHERS.zip with the second,
-each complete on its own and without _analyst.  Score returned labels with kit2_score.py.
+each complete on its own and without _analyst, and OUT-more-rest_HOLD.zip with the page held back.
+Score returned labels with kit2_score.py.
 """
 import argparse, base64, collections, csv, glob, html, json, re, shutil, zipfile
 from pathlib import Path
@@ -35,6 +43,8 @@ from kit import AFTER, BEFORE, KINDS, PAGE, VERDICTS
 
 SEED = 20261219
 SHARE_AT = 0.0296                      # the limit pushed for «أَنتَ» in 5:109; recorded in the key, not applied
+AUDIT_SEED = 20261220                  # the draw of the share of pre-labelled places that the teachers still hear
+WARSH_CALLS = ("naql (Warsh-like)", "mixed")
 
 PROTOCOL = """# The noon before ta in new readers: blind labelling, part 2
 
@@ -44,10 +54,15 @@ above the player with that place in red. Only that noon is judged.
 
 1. Work alone, and do not discuss the clips with the other teacher until both files are returned.
 2. Open `{page}` (double-click; it works offline and keeps your progress in the browser).{more}
+   Press "Download labels" whenever you stop: the file is also your backup, and "Load a saved file"
+   brings its answers back, on this computer or on another one.
 3. For each clip, listen as often as you like and give:
-   - **what you hear** at the red place: a hidden noon (ikhfa); a clear noon, short; a clear noon held
-     with ghunnah (the tongue rests on the makhraj of the noon and the ghunnah is lengthened); or
-     something else;
+   - **what you hear** at the red place: a hidden noon (ikhfa: the ghunnah is heard and the tip of the
+     tongue does not rest on the makhraj of the noon); a clear noon, short (the tongue rests on the
+     makhraj of the noon, as in izhar); a clear noon held with ghunnah (the tongue rests on the
+     makhraj of the noon and the ghunnah is lengthened); or something else.
+     A nasal sound is heard in all three. The question is not whether the noon can be heard, but
+     whether the tongue closes on the makhraj of the noon;
    - **your verdict** for this rule at this place: correct, lahn khafi, lahn jali, or cannot judge.
    Use the note for anything worth saying.
 4. A reader may read Warsh or another riwayah. The ikhfa of the noon before ta is the same in all of
@@ -60,7 +75,8 @@ above the player with that place in red. Only that noon is judged.
 Madd, other ghunnah, the letters and everything else in the clip are not judged here.
 """
 INTRO = ("This part has {n} short clips {verses}, read by {people}, in random order.",
-         "This is the second set of this part: {n} more short clips {verses}, read by the people who recorded most, in random order.")
+         "This is the second set of this part: {n} more short clips {verses}, read by the people who recorded most, in random order.",
+         "These are the remaining {n} short clips of this part {verses}, read by the people who recorded most, in random order.")
 TAIL = ("6. Some clips appear twice. Judge each as you hear it.\n7. Press \"Download labels\" and return the file.",
         "6. Press \"Download labels\" and return the file.")
 MORE = ("\n   A second set of {n} more clips, from the readers who recorded most, comes as its own zip with the page"
@@ -73,9 +89,12 @@ PROTOCOL_AR = """# النون قبل التاء عند قرّاء جدد: تقي
 
 ١. يعمل كل معلّم وحده، ولا يناقش المقاطع مع المعلّم الآخر حتى يُسلَّم الملفان.
 ٢. افتح الملف `{page}` (يعمل دون إنترنت ويحفظ ما أنجزته في المتصفح).{more}
+   واضغط «تنزيل النتائج» كلما توقفت عن العمل، فالملف نسخة احتياطية أيضًا، وزر «فتح ملف محفوظ» يعيد إجاباته على هذا الحاسوب أو على غيره.
 ٣. لكل مقطع، استمع ما شئت ثم اختر:
-   - **ما تسمعه** في الموضع الأحمر: نون مخفاة (إخفاء)؛ نون مظهرة بلا تطويل؛ نون مظهرة مع تطويل الغنة
-     (اللسان على مخرج النون والغنة مطوّلة)؛ أو غير ذلك؛
+   - **ما تسمعه** في الموضع الأحمر: نون مخفاة (إخفاء: تُسمع الغنة وطرف اللسان غير ملتصق بمخرج النون)؛
+     نون مظهرة بلا تطويل (طرف اللسان ملتصق بمخرج النون كما في الإظهار)؛ نون مظهرة مع تطويل الغنة
+     (اللسان على مخرج النون والغنة مطوّلة)؛ أو غير ذلك.
+     والغنة مسموعة في الأحوال الثلاثة، فليس السؤال: هل تُسمع النون؟ بل: هل يلتصق طرف اللسان بمخرج النون أم لا؟
    - **حكمك** في هذا الحكم عند هذا الموضع: صحيح، لحن خفي، لحن جلي، أو لا أستطيع الحكم.
    واكتب في الملاحظة ما تراه مفيدًا.
 ٤. قد يقرأ بعض القرّاء برواية ورش أو غيرها. إخفاء النون عند التاء واحد في الروايات كلها، فاحكم على النون كالمعتاد،
@@ -87,7 +106,8 @@ PROTOCOL_AR = """# النون قبل التاء عند قرّاء جدد: تقي
 المدود وسائر الغنن والحروف وبقية ما في المقطع غير مطلوب هنا.
 """
 INTRO_AR = ("في هذا الجزء {n} مقطعًا قصيرًا {verses}، بأصوات {people}، بترتيب عشوائي.",
-            "هذه هي المجموعة الثانية من هذا الجزء: {n} مقطعًا قصيرًا آخر {verses}، بأصوات القرّاء الأكثر تسجيلًا، بترتيب عشوائي.")
+            "هذه هي المجموعة الثانية من هذا الجزء: {n} مقطعًا قصيرًا آخر {verses}، بأصوات القرّاء الأكثر تسجيلًا، بترتيب عشوائي.",
+            "هذه هي المقاطع الباقية من هذا الجزء: {n} مقطعًا قصيرًا {verses}، بأصوات القرّاء الأكثر تسجيلًا، بترتيب عشوائي.")
 TAIL_AR = ("٦. بعض المقاطع مكرر. احكم على كل مقطع كما تسمعه.\n٧. اضغط «تنزيل النتائج» وأرسل الملف.",
            "٦. اضغط «تنزيل النتائج» وأرسل الملف.")
 MORE_AR = ("\n   وتأتي في ملف مضغوط آخر مجموعة ثانية فيها {n} مقطعًا آخر للقرّاء الأكثر تسجيلًا (الصفحة `label_more.html`)،"
@@ -215,16 +235,41 @@ def split(rows, cap, rng):
     return first, more
 
 
+def thin(items, pre, riw, use, use_warsh, share):
+    """Which tasks of the second page are held back, and which pre-labelled ones the teachers still hear
+    (docs/PRELABEL_PROTOCOL.md, section 5): for each reader and each pre-label that may leave clips out,
+    a random share stays on the teachers' page, at least 3 where the reader has that many."""
+    rng = np.random.default_rng(AUDIT_SEED)
+    groups = collections.defaultdict(list)
+    for it in items:
+        label = (pre.get(it["task_id"]) or {}).get("pre_label", "uncertain")
+        call = (riw.get(it["speaker"]) or {}).get("call", "")
+        if label in (use_warsh if call in WARSH_CALLS else use):
+            groups[(it["speaker"], label)].append(it["task_id"])
+    back, audit = set(), set()
+    for g in sorted(groups):
+        ids = sorted(groups[g])
+        k = min(len(ids), max(3, int(np.ceil(share * len(ids)))))
+        keep = set(rng.choice(ids, k, replace=False).tolist())
+        audit |= keep; back |= set(ids) - keep
+    return back, audit
+
+
+PAGES = (("first", "label.html", "", "PROTOCOL", "_FOR_TEACHERS"), ("more", "label_more.html", "-more", "PROTOCOL_more", "_FOR_TEACHERS"),
+         ("more-rest", "label_more_rest.html", "-more-rest", "PROTOCOL_more_rest", "_HOLD"))
+
+
 def zips(out, pages):
-    """What goes to the teachers: one zip per set, each with its page, its clips and the instructions."""
+    """What goes to the teachers: one zip per set, each with its page, its clips and the instructions.
+    The page held back gets its own zip, for the day a pre-label does not stand."""
     made = []
-    for pg, page_file, suffix, proto in (("first", "label.html", "", "PROTOCOL"), ("more", "label_more.html", "-more", "PROTOCOL_more")):
-        if not pages[pg]:
+    for pg, page_file, suffix, proto, tail in PAGES:
+        if not pages.get(pg):
             continue
         top = out.name + suffix
         ids = [it["task_id"] for it in pages[pg]]
         rows = {r["task_id"]: r for r in csv.DictReader(open(out / "tasks.csv", encoding="utf-8"))}
-        with zipfile.ZipFile(out.parent / f"{top}_FOR_TEACHERS.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        with zipfile.ZipFile(out.parent / f"{top}{tail}.zip", "w", zipfile.ZIP_DEFLATED) as z:
             z.write(out / page_file, f"{top}/{page_file}")
             z.write(out / f"{proto}.md", f"{top}/PROTOCOL.md")
             z.write(out / f"{proto}_ar.md", f"{top}/PROTOCOL_ar.md")
@@ -236,7 +281,7 @@ def zips(out, pages):
             z.writestr(f"{top}/labels_TEMPLATE.csv", "task_id,kind,verdict,other_riwayah,notes\n" + "".join(t + ",,,,\n" for t in ids))
             for t in ids:
                 z.write(out / "clips" / f"{t}.wav", f"{top}/clips/{t}.wav")
-        made.append(f"{top}_FOR_TEACHERS.zip")
+        made.append(f"{top}{tail}.zip")
     return made
 
 
@@ -246,6 +291,7 @@ def main():
     ap.add_argument("--source", required=True); ap.add_argument("--cap", type=int, default=20); ap.add_argument("--repeats", type=int, default=20)
     ap.add_argument("--first-name", default="d1000"); ap.add_argument("--riwayah"); ap.add_argument("--font"); ap.add_argument("--font-licence")
     ap.add_argument("--whole", type=float, default=0.0); ap.add_argument("--zips", action="store_true")
+    ap.add_argument("--prelabels"); ap.add_argument("--thin", default=""); ap.add_argument("--thin-warsh"); ap.add_argument("--audit", type=float, default=0.2)
     a = ap.parse_args()
     out, sites_dir, audio_root, source, cap, repeats, riwayah = Path(a.out), a.sites_dir, a.audio_root, a.source, a.cap, a.repeats, a.riwayah
     prefix, first_name = a.first_name[0], int(a.first_name[1:])
@@ -280,23 +326,38 @@ def main():
                             plain_noon_share="" if share is None else f"{share:.6f}",
                             share_above_anta_limit="" if share is None else share > SHARE_AT,
                             reader_riwayah_call=(riw.get(it["speaker"]) or {}).get("call", ""), source_label=rec.get("label") or ""))
-    key.sort(key=lambda k: k["task_id"])
-    with open(out / "_analyst" / "PRIVATE_key.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(key[0])); w.writeheader(); w.writerows(key)
     pages = {}
     for pg in ("first", "more"):
         pages[pg] = [it for it in items if it["page"] == pg]
         rng.shuffle(pages[pg])
+    pre = {r["task_id"]: r for r in csv.DictReader(open(a.prelabels, encoding="utf-8"))} if a.prelabels else {}
+    use = {x for x in a.thin.split(",") if x}
+    use_warsh = use if a.thin_warsh is None else {x for x in a.thin_warsh.split(",") if x}
+    back, audit = thin(pages["more"], pre, riw, use, use_warsh, a.audit) if pre and (use or use_warsh) else (set(), set())
+    pages["more-rest"] = [it for it in pages["more"] if it["task_id"] in back]
+    pages["more"] = [it for it in pages["more"] if it["task_id"] not in back]
+    where = {it["task_id"]: pg for pg in pages for it in pages[pg]}
+    if pre:
+        for k in key:
+            r = pre.get(k["task_id"]) or {}
+            k.update(pre_label=r.get("pre_label", ""), n_score=r.get("n_score", ""), model_kind=r.get("model_kind", ""),
+                     teachers_page=where[k["task_id"]], heard_as_a_check=k["task_id"] in audit)
+    key.sort(key=lambda k: k["task_id"])
+    with open(out / "_analyst" / "PRIVATE_key.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(key[0])); w.writeheader(); w.writerows(key)
+    order = [pg for pg, *_ in PAGES if pages.get(pg)]
     with open(out / "tasks.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh); w.writerow(["task_id", "clip", "page", "verse", "place"])
         w.writerows([it["task_id"], f"clips/{it['task_id']}.wav", pg, f"{recs[it['file']]['surah']}:{recs[it['file']]['ayah']}", it["place"]]
-                    for pg in ("first", "more") for it in pages[pg])
+                    for pg in order for it in pages[pg])
     with open(out / "labels_TEMPLATE.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh); w.writerow(["task_id", "kind", "verdict", "other_riwayah", "notes"])
-        w.writerows([it["task_id"], "", "", "", ""] for pg in ("first", "more") for it in pages[pg])
+        w.writerows([it["task_id"], "", "", "", ""] for pg in order for it in pages[pg])
     (out / "label.html").write_text(page(pages["first"], f"{source}-first", "The noon before ta: first set", "النون قبل التاء: المجموعة الأولى", a.font), encoding="utf-8")
     if pages["more"]:
         (out / "label_more.html").write_text(page(pages["more"], f"{source}-more", "The noon before ta: second set", "النون قبل التاء: المجموعة الثانية", a.font), encoding="utf-8")
+    if pages["more-rest"]:
+        (out / "label_more_rest.html").write_text(page(pages["more-rest"], f"{source}-more-rest", "The noon before ta: remaining clips", "النون قبل التاء: المقاطع الباقية", a.font), encoding="utf-8")
     if a.font and a.font_licence:
         shutil.copyfile(a.font_licence, out / "FONT_LICENSE.txt")
     people = len({it["speaker"] for it in items if not it["speaker"].lower().endswith("unknown")})
@@ -304,7 +365,7 @@ def main():
                retasy=("learners who are not native speakers of Arabic", "متعلمين من غير الناطقين بالعربية")).get(source, ("new readers", "قرّاء جدد"))
     one = len({(recs[it["file"]]["surah"], recs[it["file"]]["ayah"]) for it in items}) == 1
     verses = ("of one verse", "من آية واحدة") if one else ("from many verses", "من آيات كثيرة")
-    n1, n2 = len(pages["first"]), len(pages["more"])
+    n1, n2, n3 = len(pages["first"]), len(pages["more"]), len(pages["more-rest"])
     (out / "PROTOCOL.md").write_text(PROTOCOL.format(
         intro=INTRO[0].format(n=n1, verses=verses[0], people=who[0]), page="label.html", more=MORE.format(n=n2) if n2 else "",
         tail=TAIL[0] if reps else TAIL[1]), encoding="utf-8")
@@ -316,12 +377,22 @@ def main():
             intro=INTRO[1].format(n=n2, verses=verses[0]), page="label_more.html", more="", tail=TAIL[1]), encoding="utf-8")
         (out / "PROTOCOL_more_ar.md").write_text(PROTOCOL_AR.format(
             intro=INTRO_AR[1].format(n=n2, verses=verses[1]), page="label_more.html", more="", tail=TAIL_AR[1]), encoding="utf-8")
+    if n3:
+        (out / "PROTOCOL_more_rest.md").write_text(PROTOCOL.format(
+            intro=INTRO[2].format(n=n3, verses=verses[0]), page="label_more_rest.html", more="", tail=TAIL[1]), encoding="utf-8")
+        (out / "PROTOCOL_more_rest_ar.md").write_text(PROTOCOL_AR.format(
+            intro=INTRO_AR[2].format(n=n3, verses=verses[1]), page="label_more_rest.html", more="", tail=TAIL_AR[1]), encoding="utf-8")
     n_whole = sum(1 for r in rows if r["site"].get("whole"))
     counts = dict(source=source, recordings_followed=len(recs) - n_whole, recordings_given_whole=n_whole, recordings_left_out=dict(left),
                   places=len(rows), readers_with_id=people,
-                  first_page=len(pages["first"]), of_which_repeats=len(reps), second_page=len(pages["more"]), clips=len(items),
+                  first_page=len(pages["first"]), of_which_repeats=len(reps), second_page=len(pages["more"]), held_back=len(pages["more-rest"]),
+                  clips=len(items),
                   module=dict(collections.Counter(r["module"] for r in rows)),
                   hours=round(sum(sf.info(str(p)).duration for p in (out / "clips").glob("*.wav")) / 3600, 2))
+    if pre:
+        counts["pre_labels"] = {pg: dict(collections.Counter(k["pre_label"] for k in key if k["teachers_page"] == pg and not k["repeat"])) for pg in order}
+        counts["pre_labels_used_to_leave_clips_out"] = dict(readers=sorted(use), readers_called_warsh_or_mixed=sorted(use_warsh), share_still_heard=a.audit)
+        counts["second_page_heard_as_a_check"] = dict(collections.Counter(k["pre_label"] for k in key if k["heard_as_a_check"]))
     (out / "_analyst" / "counts.json").write_text(json.dumps(counts, indent=1, ensure_ascii=False), encoding="utf-8")
     font_line = ("\n\nThe Arabic words are shown in Amiri Quran (SIL Open Font License 1.1, see FONT_LICENSE.txt)." if a.font else "")
     (out / "CREDITS.md").write_text("# Where these recordings come from\n\n" + CREDITS.get(source, "Source: " + source) + "\n\n" + CHANGES
@@ -336,12 +407,21 @@ def main():
              f"- recordings the model followed: {len(recs) - n_whole}; left out: {dict(left) or 'none'}",
              f"- recordings the model could not follow that are given whole (module column: not followed): {n_whole}",
              f"- places with a noon before ta: {len(rows)}, from {people} readers with an id",
-             f"- first page: {len(pages['first'])} clips, {len(reps)} of them repeats; second page: {len(pages['more'])} clips",
+             f"- first page: {len(pages['first'])} clips, {len(reps)} of them repeats; second page: {len(pages['more'])} clips"
+             + (f"; held back: {n3} clips" if n3 else ""),
              f"- what the module says at these places: {dict(collections.Counter(r['module'] for r in rows))}",
              f"- readers by riwayah call (riwayah.py, from the heard script, not from a listener): {dict(calls)}",
              f"- clips by their reader's riwayah call: {dict(clips_by_call)}",
-             f"- clip audio: {counts['hours']} hours", "",
-             "Score returned labels with `python scripts/ikhfa/kit2_score.py _analyst/PRIVATE_key.csv labels2_....csv ...`."]
+             f"- clip audio: {counts['hours']} hours"]
+    if pre:
+        lines += [f"- the model's pre-labels (docs/PRELABEL_PROTOCOL.md; never shown to the teachers), by page: {counts['pre_labels']}",
+                  f"- pre-labels that leave clips out of the second page: {sorted(use) or 'none'}"
+                  + (f" (for readers called Warsh-like or mixed: {sorted(use_warsh) or 'none'})" if use_warsh != use else ""),
+                  f"- pre-labelled places the teachers still hear on the second page, unmarked: {counts['second_page_heard_as_a_check']}",
+                  "- columns added to the key: pre_label, n_score, model_kind (the model's own reading of the kind),",
+                  "  teachers_page (first, more, more-rest) and heard_as_a_check"]
+    lines += ["",
+              "Score returned labels with `python scripts/ikhfa/kit2_score.py _analyst/PRIVATE_key.csv labels2_....csv ...`."]
     (out / "_analyst" / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     if riwayah:
         shutil.copyfile(riwayah, out / "_analyst" / "riwayah.json")

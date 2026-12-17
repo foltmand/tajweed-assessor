@@ -200,7 +200,7 @@ def certified(out, *files):
     for riw in sorted(set(Z["dialect"])):
         m = ta & (Z["dialect"] == riw)
         pl = np.array([pre_label(sh, v, FJ) for sh, v in zip(share[m], n[m])])
-        res[str(riw)] = dict(readers=int(len(set(Z["speaker"][m]))), recordings=int(len(set(Z["file"][m]))), places=int(m.sum()),
+        res[str(riw)] = dict(readers=int(len(set(Z["speaker"][m]))), recordings=int(len(set(Z["recording"][m]))), places=int(m.sum()),
                              share_clear=int((share[m] >= SHARE_CLEAR).sum()), share_above_limit=int((share[m] > SHARE_LIMIT).sum()),
                              highest_share=float(share[m].max()) if m.any() else None,
                              pre_labels=dict(collections.Counter(pl)), n=summary(n[m]),
@@ -221,7 +221,7 @@ def places(key_csv, out, *files):
     FJ, FZ = frozen()
     Z = load_layers(files)
     n = score(Z["nasal"].astype(np.float64), FJ, FZ)
-    at = {(str(f), int(w)): i for i, (f, w) in enumerate(zip(Z["file"], Z["word"]))}
+    at = {(str(f), int(w)): i for i, (f, w) in enumerate(zip(Z["recording"], Z["word"]))}
     rows, miss = [], 0
     for k in csv.DictReader(open(key_csv, encoding="utf-8")):
         i = at.get((k["file"], int(k["word_index"])))
