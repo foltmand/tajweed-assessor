@@ -57,21 +57,30 @@ def rate(name, hits, readers_of):
     hits = np.array(hits, bool)
     if not len(hits):
         print(f"    {name}: no places"); return None
-    lo, hi = boot_ci(lambda idx: hits[idx].mean(), readers_of) if len(set(readers_of)) > 1 else (float("nan"), float("nan"))
-    print(f"    {name}: {int(hits.sum())} of {len(hits)}, {hits.mean():.0%} (95% interval {lo:.0%} to {hi:.0%}), {len(set(readers_of))} readers")
+    if len(set(readers_of)) > 1:
+        lo, hi = boot_ci(lambda idx: hits[idx].mean(), readers_of)
+        tail = f"(95% interval {lo:.0%} to {hi:.0%}), {len(set(readers_of))} readers"
+    else:
+        tail = "(one reader, so no interval)"
+    print(f"    {name}: {int(hits.sum())} of {len(hits)}, {hits.mean():.0%} {tail}")
     return float(hits.mean())
 
 
 def prelabels(key, first, readers, teachers):
     get = lambda lab, t, col: (lab.get(t) or {}).get(col, "")
     heard = lambda lab, t: CLEAR.get(get(lab, t, "kind"), "")
+    # judged: the teacher named a kind.  The one exception is "something else" together with "cannot judge",
+    # which the instructions reserve for a place that is missing from the clip or cut off.  Any other
+    # "something else" is a judgment, and it matches no pre-label.
+    judged = lambda lab, t: get(lab, t, "kind") in KINDS and not (get(lab, t, "kind") == "other" and get(lab, t, "verdict") == "cannot_judge")
+    said = lambda lab, t: CLEAR.get(get(lab, t, "kind"), "other")
     print("\nPRE-LABELS (the model's, never shown to the teachers)")
     held_back = [t for t in first if key[t].get("teachers_page") == "more-rest"]
     print(f"  places held back from the teachers: {len(held_back)} of {len(first)}:", dict(collections.Counter(key[t]["pre_label"] for t in held_back)))
     for name, lab in teachers.items():
         print(f"\n  {name}:")
         for pl in ("clear", "hidden"):
-            ts = [t for t in first if key[t]["pre_label"] == pl and heard(lab, t)]
+            ts = [t for t in first if key[t]["pre_label"] == pl and judged(lab, t)]
             print(f"   pre-label {pl}: the teacher heard a {HEARD[pl]} noon at")
             rate("all judged places", [heard(lab, t) == HEARD[pl] for t in ts], [readers[t] for t in ts])
             for pg, label in (("first", "first set"), ("more", "second page, kept as a check"), ("more-rest", "page held back, if it was sent")):
@@ -81,9 +90,10 @@ def prelabels(key, first, readers, teachers):
             for call in sorted({key[t]["reader_riwayah_call"] for t in ts}):
                 sub = [t for t in ts if key[t]["reader_riwayah_call"] == call]
                 rate(f"readers called '{call or 'no call'}'", [heard(lab, t) == HEARD[pl] for t in sub], [readers[t] for t in sub])
-            other = collections.Counter(get(lab, t, "kind") for t in first if key[t]["pre_label"] == pl and get(lab, t, "kind") and not heard(lab, t))
-            if other:
-                print("    left out of these counts (the teacher's answer):", dict(other))
+            other = sum(get(lab, t, "kind") == "other" for t in ts)
+            cannot = sum(key[t]["pre_label"] == pl and get(lab, t, "kind") in KINDS and not judged(lab, t) for t in first)
+            if other or cannot:
+                print(f"    of these, answered 'something else' (counted as not matching): {other}; left out as 'something else' with 'cannot judge': {cannot}")
         unc = collections.Counter(get(lab, t, "kind") for t in first if key[t]["pre_label"] == "uncertain" and get(lab, t, "kind"))
         print("   at the uncertain places the teacher heard:", dict(unc))
         model = lambda t: key[t].get("model_kind", "")
@@ -94,14 +104,14 @@ def prelabels(key, first, readers, teachers):
         (na, la), (nb, lb) = list(teachers.items())[:2]
         print(f"\n  does a pre-label stand? (places both teachers judged; line: {STANDS_AT:.0%} with each teacher and between them)")
         for pl in ("clear", "hidden"):
-            ts = [t for t in first if key[t]["pre_label"] == pl and heard(la, t) and heard(lb, t)]
+            ts = [t for t in first if key[t]["pre_label"] == pl and judged(la, t) and judged(lb, t)]
             if not ts:
                 print(f"   pre-label {pl}: no place judged by both"); continue
             print(f"   pre-label {pl}:")
             g = [readers[t] for t in ts]
             ma = rate(f"{na} matches", [heard(la, t) == HEARD[pl] for t in ts], g)
             mb = rate(f"{nb} matches", [heard(lb, t) == HEARD[pl] for t in ts], g)
-            ab = rate("the two teachers agree", [heard(la, t) == heard(lb, t) for t in ts], g)
+            ab = rate("the two teachers agree", [said(la, t) == said(lb, t) for t in ts], g)
             stands = min(ma, mb) >= STANDS_AT and ab >= STANDS_AT
             print(f"    -> the pre-label {pl} {'STANDS' if stands else 'DOES NOT STAND'}"
                   + ("" if stands else ": its places on the page held back go to the teachers"))

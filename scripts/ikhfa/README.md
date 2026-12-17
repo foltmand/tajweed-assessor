@@ -72,4 +72,6 @@ python kit2.py OUT2 W/sites2 AUDIO_ROOT2 --source retasy --cap 0 --repeats 10 --
 python kit2_score.py OUT/_analyst/PRIVATE_key.csv labels2_A.csv labels2_B.csv    # when the teachers' files are back
 ```
 
+With the model's pre-labels (`docs/PRELABELS.md`): `prelabel.py places` writes `PRELABELS.csv` for a built set, and the set is built again with `--prelabels PRELABELS.csv --thin clear,hidden --audit 0.2`. The same clips come out, the second page is split into the teachers' page and a page held back, and the key gains the pre-label columns. `kit_kappa.py ... prelabels=PRELABELS_anta.csv` reads the first set's pre-labels.
+
 `QDAT_ROWS_B.pkl` is the module's stored verdict on every QDAT clip (project files, `validation-results/ikhfa-kinds/`).

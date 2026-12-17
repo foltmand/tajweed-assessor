@@ -222,7 +222,7 @@ def places(key_csv, out, *files):
     Z = load_layers(files)
     n = score(Z["nasal"].astype(np.float64), FJ, FZ)
     at = {(str(f), int(w)): i for i, (f, w) in enumerate(zip(Z["recording"], Z["word"]))}
-    rows, miss = [], 0
+    rows, miss, repeats = [], 0, set()
     for k in csv.DictReader(open(key_csv, encoding="utf-8")):
         i = at.get((k["file"], int(k["word_index"])))
         sh = float(k["plain_noon_share"]) if k["plain_noon_share"] else None
@@ -230,10 +230,13 @@ def places(key_csv, out, *files):
         miss += i is None
         rows.append(dict(task_id=k["task_id"], plain_noon_share="" if sh is None else f"{sh:.6g}", n_score="" if v is None else f"{v:.4f}",
                          model_kind=kind_call(sh, v, FJ) if sh is not None else "", pre_label=pre_label(sh, v, FJ)))
+        if k.get("repeat") == "True":
+            repeats.add(k["task_id"])
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     c = collections.Counter(r["pre_label"] for r in rows)
-    wrote = [r for r in rows if r["plain_noon_share"] and float(r["plain_noon_share"]) >= SHARE_CLEAR and r["n_score"]]
+    wrote = [r for r in rows if r["plain_noon_share"] and float(r["plain_noon_share"]) >= SHARE_CLEAR and r["n_score"]
+             and r["task_id"] not in repeats]                      # each place once: a repeat is a second clip of a place
     low = sum(float(r["n_score"]) < FJ["t_hidden"] for r in wrote)
     print(len(rows), "tasks,", miss, "without a layer score |", dict(c))
     print(f"places where the model wrote a plain noon with N below the hidden line: {low} of {len(wrote)}"

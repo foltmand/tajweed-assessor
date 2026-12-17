@@ -48,23 +48,27 @@ def clear(k):
 
 def prelabels(pre, first, teachers):
     kind = lambda lab, t: lab.get(t, {}).get("kind", "")
+    # judged: the teacher named a kind, except "something else" together with "cannot judge" (a place that cannot
+    # be heard).  Any other "something else" is a judgment, and it matches no pre-label.
+    judged = lambda lab, t: kind(lab, t) in KINDS and not (kind(lab, t) == "other" and lab.get(t, {}).get("verdict", "") == "cannot_judge")
+    said = lambda lab, t: clear(kind(lab, t)) or "other"
     print("\nPRE-LABELS (the model's, never shown to the teachers):", dict(collections.Counter(pre[t]["pre_label"] for t in first)))
     for f, (lab, _) in teachers.items():
         print(f"  {f}:")
         for pl in ("clear", "hidden"):
-            ts = [t for t in first if pre[t]["pre_label"] == pl and clear(kind(lab, t))]
-            print(f"    pre-label {pl}: the teacher heard a {pl} noon at {sum(clear(kind(lab, t)) == pl for t in ts)} of {len(ts)} judged clips")
+            ts = [t for t in first if pre[t]["pre_label"] == pl and judged(lab, t)]
+            print(f"    pre-label {pl}: the teacher heard a {pl} noon at {sum(said(lab, t) == pl for t in ts)} of {len(ts)} judged clips")
         print("    at the uncertain clips the teacher heard:", dict(collections.Counter(kind(lab, t) for t in first if pre[t]["pre_label"] == "uncertain" and kind(lab, t))))
         kap("the model's call against this teacher, kind", [pre[t]["model_kind"] for t in first], [kind(lab, t) for t in first], KINDS[:3])
         kap("the model's call against this teacher, clear noon or hidden", [clear(pre[t]["model_kind"]) for t in first], [clear(kind(lab, t)) for t in first], ["hidden", "clear"])
     if len(teachers) >= 2:
         (fa, (la, _)), (fb, (lb, _)) = list(teachers.items())[:2]
         for pl in ("clear", "hidden"):
-            ts = [t for t in first if pre[t]["pre_label"] == pl and clear(kind(la, t)) and clear(kind(lb, t))]
+            ts = [t for t in first if pre[t]["pre_label"] == pl and judged(la, t) and judged(lb, t)]
             if not ts:
                 continue
-            ma, mb = (sum(clear(kind(l, t)) == pl for t in ts) / len(ts) for l in (la, lb))
-            ab = sum(clear(kind(la, t)) == clear(kind(lb, t)) for t in ts) / len(ts)
+            ma, mb = (sum(said(l, t) == pl for t in ts) / len(ts) for l in (la, lb))
+            ab = sum(said(la, t) == said(lb, t) for t in ts) / len(ts)
             print(f"  pre-label {pl}, {len(ts)} clips judged by both: matches {ma:.0%} and {mb:.0%}, the teachers agree on {ab:.0%}"
                   f" -> {'would stand' if min(ma, mb, ab) >= 0.95 else 'would not stand'}")
         print("  the model as a second teacher (clips where the model and both teachers gave one of the kinds):")
