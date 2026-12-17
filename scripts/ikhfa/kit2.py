@@ -410,8 +410,8 @@ def main():
              f"- first page: {len(pages['first'])} clips, {len(reps)} of them repeats; second page: {len(pages['more'])} clips"
              + (f"; held back: {n3} clips" if n3 else ""),
              f"- what the module says at these places: {dict(collections.Counter(r['module'] for r in rows))}",
-             f"- readers by riwayah call (riwayah.py, from the heard script, not from a listener): {dict(calls)}",
-             f"- clips by their reader's riwayah call: {dict(clips_by_call)}",
+             f"- readers by riwayah call (riwayah.py, from the heard script, not from a listener): {dict(sorted(calls.items()))}",
+             f"- clips by their reader's riwayah call: {dict(sorted(clips_by_call.items()))}",
              f"- clip audio: {counts['hours']} hours"]
     if pre:
         lines += [f"- the model's pre-labels (docs/PRELABEL_PROTOCOL.md; never shown to the teachers), by page: {counts['pre_labels']}",
