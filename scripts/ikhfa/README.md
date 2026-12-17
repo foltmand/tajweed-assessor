@@ -19,6 +19,7 @@ The scripts behind [`docs/IKHFA_HELD_NOON.md`](../../docs/IKHFA_HELD_NOON.md). T
 | `share_rule.py`, `module_run.py` | The plain-noon share rule applied to the module's report from outside the package, and the run that records the report without and with it. Since the rule passed and went into the package, the run also records whether the package gives the same report. |
 | `reserve.py` | Fetches and cuts 5:109 of the 35 reserve reciters (run only for a test that passed on the sealed speakers). |
 | `kit.py`, `kit_kappa.py` | The blind set for two teachers, and kappa from the labels they return. |
+| `sites.py`, `riwayah.py`, `kit2.py`, `kit2_score.py` | The second part of the blind set, made after the study: the noon before ta in other words and other readers (RecordQuran, RetaSy). `sites.py` finds every hidden noon in a recording of an ayah and what the module says there; `riwayah.py` tells from the heard script which readers drop the hamza the Warsh way; `kit2.py` cuts the clips and writes the label pages; `kit2_score.py` reads the returned labels. |
 | `single_measures.py` | Each measure on its own, development speakers. |
 | `posthoc.py`, `effect.py`, `share_detail.py` | Looked at after the tests, nothing set from them: scores by group, the rule's effect on every QDAT clip, and what the model's output holds over the nasal. |
 | `render_examples.py`, `render_scores.py`, `render_curve.py` | The pictures in the report. |
@@ -56,6 +57,18 @@ python effect.py QDAT_DIR W/qdat_all.csv W/all_certified.csv W/out/qdat_effect.j
 python share_detail.py MODEL CACHE QDAT_DIR W/out/share_detail_qdat.csv
 python render_scores.py W/out docs/img/held-noon/scores.png
 python render_curve.py W/out docs/img/held-noon/curve.png
+```
+
+The second part of the blind set (other words, other readers; section 10 of the report). `LIST.json` names the recordings of ayat that hold a noon before ta, with their surah, ayah and reader:
+
+```sh
+python sites.py MODEL CACHE LIST.json AUDIO_ROOT W/sites 75      # one model pass per recording, resumable
+python riwayah.py W/riwayah.json W/sites
+python kit2.py OUT W/sites AUDIO_ROOT --source recordquran --cap 20 --repeats 20 --first-name d1000 --whole 15 --zips \
+               --riwayah W/riwayah.json --font FONT.woff2 --font-licence FONT_LICENCE
+python kit2.py OUT2 W/sites2 AUDIO_ROOT2 --source retasy --cap 0 --repeats 10 --first-name e5000 --whole 15 --zips \
+               --font FONT.woff2 --font-licence FONT_LICENCE
+python kit2_score.py OUT/_analyst/PRIVATE_key.csv labels2_A.csv labels2_B.csv    # when the teachers' files are back
 ```
 
 `QDAT_ROWS_B.pkl` is the module's stored verdict on every QDAT clip (project files, `validation-results/ikhfa-kinds/`).
