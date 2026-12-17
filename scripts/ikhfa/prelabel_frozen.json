@@ -1,0 +1,67 @@
+{
+ "what": "layer 4 of the muaalem encoder, mean over the nasal alone; logistic regression",
+ "layer": 4,
+ "C": 0.001,
+ "positives": "held",
+ "negatives": "hidden+certified",
+ "mu": -1.4155848207779502,
+ "sd": 1.153762996320319,
+ "t_hidden": 0.11205053697340003,
+ "t_held": 0.7048960833004754,
+ "share_limit": 0.0296,
+ "share_clear": 0.5,
+ "gates": {
+  "certified_clear_max": 0.01,
+  "certified_hidden_min": 0.6666666666666666,
+  "written_clear_called_hidden_max": 0.05
+ },
+ "fitted_on": {
+  "clips": 118,
+  "held": 30,
+  "other": 88,
+  "people": 115
+ },
+ "development": {
+  "auc_held_against_hidden": 0.9198412698412699,
+  "lo": 0.8551925505050506,
+  "hi": 0.9716771346469621,
+  "auc_with_certified": 0.9602272727272727,
+  "held_clear": {
+   "n": 30,
+   "min": 0.5473742088543564,
+   "q25": 0.8196514111195299,
+   "median": 1.26601143712326,
+   "q75": 1.6181735555250905,
+   "max": 2.293566588590123
+  },
+  "hidden": {
+   "n": 42,
+   "min": -1.0945353694602842,
+   "q25": -0.5934164790285594,
+   "median": -0.27478588545921434,
+   "q75": 0.6031358470361436,
+   "max": 1.3556609270990772
+  },
+  "short_clear": {
+   "n": 32,
+   "min": 0.11205053697340003,
+   "q25": 0.6972813252655388,
+   "median": 0.8508860008461229,
+   "q75": 1.2033613489791672,
+   "max": 1.7064490977593216
+  },
+  "certified": {
+   "n": 46,
+   "min": -1.7333293621561512,
+   "q25": -1.1753996244651221,
+   "median": -0.9798481455593362,
+   "q75": -0.48219594049988734,
+   "max": 0.5809436518023612
+  },
+  "hidden_below_t_hidden": 26,
+  "certified_below_t_hidden": 40,
+  "held_at_or_above_t_held": 26,
+  "hidden_at_or_above_t_held": 7,
+  "certified_at_or_above_t_held": 0
+ }
+}
