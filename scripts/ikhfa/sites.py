@@ -3,8 +3,12 @@ the reader reached, where its nasal lies, the letter after it, what the module s
 heard script.  One JSON per recording under OUT; a recording the model cannot follow is kept with its
 status.  Resumable.
 
-    python sites.py MODEL CACHE LIST.json AUDIO_ROOT OUT [MAX_SEC [THREADS]]
-LIST.json: [{"file": relative path, "surah": s, "ayah": a, ...}]
+    python sites.py MODEL CACHE LIST.json AUDIO_ROOT OUT [MAX_SEC [THREADS [placement]]]
+LIST.json: [{"file": relative path, "surah": s, "ayah": a, ...}], or {"recordings": [the same]}
+
+With the word "placement" at the end, only where the sounds lie is found and written: the module's
+judge step is not run, no plain-noon share is computed and the heard script is not made, so the
+output says nothing about how a noon is read (docs/BLIND_SET_PART3_PROTOCOL.md, section 5).
 """
 import hashlib, json, sys, time
 from pathlib import Path
@@ -30,12 +34,16 @@ def next_sound(phones, i):
     return None
 
 
-def record(asr, al, det, y, s, a):
+def record(asr, al, det, y, s, a, placement=False):
     ms = asr.measure(y, s, a, 16000)
     dur = len(y) / 16000
-    out = dict(status=ms.status, notes=list(ms.notes), duration=dur, heard=ms.heard)
+    out = dict(status=ms.status, notes=list(ms.notes), duration=dur)
+    if not placement:
+        out["heard"] = ms.heard
     if ms.status != "ok":
         return out
+    if placement:
+        return dict(out, **placed(ms))
     an = ms.an
     words = an.utterance.words
     order = sorted(ms.segs, key=lambda g: g.start)
@@ -73,13 +81,39 @@ def record(asr, al, det, y, s, a):
     return out
 
 
-def main(model, cache, lst, root, out, max_sec="75", threads="4"):
+def placed(ms):
+    """Placement only: every hidden noon of the reading as performed, the letter after it and where its
+    nasal lies; the words, the stops and every sound's start and end.  Nothing that judges."""
+    an = ms.an
+    words = an.utterance.words
+    order = sorted(ms.segs, key=lambda g: g.start)
+    pos = {g.phone_index: g for g in order}
+    sites = []
+    for inst in an.instances:
+        if inst.rule_id != "noon_ikhfa" or not inst.phone_idx:
+            continue
+        i = inst.phone_idx[0]
+        nx = next_sound(an.phones, i)
+        d = dict(word=inst.word, char=inst.char, word_text=words[inst.word], next=None if nx is None else nx.sym,
+                 next_word=None if nx is None else nx.word, next_word_text=None if nx is None else words[nx.word], found=i in pos)
+        if i in pos:
+            d.update(n0=float(pos[i].start), n1=float(pos[i].end))
+        sites.append(d)
+    return dict(sites=sites, words=list(words), expected=reading.expected_chars(an), stops=list(ms.pauses),
+                first_word=getattr(ms.span, "first_word", None), last_word=getattr(ms.span, "last_word", None),
+                segs=[[g.label, round(float(g.start), 3), round(float(g.end), 3), an.phones[g.phone_index].word] for g in order])
+
+
+def main(model, cache, lst, root, out, max_sec="75", threads="4", mode=""):
+    assert mode in ("", "placement"), mode
+    placement = mode == "placement"
     torch.set_num_threads(int(threads))
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     al = muaalem_aligner(model, cache_dir=cache)
-    det = PhonemeDetector()
+    det = None if placement else PhonemeDetector()
     asr = Assessor(al, mode="teacher", phonemes=det, norms=N.Norms.load(), route="shatibiyyah", abstain=None)
     items = json.load(open(lst))
+    items = items["recordings"] if isinstance(items, dict) else items
     t0 = time.time(); n = 0
     for o in items:
         f = out / (name_of(o["file"]) + ".json")
@@ -91,7 +125,7 @@ def main(model, cache, lst, root, out, max_sec="75", threads="4"):
             if len(y) / 16000 > float(max_sec):
                 rec.update(status="too long", duration=len(y) / 16000, notes=[f"longer than {max_sec} s: not read"])
             else:
-                rec.update(record(asr, al, det, y, o["surah"], o["ayah"]))
+                rec.update(record(asr, al, det, y, o["surah"], o["ayah"], placement))
         except Exception as e:                  # noqa: BLE001  (one bad recording must not stop the run)
             rec.update(status="failed", notes=[f"{type(e).__name__}: {e}"])
         f.write_text(json.dumps(rec, ensure_ascii=False))
