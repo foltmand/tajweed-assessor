@@ -1,0 +1,126 @@
+{
+ "model": "microsoft/wavlm-base-plus-sv",
+ "revision": "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e",
+ "seconds": 20.0,
+ "linkage": "average",
+ "distance": "cosine",
+ "seed": 20261223,
+ "cap": 8,
+ "sets": {
+  "qdat": {
+   "recordings": 1397,
+   "with_reader_id": 1397,
+   "used": 1174,
+   "readers": 152
+  },
+  "recordquran": {
+   "recordings": 169,
+   "with_reader_id": 169,
+   "used": 169,
+   "readers": 36
+  },
+  "retasy": {
+   "recordings": 87,
+   "with_reader_id": 63,
+   "used": 63,
+   "readers": 32
+  }
+ },
+ "threshold": 0.05,
+ "on_all_readers": {
+  "threshold": 0.05,
+  "agreement": 0.5789,
+  "by_set": {
+   "qdat": {
+    "agreement": 0.761,
+    "groups": 206,
+    "readers": 152,
+    "recordings": 1174
+   },
+   "recordquran": {
+    "agreement": 0.2785,
+    "groups": 52,
+    "readers": 36,
+    "recordings": 169
+   },
+   "retasy": {
+    "agreement": 0.6972,
+    "groups": 44,
+    "readers": 32,
+    "recordings": 63
+   }
+  },
+  "groups": 302,
+  "readers": 220,
+  "count_error": 0.3727
+ },
+ "check": [
+  {
+   "set_on": "half 1",
+   "used_on": "half 2",
+   "threshold": 0.05,
+   "agreement": 0.6384,
+   "by_set": {
+    "qdat": {
+     "agreement": 0.7986,
+     "groups": 114,
+     "readers": 76,
+     "recordings": 581
+    },
+    "recordquran": {
+     "agreement": 0.3726,
+     "groups": 25,
+     "readers": 18,
+     "recordings": 96
+    },
+    "retasy": {
+     "agreement": 0.7438,
+     "groups": 24,
+     "readers": 16,
+     "recordings": 35
+    }
+   },
+   "groups": 163,
+   "readers": 110,
+   "count_error": 0.4818
+  },
+  {
+   "set_on": "half 2",
+   "used_on": "half 1",
+   "threshold": 0.05,
+   "agreement": 0.5918,
+   "by_set": {
+    "qdat": {
+     "agreement": 0.8003,
+     "groups": 103,
+     "readers": 76,
+     "recordings": 593
+    },
+    "recordquran": {
+     "agreement": 0.3522,
+     "groups": 32,
+     "readers": 18,
+     "recordings": 73
+    },
+    "retasy": {
+     "agreement": 0.6228,
+     "groups": 21,
+     "readers": 16,
+     "recordings": 28
+    }
+   },
+   "groups": 156,
+   "readers": 110,
+   "count_error": 0.4182
+  }
+ ],
+ "lines": {
+  "agreement_at_least": 0.8,
+  "count_within": 0.2
+ },
+ "passes": false,
+ "thresholds_of_the_check": [
+  0.05,
+  0.05
+ ]
+}

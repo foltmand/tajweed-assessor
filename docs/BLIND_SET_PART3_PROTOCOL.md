@@ -114,15 +114,27 @@ Reported: counts only. Recordings and places, identical audio removed, how many 
 - More than the teachers can: where two teachers disagree, no system can be called right or wrong.
 - Whether voices are people. Two people who sound alike count as one voice, and one person on two phones may count as two.
 
-## 12. Commands
+## 12. Amendments
+
+**A1, 23 Dec. Made after the check of section 7 on the readers with ids, and before any recording of this set was given to a voice model.**
+
+The check failed for `microsoft/wavlm-base-plus-sv`. On the two held-out halves the agreement is 0.64 and 0.59 (line: 0.8), and the method finds 48% and 42% too many groups (line: 20%). The pair distances show why: for a good share of pairs that model cannot tell one reader from two (equal error rate 6% in QDAT, 16% in RecordQuran, 9% in RetaSy). Its speaker head was trained on 1,211 speakers.
+
+By the rule as written, no groups would be written now. Before that is accepted, one more model is tried under the same check: the WeSpeaker ResNet34 (`Wespeaker/wespeaker-voxceleb-resnet34-LM`, revision `f0c48c298fd835726c27956a5d617bad7115627e`, CC BY 4.0, trained on 5,994 speakers), run from its ONNX file on 80 mel bands with the mean over time removed, as its authors run it.
+
+Everything else stays: the first 20 seconds of a recording, the same sample of readers, the same halves, the same grid, average linkage on the cosine distance, the same two lines. If it passes, its threshold is frozen and pushed before this set is grouped. If it fails, no groups are written, and no third model is tried.
+
+A second model tried after the first was seen to fail makes the check a little easier to pass than it reads. The report says so.
+
+## 13. Commands
 
 ```sh
 python scripts/ikhfa/part3_cols.py REVISION COLS.json                            # done before this file: the columns that are not audio
 python scripts/ikhfa/part3_select.py COLS.json scripts/ikhfa/part3_list.json     # done before this file: the 985 rows and their places
 python scripts/ikhfa/part3_fetch.py scripts/ikhfa/part3_list.json SHARDS AUDIO   # the selected rows' audio, shard by shard
 python scripts/ikhfa/sites.py MODEL CACHE scripts/ikhfa/part3_list.json AUDIO SITES 75 2 placement   # where each nasal lies, nothing else
-python scripts/ikhfa/voices.py embed LIST.json AUDIO_ROOT OUT.npz                # one embedding per recording
-python scripts/ikhfa/voices.py fit scripts/ikhfa/voices_frozen.json NAME=EMB.npz,READERS.json ...     # threshold from readers with ids
+python scripts/ikhfa/voices.py embed LIST.json AUDIO_ROOT OUT.npz 4 capped MODEL   # one embedding per recording (embed-qdat for QDAT)
+python scripts/ikhfa/voices.py fit scripts/ikhfa/voices_frozen.json qdat=Q.npz recordquran=R.npz retasy=T.npz   # threshold from readers with ids
 python scripts/ikhfa/voices.py group scripts/ikhfa/voices_frozen.json EMB.npz VOICES.json            # this set, after the frozen file is pushed
 python scripts/ikhfa/kit3.py OUT SITES AUDIO scripts/ikhfa/part3_list.json --voices VOICES.json --zips
 python scripts/ikhfa/kit3_score.py OUT/_analyst/PRIVATE_key.csv A.csv [B.csv]    # teachers against themselves and each other only

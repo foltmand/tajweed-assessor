@@ -25,8 +25,9 @@ for k in sorted({r["shard"] for r in recs}):
     if all((audio_dir / r["file"]).exists() for r in want.values()):
         print("shard", k, "already done", flush=True); continue
     f = shards_dir / f"train-{k:05d}-of-00008.parquet"
-    subprocess.run(["curl", "-sS", "-L", "--fail", "--retry", "4", "--retry-delay", "5", "-C", "-", "-A", "dataset-survey/1.0",
-                    "-o", str(f), url % k], check=True)
+    # a transfer that is cut off is taken up again where it stopped (-C -), up to 8 times
+    subprocess.run(["curl", "-sS", "-L", "--fail", "--retry", "8", "--retry-delay", "5", "--retry-all-errors", "-C", "-",
+                    "-A", "dataset-survey/1.0", "-o", str(f), url % k], check=True)
     pf = pq.ParquetFile(f)
     row0, n = 0, 0
     for g in range(pf.metadata.num_row_groups):
