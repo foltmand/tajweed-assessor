@@ -21,6 +21,7 @@ The scripts behind [`docs/IKHFA_HELD_NOON.md`](../../docs/IKHFA_HELD_NOON.md). T
 | `kit.py`, `kit_kappa.py` | The blind set for two teachers, and kappa from the labels they return. |
 | `sites.py`, `riwayah.py`, `kit2.py`, `kit2_score.py` | The second part of the blind set, made after the study: the noon before ta in other words and other readers (RecordQuran, RetaSy). `sites.py` finds every hidden noon in a recording of an ayah and what the module says there; `riwayah.py` tells from the heard script which readers drop the hamza the Warsh way; `kit2.py` cuts the clips and writes the label pages; `kit2_score.py` reads the returned labels. |
 | `prelabel.py`, `nasal_layer.py`, `prelabel_frozen.json`, `prelabel_frozen.npz`, `prelabel_development_scores.npz` | The model's pre-labels for the teachers' sets, by the rules of [`docs/PRELABEL_PROTOCOL.md`](../../docs/PRELABEL_PROTOCOL.md): a score from layer 4 over the nasal alone, frozen from the development speakers, the gates on certified readings, and the pre-label of every clip. `nasal_layer.py` reads that layer at each placed nasal of a recording. `kit2.py --prelabels` splits the second set by them, and `kit2_score.py` and `kit_kappa.py` decide from the teachers' labels whether a pre-label stands. |
+| `part3_cols.py`, `part3_select.py`, `part3_list.json`, `part3_fetch.py`, `voices.py`, `voices_frozen.json`, `voices_look.py`, `kit3.py`, `kit3_score.py` | The third part of the blind set: a sealed test set from app users' recordings, by the rules of [`docs/BLIND_SET_PART3_PROTOCOL.md`](../../docs/BLIND_SET_PART3_PROTOCOL.md). `part3_select.py` lists every recording whose verse has a noon before ta, `part3_fetch.py` downloads them, `sites.py ... placement` finds each nasal and writes nothing that judges it, `voices.py` estimates how many voices the recordings hold (threshold frozen on readers with ids first), `voices_look.py` compares the largest groups with known readers, `kit3.py` builds the pages, the key, the held zips and a copy of the recordings, and `kit3_score.py` compares the teachers with themselves and each other. |
 | `single_measures.py` | Each measure on its own, development speakers. |
 | `posthoc.py`, `effect.py`, `share_detail.py` | Looked at after the tests, nothing set from them: scores by group, the rule's effect on every QDAT clip, and what the model's output holds over the nasal. |
 | `render_examples.py`, `render_scores.py`, `render_curve.py` | The pictures in the report. |
@@ -73,5 +74,18 @@ python kit2_score.py OUT/_analyst/PRIVATE_key.csv labels2_A.csv labels2_B.csv   
 ```
 
 With the model's pre-labels (`docs/PRELABELS.md`): `prelabel.py places` writes `PRELABELS.csv` for a built set, and the set is built again with `--prelabels PRELABELS.csv --thin clear,hidden --audit 0.2`. The same clips come out, the second page is split into the teachers' page and a page held back, and the key gains the pre-label columns. `kit_kappa.py ... prelabels=PRELABELS_anta.csv` reads the first set's pre-labels.
+
+The third part of the blind set (a sealed test set; section 10 of the report, "Part 3"). The rules list every command in their last section. In short:
+
+```sh
+python part3_select.py COLS.json part3_list.json                                  # the 985 recordings and their 1,132 places
+python -I part3_fetch.py part3_list.json SHARDS AUDIO                             # their audio
+python sites.py MODEL CACHE part3_list.json AUDIO W/sites 75 2 placement          # where each nasal lies, nothing else
+python voices.py embed part3_list.json AUDIO W/voices.npz 4 all wespeaker-resnet34
+python voices.py group voices_frozen.json W/voices.npz W/voices.json FETCHED.json # after voices_frozen.json is pushed
+python kit3.py OUT W/sites AUDIO part3_list.json --fetched FETCHED.json --voices W/voices.json --zips --keep-recordings \
+               --font FONT.woff2 --font-licence FONT_LICENCE
+python kit3_score.py OUT/_analyst/PRIVATE_key.csv labels3_A.csv labels3_B.csv     # teachers only; a system is scored by section 10 of the rules
+```
 
 `QDAT_ROWS_B.pkl` is the module's stored verdict on every QDAT clip (project files, `validation-results/ikhfa-kinds/`).

@@ -1,0 +1,92 @@
+{
+ "model": "Wespeaker/wespeaker-voxceleb-resnet34-LM",
+ "threshold": 0.32,
+ "recordings": 169,
+ "reader_ids": 36,
+ "voice_groups": 47,
+ "groups_that_hold_most_of_more_than_one_reader_id": [
+  {
+   "reader_ids": 6,
+   "their_recordings_sampled": 48,
+   "of_them_in_this_group": 45,
+   "recordings_of_other_ids_in_this_group": 0,
+   "places_they_hold": 875,
+   "places_by_page": {
+    "first": 120,
+    "more": 755
+   },
+   "their_rank_by_places": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+   ]
+  },
+  {
+   "reader_ids": 2,
+   "their_recordings_sampled": 16,
+   "of_them_in_this_group": 12,
+   "recordings_of_other_ids_in_this_group": 0,
+   "places_they_hold": 73,
+   "places_by_page": {
+    "first": 34,
+    "more": 39
+   },
+   "their_rank_by_places": [
+    5,
+    12
+   ]
+  },
+  {
+   "reader_ids": 2,
+   "their_recordings_sampled": 11,
+   "of_them_in_this_group": 11,
+   "recordings_of_other_ids_in_this_group": 0,
+   "places_they_hold": 14,
+   "places_by_page": {
+    "first": 14,
+    "more": 0
+   },
+   "their_rank_by_places": [
+    13,
+    18
+   ]
+  },
+  {
+   "reader_ids": 2,
+   "their_recordings_sampled": 11,
+   "of_them_in_this_group": 10,
+   "recordings_of_other_ids_in_this_group": 1,
+   "places_they_hold": 1,
+   "places_by_page": {
+    "first": 1,
+    "more": 0
+   },
+   "their_rank_by_places": [
+    29
+   ]
+  },
+  {
+   "reader_ids": 2,
+   "their_recordings_sampled": 6,
+   "of_them_in_this_group": 4,
+   "recordings_of_other_ids_in_this_group": 0,
+   "places_they_hold": 7,
+   "places_by_page": {
+    "first": 7,
+    "more": 0
+   },
+   "their_rank_by_places": [
+    16,
+    24
+   ]
+  }
+ ],
+ "places": 1117,
+ "places_by_page": {
+  "first": 300,
+  "more": 817
+ }
+}

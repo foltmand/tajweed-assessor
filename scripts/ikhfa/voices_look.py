@@ -7,6 +7,7 @@ a noon, changes a group or names a person, and the result file holds no recordin
 
     python voices_look.py pitch AUDIO_ROOT LIST.json OUT.json [TOP CAP]
     python voices_look.py report VOICES.json EMB.npz PITCH.json KNOWN_EMB.npz KNOWN_PITCH.json OUT.json [LIST.json [FETCHED.json]]
+    python voices_look.py shared EMB.npz FROZEN.json OUT.json [KEY.csv]
 
 pitch    the median pitch of the first SECONDS seconds of each recording (Praat's autocorrelation
          method through Parselmouth, 60 to 500 Hz).  LIST.json as for voices.py.  With TOP and CAP only
@@ -15,6 +16,10 @@ pitch    the median pitch of the first SECONDS seconds of each recording (Praat'
 report   the groups of VOICES.json (voices.py group) against the known readers of KNOWN_EMB.npz
          (voices.py embed) and KNOWN_PITCH.json.  LIST.json (part3_list.json) adds the places a group
          holds, FETCHED.json (part3_fetch.py) the stored formats inside a group.
+shared   a set whose readers have ids (EMB.npz of voices.py embed), grouped at the frozen threshold: the
+         voice groups that hold most of the sampled recordings of more than one reader id.  Such ids
+         may be one person.  With KEY.csv (the private key of part 2) it adds how many places of that
+         set those ids hold.  No id is written.
 """
 import collections, json, sys
 from pathlib import Path
@@ -135,11 +140,51 @@ def report(voices_path, emb_path, pitch_path, known_emb, known_pitch, out, list_
     print(json.dumps(res, indent=1))
 
 
+def shared(emb_path, frozen_path, out, key_path=None):
+    import csv
+    from scipy.cluster.hierarchy import fcluster, linkage
+    d = np.load(emb_path, allow_pickle=False)
+    r = np.array([str(x) for x in d["reader"]])
+    ok = r != ""
+    E, r = d["emb"][ok].astype(float), r[ok]
+    frozen = json.load(open(frozen_path))
+    lab = fcluster(linkage(E, method="average", metric="cosine"), frozen["threshold"], criterion="distance")
+    sampled = collections.Counter(r.tolist())
+    places, pages = collections.Counter(), collections.defaultdict(collections.Counter)
+    if key_path:
+        for k in csv.DictReader(open(key_path, encoding="utf-8")):
+            if k["repeat"] != "True":
+                places[k["speaker"]] += 1
+                pages[k["page"]][k["speaker"]] += 1
+    found = []
+    for l in sorted(set(lab.tolist())):
+        here = collections.Counter(r[lab == l].tolist())
+        ids = [x for x, n in here.items() if 2 * n > sampled[x]]             # ids with most of their sampled recordings in this group
+        if len(ids) > 1:
+            g = dict(reader_ids=len(ids), their_recordings_sampled=sum(sampled[x] for x in ids), of_them_in_this_group=sum(here[x] for x in ids),
+                     recordings_of_other_ids_in_this_group=sum(n for x, n in here.items() if x not in ids))
+            if key_path:
+                g["places_they_hold"] = sum(places[x] for x in ids)
+                g["places_by_page"] = {p: sum(c[x] for x in ids) for p, c in sorted(pages.items())}
+                g["their_rank_by_places"] = sorted(1 + sorted(places.values(), reverse=True).index(places[x]) for x in ids if places[x])
+            found.append(g)
+    found.sort(key=lambda g: -g["of_them_in_this_group"])
+    res = dict(model=frozen["model"], threshold=frozen["threshold"], recordings=int(len(r)), reader_ids=len(sampled), voice_groups=len(set(lab.tolist())),
+               groups_that_hold_most_of_more_than_one_reader_id=found)
+    if key_path:
+        res["places"] = sum(places.values())
+        res["places_by_page"] = {p: sum(c.values()) for p, c in sorted(pages.items())}
+    Path(out).write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps(res, indent=1))
+
+
 if __name__ == "__main__":
     cmd, a = sys.argv[1], sys.argv[2:]
     if cmd == "pitch":
         pitch(*a)
     elif cmd == "report":
         report(*a)
+    elif cmd == "shared":
+        shared(*a)
     else:
         sys.exit(__doc__)
