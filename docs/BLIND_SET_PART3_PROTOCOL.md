@@ -126,6 +126,17 @@ Everything else stays: the first 20 seconds of a recording, the same sample of r
 
 A second model tried after the first was seen to fail makes the check a little easier to pass than it reads. The report says so.
 
+**A2, 23 Dec. A look at the voice groups that these rules did not name. Made after the groups were written and before the set was built. It changes no group, page, clip or rule.**
+
+At the frozen threshold the 985 recordings fall into 285 groups, and the largest holds 236 of them. That is 24.0% of the recordings, under the quarter of section 6, so the pages are dealt by voice group as written. A group of that size raises a question the rules did not foresee: is it one voice, or recordings that only share a microphone? Two things were compared with readers whose id is known (`voices_look.py`, `results/part3_voices.json`):
+
+- **How far apart the group's recordings lie in the speaker model.** The middle nine tenths of its pairs lie at 0.17 to 0.38, median 0.26. Pairs of one known RecordQuran reader lie at 0.12 to 0.49, median 0.25, and pairs of two readers at a median of 0.84. A group cut at 0.32 is close-knit by construction, so this says little alone.
+- **How steady the pitch is from one recording to the next.** The median pitch of the first 20 seconds of each recording was measured (Praat's method, 60 to 500 Hz). The middle half of the group's 236 recordings lies within 2.5 semitones. For eight known readers with 26 to 60 recordings each it is 0.4 to 4.3 semitones. For random draws of 236 recordings from the whole set it is 5.1 to 6.8.
+
+So the group behaves as one known reader does. That is not proof. The speaker model hears pitch too, and all 236 recordings have the same stored format (44.1 kHz, two channels), as one person's recordings would and as one version of the app would. Nobody listened.
+
+Nothing of section 5 was read for this. Pitch is taken from the start of a recording, not at any place, and the result file holds no recording and no reader id.
+
 ## 13. Commands
 
 ```sh
@@ -136,6 +147,8 @@ python scripts/ikhfa/sites.py MODEL CACHE scripts/ikhfa/part3_list.json AUDIO SI
 python scripts/ikhfa/voices.py embed LIST.json AUDIO_ROOT OUT.npz 4 capped MODEL   # one embedding per recording (embed-qdat for QDAT)
 python scripts/ikhfa/voices.py fit scripts/ikhfa/voices_frozen.json qdat=Q.npz recordquran=R.npz retasy=T.npz   # threshold from readers with ids
 python scripts/ikhfa/voices.py group scripts/ikhfa/voices_frozen.json EMB.npz VOICES.json            # this set, after the frozen file is pushed
+python scripts/ikhfa/voices_look.py pitch AUDIO LIST.json PITCH.json [TOP CAP]                       # amendment A2: median pitch per recording
+python scripts/ikhfa/voices_look.py report VOICES.json EMB.npz PITCH.json KNOWN_EMB.npz KNOWN_PITCH.json OUT.json LIST.json FETCHED.json
 python scripts/ikhfa/kit3.py OUT SITES AUDIO scripts/ikhfa/part3_list.json --voices VOICES.json --zips
 python scripts/ikhfa/kit3_score.py OUT/_analyst/PRIVATE_key.csv A.csv [B.csv]    # teachers against themselves and each other only
 ```
