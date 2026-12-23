@@ -22,6 +22,7 @@ The scripts behind [`docs/IKHFA_HELD_NOON.md`](../../docs/IKHFA_HELD_NOON.md). T
 | `sites.py`, `riwayah.py`, `kit2.py`, `kit2_score.py` | The second part of the blind set, made after the study: the noon before ta in other words and other readers (RecordQuran, RetaSy). `sites.py` finds every hidden noon in a recording of an ayah and what the module says there; `riwayah.py` tells from the heard script which readers drop the hamza the Warsh way; `kit2.py` cuts the clips and writes the label pages; `kit2_score.py` reads the returned labels. |
 | `prelabel.py`, `nasal_layer.py`, `prelabel_frozen.json`, `prelabel_frozen.npz`, `prelabel_development_scores.npz` | The model's pre-labels for the teachers' sets, by the rules of [`docs/PRELABEL_PROTOCOL.md`](../../docs/PRELABEL_PROTOCOL.md): a score from layer 4 over the nasal alone, frozen from the development speakers, the gates on certified readings, and the pre-label of every clip. `nasal_layer.py` reads that layer at each placed nasal of a recording. `kit2.py --prelabels` splits the second set by them, and `kit2_score.py` and `kit_kappa.py` decide from the teachers' labels whether a pre-label stands. |
 | `part3_cols.py`, `part3_select.py`, `part3_list.json`, `part3_fetch.py`, `voices.py`, `voices_frozen.json`, `voices_look.py`, `kit3.py`, `kit3_score.py` | The third part of the blind set: a sealed test set from app users' recordings, by the rules of [`docs/BLIND_SET_PART3_PROTOCOL.md`](../../docs/BLIND_SET_PART3_PROTOCOL.md). `part3_select.py` lists every recording whose verse has a noon before ta, `part3_fetch.py` downloads them, `sites.py ... placement` finds each nasal and writes nothing that judges it, `voices.py` estimates how many voices the recordings hold (threshold frozen on readers with ids first), `voices_look.py` compares the largest groups with known readers, `kit3.py` builds the pages, the key, the held zips and a copy of the recordings, and `kit3_score.py` compares the teachers with themselves and each other. |
+| `reissue.py` | The labelled sets again for a second teacher (section 10 of the report, "A second copy"). `build` takes the four zips the first teacher received and copies every clip byte for byte under a new name into sets with new numbers, a new order of the clips and new repeats, and writes a private map and keys that hold the repeats of both copies. `translate` turns a returned label file back into the first copy's names, so that `kit_kappa.py`, `kit2_score.py` and `tajweed kappa` score both teachers as they are. With `--listen` the pages also note how often and for how long each clip was played. |
 | `single_measures.py` | Each measure on its own, development speakers. |
 | `posthoc.py`, `effect.py`, `share_detail.py` | Looked at after the tests, nothing set from them: scores by group, the rule's effect on every QDAT clip, and what the model's output holds over the nasal. |
 | `render_examples.py`, `render_scores.py`, `render_curve.py` | The pictures in the report. |
@@ -87,5 +88,21 @@ python kit3.py OUT W/sites AUDIO part3_list.json --fetched FETCHED.json --voices
                --font FONT.woff2 --font-licence FONT_LICENCE
 python kit3_score.py OUT/_analyst/PRIVATE_key.csv labels3_A.csv labels3_B.csv     # teachers only; a system is scored by section 10 of the rules
 ```
+
+A second teacher's copy of the four labelled sets (section 10 of the report, "A second copy"). ZIP is a set's zip as the first teacher received it, KEY its private key:
+
+```sh
+python reissue.py build OUT --copy 2 --seed 20261224 --order anta,first,more,r5 \
+       --anta anta-blind-set_FOR_TEACHERS.zip anta-blind-set/_analyst/PRIVATE_key.csv \
+       --first noon-ta-blind-set_FOR_TEACHERS.zip noon-ta-blind-set/_analyst/PRIVATE_key.csv \
+       --more noon-ta-blind-set-more_FOR_TEACHERS.zip noon-ta-blind-set/_analyst/PRIVATE_key.csv \
+       --r5 teacher-blind-set-r5_FOR_TEACHERS.zip teacher-blind-set-r5/_analyst/PRIVATE_key.csv
+python reissue.py translate OUT/_analyst/MAP_PRIVATE.csv set1_labels_B.csv set1_B.csv            # back to the first copy's names
+python kit_kappa.py OUT/_analyst/KEY_anta.csv labels_A.csv set1_B.csv prelabels=PRELABELS_anta.csv
+python kit2_score.py "OUT/_analyst/KEY_first+more.csv" first_A.csv+more_A.csv set2_B.csv+set3_B.csv
+tajweed kappa --key OUT/_analyst/KEY_r5.csv --teacher A=r5_A.csv --teacher B=set4_B.csv --system system_labels.csv
+```
+
+A third copy adds `--copy 3 --avoid OUT/_analyst/MAP_PRIVATE.csv`, another seed, order and `--prefixes`, so that its repeats are new again.
 
 `QDAT_ROWS_B.pkl` is the module's stored verdict on every QDAT clip (project files, `validation-results/ikhfa-kinds/`).

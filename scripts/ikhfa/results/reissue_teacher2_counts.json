@@ -1,0 +1,107 @@
+{
+ "copy": 2,
+ "seed": 20261224,
+ "gap": 10,
+ "order": [
+  "anta",
+  "first",
+  "more",
+  "r5"
+ ],
+ "record_of_listening": false,
+ "sets": {
+  "1": {
+   "kit": "anta",
+   "clips": 199,
+   "first_time": 179,
+   "repeats": 20,
+   "repeats_drawn_by": "kind_qdat_bench",
+   "repeats_by_stratum": {
+    "hidden": 7,
+    "short_clear": 6,
+    "held_clear": 7
+   },
+   "repeats_in_first_copy": 20,
+   "smallest_gap_between_hearings": 15,
+   "names": "p1000 to p1198",
+   "source_zip": "anta-blind-set_FOR_TEACHERS.zip",
+   "source_zip_sha256": "bb780aa2b5ea53973429e9dc2de8526dc150a830596b34d9dcf641a00c1d5e03",
+   "label_file": "set1_labels_<name>.csv",
+   "storage_key": "tajweed-copy2-set1",
+   "zip": "teacher2-set1.zip",
+   "zip_sha256": "0d9a7600383fd97e9807e53eafb1f9199d8e7a355a4c2622042fc63100d75fe7",
+   "zip_megabytes": 33.0
+  },
+  "2": {
+   "kit": "first",
+   "clips": 320,
+   "first_time": 300,
+   "repeats": 20,
+   "repeats_drawn_by": "at random",
+   "repeats_by_stratum": null,
+   "repeats_in_first_copy": 20,
+   "smallest_gap_between_hearings": 30,
+   "names": "q1000 to q1319",
+   "source_zip": "noon-ta-blind-set_FOR_TEACHERS.zip",
+   "source_zip_sha256": "a363fd7093009f717909f7a4624dbd4fea419aeb192888a2e74f8150eeca58d3",
+   "label_file": "set2_labels_<name>.csv",
+   "storage_key": "tajweed-copy2-set2",
+   "zip": "teacher2-set2.zip",
+   "zip_sha256": "fad24a78048da08406e9598fff7b071968f30629bdb2acfded67cfbe5a2e04ef",
+   "zip_megabytes": 46.0
+  },
+  "3": {
+   "kit": "more",
+   "clips": 403,
+   "first_time": 403,
+   "repeats": 0,
+   "repeats_drawn_by": "at random",
+   "repeats_by_stratum": null,
+   "repeats_in_first_copy": 0,
+   "smallest_gap_between_hearings": null,
+   "names": "r1000 to r1402",
+   "source_zip": "noon-ta-blind-set-more_FOR_TEACHERS.zip",
+   "source_zip_sha256": "2526d08bda0434950acc192c5d19ad00adfb55be15e6733cdf6a18c71140a82e",
+   "label_file": "set3_labels_<name>.csv",
+   "storage_key": "tajweed-copy2-set3",
+   "zip": "teacher2-set3.zip",
+   "zip_sha256": "f87ffdfb53fa30ed75884901911fdf505bee497ef084289f94f8a7f442310b70",
+   "zip_megabytes": 62.0
+  },
+  "4": {
+   "kit": "r5",
+   "clips": 361,
+   "first_time": 334,
+   "repeats": 27,
+   "repeats_drawn_by": "at random",
+   "repeats_by_stratum": null,
+   "repeats_in_first_copy": 27,
+   "smallest_gap_between_hearings": 15,
+   "names": "s1000 to s1360",
+   "source_zip": "teacher-blind-set-r5_FOR_TEACHERS.zip",
+   "source_zip_sha256": "f474e9f1248c174a16883aeb067b2538284f5388ff9d3b3296c3415dd55b54bb",
+   "label_file": "set4_labels_<name>.csv",
+   "storage_key": "tajweed-labels-copy2-set4",
+   "zip": "teacher2-set4.zip",
+   "zip_sha256": "b1bd061e840ee26523801ea85f60b02929a645ac0375349773e92ce6aee09f3c",
+   "zip_megabytes": 37.7
+  }
+ },
+ "keys": {
+  "KEY_anta.csv": {
+   "first_copy_rows": 199,
+   "added_repeats": 20
+  },
+  "KEY_first+more.csv": {
+   "first_copy_rows": 1137,
+   "added_repeats": 20
+  },
+  "KEY_r5.csv": {
+   "first_copy_rows": 361,
+   "added_repeats": 27
+  }
+ },
+ "clips": 1283,
+ "first_time": 1216,
+ "repeats": 67
+}
