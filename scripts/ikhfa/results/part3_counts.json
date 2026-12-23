@@ -1,0 +1,60 @@
+{
+ "source": "appusers",
+ "revision": "eae2dbb47ac763fb2c0cad00c1699f4b58521987",
+ "recordings_listed": 985,
+ "left_out_as_identical_audio": 0,
+ "recordings": 985,
+ "recordings_by_status": {
+  "ok": 985
+ },
+ "places": 1132,
+ "verses": 549,
+ "clips_cut": 1127,
+ "clips_whole": {
+  "place not located": 4,
+  "reader stops between the words": 1
+ },
+ "dealt_by": "voice group",
+ "voice_groups": 285,
+ "clips": 1172,
+ "repeats": 40,
+ "pages": [
+  {
+   "set": 1,
+   "clips": 273,
+   "of_which_repeats": 10,
+   "recordings": 238,
+   "voice_groups": 108,
+   "whole": 1,
+   "minutes": 22.9
+  },
+  {
+   "set": 2,
+   "clips": 351,
+   "of_which_repeats": 10,
+   "recordings": 282,
+   "voice_groups": 12,
+   "whole": 3,
+   "minutes": 29.5
+  },
+  {
+   "set": 3,
+   "clips": 277,
+   "of_which_repeats": 10,
+   "recordings": 226,
+   "voice_groups": 50,
+   "whole": 1,
+   "minutes": 22.5
+  },
+  {
+   "set": 4,
+   "clips": 271,
+   "of_which_repeats": 10,
+   "recordings": 239,
+   "voice_groups": 115,
+   "whole": 0,
+   "minutes": 23.0
+  }
+ ],
+ "hours": 1.63
+}

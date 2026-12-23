@@ -1,0 +1,126 @@
+{
+ "model": "Wespeaker/wespeaker-voxceleb-resnet34-LM",
+ "revision": "f0c48c298fd835726c27956a5d617bad7115627e",
+ "seconds": 20.0,
+ "linkage": "average",
+ "distance": "cosine",
+ "seed": 20261223,
+ "cap": 8,
+ "sets": {
+  "qdat": {
+   "recordings": 1397,
+   "with_reader_id": 1397,
+   "used": 1174,
+   "readers": 152
+  },
+  "recordquran": {
+   "recordings": 169,
+   "with_reader_id": 169,
+   "used": 169,
+   "readers": 36
+  },
+  "retasy": {
+   "recordings": 87,
+   "with_reader_id": 63,
+   "used": 63,
+   "readers": 32
+  }
+ },
+ "threshold": 0.32,
+ "on_all_readers": {
+  "threshold": 0.32,
+  "agreement": 0.7801,
+  "by_set": {
+   "qdat": {
+    "agreement": 0.986,
+    "groups": 157,
+    "readers": 152,
+    "recordings": 1174
+   },
+   "recordquran": {
+    "agreement": 0.3903,
+    "groups": 47,
+    "readers": 36,
+    "recordings": 169
+   },
+   "retasy": {
+    "agreement": 0.9639,
+    "groups": 35,
+    "readers": 32,
+    "recordings": 63
+   }
+  },
+  "groups": 239,
+  "readers": 220,
+  "count_error": 0.0864
+ },
+ "check": [
+  {
+   "set_on": "half 1",
+   "used_on": "half 2",
+   "threshold": 0.32,
+   "agreement": 0.8203,
+   "by_set": {
+    "qdat": {
+     "agreement": 0.993,
+     "groups": 80,
+     "readers": 76,
+     "recordings": 581
+    },
+    "recordquran": {
+     "agreement": 0.5018,
+     "groups": 25,
+     "readers": 18,
+     "recordings": 96
+    },
+    "retasy": {
+     "agreement": 0.966,
+     "groups": 18,
+     "readers": 16,
+     "recordings": 35
+    }
+   },
+   "groups": 123,
+   "readers": 110,
+   "count_error": 0.1182
+  },
+  {
+   "set_on": "half 2",
+   "used_on": "half 1",
+   "threshold": 0.34,
+   "agreement": 0.8319,
+   "by_set": {
+    "qdat": {
+     "agreement": 0.9983,
+     "groups": 77,
+     "readers": 76,
+     "recordings": 593
+    },
+    "recordquran": {
+     "agreement": 0.5422,
+     "groups": 24,
+     "readers": 18,
+     "recordings": 73
+    },
+    "retasy": {
+     "agreement": 0.9552,
+     "groups": 17,
+     "readers": 16,
+     "recordings": 28
+    }
+   },
+   "groups": 118,
+   "readers": 110,
+   "count_error": 0.0727
+  }
+ ],
+ "lines": {
+  "agreement_at_least": 0.8,
+  "count_within": 0.2
+ },
+ "passes": true,
+ "thresholds_of_the_check": [
+  0.32,
+  0.34
+ ]
+}

@@ -1,0 +1,1506 @@
+set,clip,mode,route,status,padded,word_found,share,limit,before,after,flags_before,flags_after,unsure_before,unsure_after,flag_list,package,same
+qdat,95dae92b,teacher,shatibiyyah,ok,0,1,1.32421e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,d3373713,teacher,shatibiyyah,ok,0,1,1.24806e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,2996201c,teacher,shatibiyyah,ok,0,1,5.7868e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,ba21883a,teacher,shatibiyyah,ok,0,1,5.99307e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,e7e97d4e,teacher,shatibiyyah,ok,0,1,1.68875e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c5f8bef2,teacher,shatibiyyah,ok,0,1,7.06585e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8bc7d0c0,teacher,shatibiyyah,ok,0,1,1.84973e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d7c4f020,teacher,shatibiyyah,unassessable,0,0,,,,,0,0,0,0,,,
+qdat,3eb0a8f1,teacher,shatibiyyah,ok,1,1,0.856423,0.0296,flag,flag,6,6,23,23,w9 madd_tabii too_short both seconds; w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds; w13 makharij wrong_phone acoustic gop_peak; w15 madd_arid too_short both seconds,flag,1
+qdat,ff433291,teacher,shatibiyyah,ok,0,1,0.940075,0.0296,flag,flag,6,6,10,10,w8 madd_tabii too_short acoustic seconds; w8 madd_tabii too_short both seconds; w9 madd_tabii too_short both seconds; w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8dcc7f76,teacher,shatibiyyah,ok,0,1,1.47912e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,45bad107,teacher,shatibiyyah,ok,0,1,3.99264e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,22507f9a,teacher,shatibiyyah,ok,0,1,5.26189e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,235c2053,teacher,shatibiyyah,ok,0,1,1.41441e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2c33f7df,teacher,shatibiyyah,ok,0,1,1.91074e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8ddd0dde,teacher,shatibiyyah,ok,0,1,5.23703e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,1b2d24e8,teacher,shatibiyyah,ok,0,1,2.81684e-06,0.0296,ok,ok,1,1,0,0,w8 madd_tabii too_short both seconds,ok,1
+qdat,911a2b79,teacher,shatibiyyah,ok,0,1,2.91959e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9b3bc445,teacher,shatibiyyah,ok,0,1,3.10748e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a80323bf,teacher,shatibiyyah,ok,0,1,2.29357e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a0948bfe,teacher,shatibiyyah,ok,0,1,6.62271e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a0896ea3,teacher,shatibiyyah,ok,0,1,6.40333e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4b33006c,teacher,shatibiyyah,ok,0,1,1.37228e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e7401662,teacher,shatibiyyah,ok,0,1,2.10956e-05,0.0296,ok,ok,0,0,4,4,,ok,1
+qdat,0230d8ae,teacher,shatibiyyah,ok,0,1,2.1776e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,b410cfb5,teacher,shatibiyyah,ok,0,1,5.24728e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,b66a926b,teacher,shatibiyyah,ok,0,1,8.77587e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,11daf56e,teacher,shatibiyyah,ok,0,1,1.6669e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,56ed7945,teacher,shatibiyyah,ok,0,1,1.39221e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,06ce72f0,teacher,shatibiyyah,ok,0,1,1.22527e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,13fd94d2,teacher,shatibiyyah,ok,0,1,1.42097e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,48565522,teacher,shatibiyyah,ok,0,1,1.44133e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7c83c97f,teacher,shatibiyyah,ok,0,1,3.23517e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,8a374bf1,teacher,shatibiyyah,ok,0,1,1.62268e-06,0.0296,ok,ok,0,0,4,4,,ok,1
+qdat,59684ed0,teacher,shatibiyyah,ok,0,1,1.43264e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,82b49f02,teacher,shatibiyyah,ok,0,1,1.31404e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,25d74cc6,teacher,shatibiyyah,ok,0,1,0.995731,0.0296,flag,flag,2,2,3,3,w8 madd_tabii too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3be947c1,teacher,shatibiyyah,ok,0,1,0.985324,0.0296,unsure,flag,0,1,4,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,289cbb94,teacher,shatibiyyah,ok,0,1,0.493571,0.0296,ok,flag,0,1,5,5,w13 noon_ikhfa no_nasal phonemes plain_noon_share,flag,1
+qdat,2576cb16,teacher,shatibiyyah,ok,0,1,2.66879e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,074ed94f,teacher,shatibiyyah,ok,0,1,2.20745e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3e4838a9,teacher,shatibiyyah,ok,0,1,4.37682e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a0818faa,teacher,shatibiyyah,ok,0,1,2.17541e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,189f23fc,teacher,shatibiyyah,ok,0,1,1.19505e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0b030bd7,teacher,shatibiyyah,ok,0,1,0.99663,0.0296,unsure,flag,0,1,1,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,6a362423,teacher,shatibiyyah,ok,0,1,4.37183e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0bc02b5c,teacher,shatibiyyah,ok,0,1,0.994638,0.0296,flag,flag,2,2,0,0,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3cd6edf4,teacher,shatibiyyah,ok,0,1,0.989703,0.0296,flag,flag,1,1,1,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,d4f42912,teacher,shatibiyyah,ok,0,1,2.23311e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,7d15cbf1,teacher,shatibiyyah,ok,0,1,0.000119561,0.0296,flag,flag,2,2,5,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,af674a3e,teacher,shatibiyyah,ok,0,1,0.000241722,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,f857c8f9,teacher,shatibiyyah,ok,0,1,0.000268628,0.0296,unsure,unsure,0,0,5,5,,unsure,1
+qdat,e2425ecb,teacher,shatibiyyah,ok,0,1,0.912703,0.0296,unsure,flag,1,2,2,1,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,d591d76c,teacher,shatibiyyah,ok,0,1,0.993695,0.0296,flag,flag,2,2,4,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,108960e3,teacher,shatibiyyah,ok,0,1,0.00708497,0.0296,unsure,unsure,2,2,4,4,w8 madd_tabii too_short both seconds; w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,fbf34d16,teacher,shatibiyyah,ok,0,1,2.12288e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,202690ee,teacher,shatibiyyah,ok,0,1,1.39254e-06,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,0f9af592,teacher,shatibiyyah,ok,0,1,1.32049e-06,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,0466bb7d,teacher,shatibiyyah,ok,0,1,2.58484e-06,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,735dcbad,teacher,shatibiyyah,ok,0,1,0.997337,0.0296,flag,flag,2,2,5,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,700d2915,teacher,shatibiyyah,ok,0,1,0.948386,0.0296,unsure,flag,1,2,5,4,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1f138ef7,teacher,shatibiyyah,ok,0,1,0.996314,0.0296,unsure,flag,1,2,5,4,w8 madd_tabii too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,26e0af72,teacher,shatibiyyah,ok,0,1,1.19505e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ddc1d347,teacher,shatibiyyah,ok,0,1,0.99663,0.0296,unsure,flag,0,1,1,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,85f81a56,teacher,shatibiyyah,ok,0,1,1.29165e-05,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,a46ccaa7,teacher,shatibiyyah,ok,0,1,1.9647e-06,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,934609f4,teacher,shatibiyyah,ok,0,1,3.71609e-06,0.0296,ok,ok,1,1,3,3,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,61cbea99,teacher,shatibiyyah,ok,0,1,4.64571e-06,0.0296,ok,ok,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,cf07e6fd,teacher,shatibiyyah,ok,0,1,0.837409,0.0296,flag,flag,2,2,10,10,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,db0ce3d7,teacher,shatibiyyah,ok,0,1,0.92061,0.0296,flag,flag,3,3,9,9,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f7b13ce4,teacher,shatibiyyah,ok,0,1,0.961361,0.0296,flag,flag,1,1,6,6,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,84f0bbd6,teacher,shatibiyyah,ok,0,1,0.99575,0.0296,flag,flag,4,4,9,9,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b987b23a,teacher,shatibiyyah,ok,0,1,0.981042,0.0296,flag,flag,4,4,8,8,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,d14e2c8c,teacher,shatibiyyah,ok,1,1,0.976352,0.0296,flag,flag,3,3,15,15,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8c578845,teacher,shatibiyyah,ok,0,1,0.885975,0.0296,flag,flag,4,4,11,11,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds; w15 madd_arid too_short both seconds,flag,1
+qdat,369bf704,teacher,shatibiyyah,ok,0,1,3.87165e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b22be4fe,teacher,shatibiyyah,ok,0,1,2.17886e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,af220a7e,teacher,shatibiyyah,ok,0,1,3.79126e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6a22d5b8,teacher,shatibiyyah,ok,0,1,0.99989,0.0296,unsure,flag,1,2,5,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3585858d,teacher,shatibiyyah,ok,0,1,0.999706,0.0296,unsure,flag,1,2,3,2,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,5c311296,teacher,shatibiyyah,ok,0,1,0.999832,0.0296,unsure,flag,1,2,6,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a6e05f6c,teacher,shatibiyyah,ok,0,1,0.783246,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,fc4be4fc,teacher,shatibiyyah,ok,0,1,0.948772,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,563c47ab,teacher,shatibiyyah,ok,0,1,0.794575,0.0296,flag,flag,1,1,4,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,27239044,teacher,shatibiyyah,ok,0,1,0.682885,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,43f5ee05,teacher,shatibiyyah,ok,0,1,1.86315e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,19f4e742,teacher,shatibiyyah,ok,0,1,8.68273e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,484779e8,teacher,shatibiyyah,ok,0,1,3.01553e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,d87606ae,teacher,shatibiyyah,ok,0,1,3.7179e-05,0.0296,ok,ok,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,1a618604,teacher,shatibiyyah,ok,0,1,1.39845e-05,0.0296,unsure,unsure,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,ceb2759e,teacher,shatibiyyah,ok,0,1,0.000331371,0.0296,ok,ok,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,bc0d92a1,teacher,shatibiyyah,ok,0,1,1.51667e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0a7eb5d7,teacher,shatibiyyah,ok,0,1,1.32182e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,60e610f3,teacher,shatibiyyah,ok,0,1,1.62729e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,857a64e7,teacher,shatibiyyah,ok,0,1,1.43535e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,47b481fd,teacher,shatibiyyah,ok,0,1,2.22996e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1673d0d6,teacher,shatibiyyah,ok,0,1,2.30317e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,613a2a0e,teacher,shatibiyyah,ok,0,1,1.57098e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e0fee85a,teacher,shatibiyyah,ok,0,1,2.11058e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d6dd4782,teacher,shatibiyyah,ok,0,1,8.50257e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9223e7e3,teacher,shatibiyyah,ok,0,1,7.52768e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f0d502f7,teacher,shatibiyyah,ok,1,1,0.945608,0.0296,flag,flag,2,2,11,11,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,adc7aaf2,teacher,shatibiyyah,ok,0,1,0.641135,0.0296,unsure,flag,3,4,9,8,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,c4aa5de4,teacher,shatibiyyah,ok,1,1,0.902839,0.0296,flag,flag,5,5,14,14,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds; w14 shaddah not_geminated acoustic seconds,flag,1
+qdat,34ec989b,teacher,shatibiyyah,ok,1,1,0.895262,0.0296,flag,flag,5,5,28,28,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w12 short_vowel wrong_phone acoustic gop_peak; w13 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0468ce2b,teacher,shatibiyyah,ok,0,1,1.09737e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e15e9bf2,teacher,shatibiyyah,ok,0,1,2.49715e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,98e95e0d,teacher,shatibiyyah,ok,0,1,2.92956e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a59ad3a5,teacher,shatibiyyah,ok,0,1,1.11966e-05,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,24a68cb4,teacher,shatibiyyah,ok,0,1,6.8766e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,740e5068,teacher,shatibiyyah,ok,0,1,3.02823e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,97d63d1f,teacher,shatibiyyah,ok,0,1,0.99934,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,9e0783c7,teacher,shatibiyyah,ok,0,1,1.15489e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,4ff83496,teacher,shatibiyyah,ok,0,1,0.99889,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f473eb40,teacher,shatibiyyah,ok,0,1,5.25423e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,39c0e661,teacher,shatibiyyah,ok,0,1,0.995517,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1324d689,teacher,shatibiyyah,ok,0,1,3.03038e-05,0.0296,unsure,unsure,0,0,5,5,,unsure,1
+qdat,6c64870f,teacher,shatibiyyah,ok,0,1,0.986293,0.0296,flag,flag,2,2,2,2,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,129dafc0,teacher,shatibiyyah,ok,0,1,6.59596e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,b867b004,teacher,shatibiyyah,ok,0,1,2.9888e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e07e9de6,teacher,shatibiyyah,ok,0,1,2.97765e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,bec76e11,teacher,shatibiyyah,ok,0,1,1.26597e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4bc9c018,teacher,shatibiyyah,ok,0,1,2.07248e-05,0.0296,ok,ok,1,1,8,8,w10 short_vowel wrong_phone acoustic gop_peak,ok,1
+qdat,09e7c2b4,teacher,shatibiyyah,ok,0,1,2.05648e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,9b397753,teacher,shatibiyyah,ok,0,1,0.000186899,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,5c221746,teacher,shatibiyyah,ok,0,1,4.36809e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6b61d817,teacher,shatibiyyah,ok,0,1,8.08512e-06,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,d7562f7d,teacher,shatibiyyah,ok,0,1,3.03711e-05,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,ff205a99,teacher,shatibiyyah,ok,0,1,1.72308e-05,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,02f7450a,teacher,shatibiyyah,ok,0,1,8.7337e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f0d2f12f,teacher,shatibiyyah,ok,0,1,1.17321e-05,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,b1bab4a6,teacher,shatibiyyah,ok,0,1,0.760426,0.0296,unsure,flag,1,2,4,3,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,cb60c294,teacher,shatibiyyah,ok,0,1,2.77104e-05,0.0296,ok,ok,0,0,5,5,,ok,1
+qdat,5435cf2d,teacher,shatibiyyah,ok,0,1,7.86075e-06,0.0296,unsure,unsure,1,1,3,3,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,f7d64751,teacher,shatibiyyah,ok,0,1,0.145914,0.0296,flag,flag,1,1,4,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,4e06d0c0,teacher,shatibiyyah,ok,0,1,1.2904e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,166e51e7,teacher,shatibiyyah,ok,0,1,1.03628e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9c5060f5,teacher,shatibiyyah,ok,0,1,1.83083e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,af19d437,teacher,shatibiyyah,ok,0,1,2.38502e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,35e1a3ee,teacher,shatibiyyah,ok,0,1,1.49725e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,84e5b26f,teacher,shatibiyyah,ok,0,1,2.54174e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b7cd39c1,teacher,shatibiyyah,ok,0,1,6.11429e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b5c592a8,teacher,shatibiyyah,ok,0,1,1.29438e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1abbcca8,teacher,shatibiyyah,ok,0,1,2.15493e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b7bcc25e,teacher,shatibiyyah,ok,0,1,9.94678e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,775ccd14,teacher,shatibiyyah,ok,0,1,2.61705e-05,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,79eca144,teacher,shatibiyyah,ok,0,1,1.19708e-05,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,d703abc6,teacher,shatibiyyah,ok,0,1,7.355e-06,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,2bfab6c8,teacher,shatibiyyah,ok,0,1,1.3716e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,13eab1bf,teacher,shatibiyyah,ok,0,1,6.672e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,52b58576,teacher,shatibiyyah,ok,0,1,1.23838e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,793b58d8,teacher,shatibiyyah,ok,0,1,8.24541e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,fe90e50e,teacher,shatibiyyah,ok,0,1,2.77681e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,755e2631,teacher,shatibiyyah,ok,0,1,7.96809e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,299ba22b,teacher,shatibiyyah,ok,0,1,2.1183e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8a8aef96,teacher,shatibiyyah,ok,0,1,1.92205e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,0c5c0da5,teacher,shatibiyyah,ok,0,1,8.78377e-07,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,367aa714,teacher,shatibiyyah,ok,0,1,2.72599e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,1f62de6b,teacher,shatibiyyah,ok,0,1,2.0342e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,55eb6e77,teacher,shatibiyyah,ok,0,1,3.53777e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9fa4832d,teacher,shatibiyyah,ok,0,1,1.37134e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a5310140,teacher,shatibiyyah,ok,0,1,2.66812e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6a87e045,teacher,shatibiyyah,ok,0,1,3.26732e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7f93c6ba,teacher,shatibiyyah,ok,0,1,1.60718e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,461da8cd,teacher,shatibiyyah,ok,0,1,0.932067,0.0296,unsure,flag,2,3,12,11,w8 madd_tabii too_short both seconds; w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,7a4ae886,teacher,shatibiyyah,ok,0,1,0.993476,0.0296,flag,flag,3,3,4,4,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f9a26abb,teacher,shatibiyyah,ok,0,1,0.956102,0.0296,unsure,flag,1,2,10,9,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,74c5ab11,teacher,shatibiyyah,ok,0,1,0.895487,0.0296,unsure,flag,1,2,14,13,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b6f0f81d,teacher,shatibiyyah,ok,0,1,0.000356118,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,1f5647ad,teacher,shatibiyyah,ok,0,1,0.99615,0.0296,flag,flag,1,1,2,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,74faa1d1,teacher,shatibiyyah,ok,0,1,0.997585,0.0296,flag,flag,1,1,4,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,19cb9e07,teacher,shatibiyyah,ok,0,1,2.12442e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,34accf03,teacher,shatibiyyah,ok,0,1,0.000314856,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0509e77a,teacher,shatibiyyah,ok,0,1,9.3841e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,80a5a47a,teacher,shatibiyyah,ok,1,1,0.999078,0.0296,unsure,flag,1,2,4,3,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,35ccebfe,teacher,shatibiyyah,ok,0,1,0.995305,0.0296,flag,flag,2,2,5,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,63422cd3,teacher,shatibiyyah,ok,0,1,0.907008,0.0296,flag,flag,2,2,3,3,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b1a27d46,teacher,shatibiyyah,ok,0,1,0.999618,0.0296,flag,flag,1,1,0,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0c1afaa7,teacher,shatibiyyah,ok,0,1,0.999409,0.0296,flag,flag,1,1,1,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ac1a3e2d,teacher,shatibiyyah,ok,0,1,0.999357,0.0296,unsure,flag,0,1,1,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,029b3f37,teacher,shatibiyyah,ok,0,1,4.90017e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c0336230,teacher,shatibiyyah,ok,0,1,2.11083e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d953c94e,teacher,shatibiyyah,ok,0,1,8.72448e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,af7e13ff,teacher,shatibiyyah,ok,0,1,1.98796e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,56d3865e,teacher,shatibiyyah,ok,0,1,1.16571e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,eefa6244,teacher,shatibiyyah,ok,0,1,2.40852e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,21e96207,teacher,shatibiyyah,ok,0,1,3.71382e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,6367424b,teacher,shatibiyyah,ok,0,1,2.70986e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,95405b43,teacher,shatibiyyah,ok,0,1,3.68801e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2c1b3977,teacher,shatibiyyah,ok,0,1,2.29374e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8a39bd76,teacher,shatibiyyah,ok,0,1,1.77486e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,9bc52079,teacher,shatibiyyah,ok,0,1,2.40504e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,eb2936b3,teacher,shatibiyyah,ok,0,1,2.43461e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,15062502,teacher,shatibiyyah,ok,0,1,3.06806e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6b5ae528,teacher,shatibiyyah,ok,0,1,5.2174e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,369a4731,teacher,shatibiyyah,ok,0,1,3.34818e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,1763e323,teacher,shatibiyyah,ok,0,1,1.52932e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,6d2c0519,teacher,shatibiyyah,ok,0,1,1.21647e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,59fa7eb6,teacher,shatibiyyah,ok,0,1,1.29335e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,e5b76280,teacher,shatibiyyah,ok,0,1,1.56285e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,8bf39486,teacher,shatibiyyah,ok,0,1,1.22588e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,635bc560,teacher,shatibiyyah,ok,0,1,2.19121e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,7fe073b6,teacher,shatibiyyah,ok,0,1,4.62014e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6cbfcab4,teacher,shatibiyyah,ok,0,1,4.00418e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8bec4a3e,teacher,shatibiyyah,ok,0,1,3.22126e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,aae4c45a,teacher,shatibiyyah,ok,0,1,2.81025e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,de17f317,teacher,shatibiyyah,ok,0,1,3.1204e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e748a17f,teacher,shatibiyyah,ok,0,1,4.27615e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4dde777c,teacher,shatibiyyah,ok,0,1,0.873321,0.0296,unsure,flag,0,1,5,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,29059bd7,teacher,shatibiyyah,ok,0,1,0.988397,0.0296,unsure,flag,0,1,2,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1945729f,teacher,shatibiyyah,ok,0,1,0.940924,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,e1c62cca,teacher,shatibiyyah,ok,0,1,0.997432,0.0296,unsure,flag,0,1,2,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,fe7de76b,teacher,shatibiyyah,ok,0,1,1.89066e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,08a46e94,teacher,shatibiyyah,ok,0,1,1.34052e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,33fc14f9,teacher,shatibiyyah,ok,0,1,2.86545e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,da558575,teacher,shatibiyyah,ok,0,1,0.998186,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2b0e348a,teacher,shatibiyyah,ok,0,1,0.99661,0.0296,flag,flag,1,1,2,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,dc0c0b40,teacher,shatibiyyah,ok,0,1,0.999313,0.0296,unsure,flag,0,1,2,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,bf1f7daa,teacher,shatibiyyah,ok,0,1,7.22646e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9b6a9bd1,teacher,shatibiyyah,ok,0,1,2.59389e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9080da1a,teacher,shatibiyyah,ok,0,1,1.29177e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,45738fec,teacher,shatibiyyah,ok,0,1,1.24418e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,c5dc041a,teacher,shatibiyyah,ok,0,1,1.22968e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f3bb7c1e,teacher,shatibiyyah,ok,0,1,1.69153e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,d3021536,teacher,shatibiyyah,ok,0,1,8.67688e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,3e7e82ee,teacher,shatibiyyah,ok,0,1,3.83195e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,41b6b9c2,teacher,shatibiyyah,ok,0,1,2.2045e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a5cd6e61,teacher,shatibiyyah,ok,0,1,1.84625e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,a7f7a55a,teacher,shatibiyyah,ok,0,1,1.01614e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,d95adee0,teacher,shatibiyyah,ok,0,1,1.85791e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,855d5e9f,teacher,shatibiyyah,ok,0,1,1.06707e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0e26363f,teacher,shatibiyyah,ok,0,1,1.5184e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,309f16a1,teacher,shatibiyyah,ok,0,1,1.78294e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ba15b6e7,teacher,shatibiyyah,ok,0,1,4.65346e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,ec30089a,teacher,shatibiyyah,ok,0,1,2.65378e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,513127cf,teacher,shatibiyyah,ok,0,1,4.3911e-06,0.0296,ok,ok,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,702a522a,teacher,shatibiyyah,ok,0,1,8.08356e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ee36d1e7,teacher,shatibiyyah,ok,0,1,1.60646e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,342fb6b7,teacher,shatibiyyah,ok,0,1,1.26913e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9aecccec,teacher,shatibiyyah,ok,0,1,9.41854e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,06161012,teacher,shatibiyyah,ok,0,1,0.00118924,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,599d7a94,teacher,shatibiyyah,ok,0,1,1.02456e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,e026db7f,teacher,shatibiyyah,ok,0,1,7.83645e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,294c5794,teacher,shatibiyyah,ok,0,1,2.46613e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,040b9ef6,teacher,shatibiyyah,ok,0,1,1.85461e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a90fa798,teacher,shatibiyyah,ok,0,1,1.9701e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9ee15931,teacher,shatibiyyah,ok,0,1,5.94344e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f8eafa42,teacher,shatibiyyah,ok,0,1,2.10037e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,752266d2,teacher,shatibiyyah,ok,0,1,5.67411e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,05302394,teacher,shatibiyyah,ok,0,1,4.03797e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3c43651e,teacher,shatibiyyah,ok,0,1,2.80323e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,39cd898c,teacher,shatibiyyah,ok,0,1,6.52472e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3bc0c3c1,teacher,shatibiyyah,ok,0,1,4.18342e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f0af5ff4,teacher,shatibiyyah,ok,0,1,0.00021495,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,7d7cf045,teacher,shatibiyyah,ok,0,1,3.34929e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4dfd6405,teacher,shatibiyyah,ok,0,1,0.000132695,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,a3c8dc35,teacher,shatibiyyah,ok,0,1,0.00222126,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6ae842a1,teacher,shatibiyyah,ok,0,1,0.000206227,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e0b54278,teacher,shatibiyyah,ok,0,1,4.63809e-05,0.0296,ok,ok,1,1,0,0,w8 madd_tabii too_short both seconds,ok,1
+qdat,801c6f98,teacher,shatibiyyah,ok,0,1,0.000146929,0.0296,ok,ok,1,1,0,0,w8 madd_tabii too_short both seconds,ok,1
+qdat,6409cc47,teacher,shatibiyyah,ok,0,1,0.999534,0.0296,flag,flag,1,1,5,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a5e98d69,teacher,shatibiyyah,ok,0,1,0.978511,0.0296,unsure,flag,0,1,5,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,bf2613bd,teacher,shatibiyyah,ok,0,1,0.993464,0.0296,unsure,flag,1,2,5,4,w8 madd_tabii too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,cd0ec2f7,teacher,shatibiyyah,ok,0,1,2.59641e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,ff176b38,teacher,shatibiyyah,ok,0,1,4.02742e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,a3361e22,teacher,shatibiyyah,ok,0,1,2.44058e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,baf6ce20,teacher,shatibiyyah,ok,0,1,2.62122e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,4d502900,teacher,shatibiyyah,ok,0,1,7.67936e-05,0.0296,ok,ok,1,1,2,2,w9 madd_tabii too_short acoustic seconds,ok,1
+qdat,c2cb9c43,teacher,shatibiyyah,ok,0,1,4.36342e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,e5d233d4,teacher,shatibiyyah,ok,0,1,4.49435e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,d0c51627,teacher,shatibiyyah,ok,0,1,4.08856e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,1dba82d3,teacher,shatibiyyah,ok,0,1,6.47364e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,3854f242,teacher,shatibiyyah,ok,0,1,5.63104e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,f360829b,teacher,shatibiyyah,ok,0,1,3.63096e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,84c41cec,teacher,shatibiyyah,ok,0,1,7.68335e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,d8569464,teacher,shatibiyyah,ok,0,1,6.75685e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,09792fea,teacher,shatibiyyah,ok,0,1,1.40201e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,226ed2e3,teacher,shatibiyyah,ok,0,1,2.12122e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,2cfdbb9b,teacher,shatibiyyah,ok,0,1,2.35299e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,04f1cbcf,teacher,shatibiyyah,ok,0,1,0.684146,0.0296,flag,flag,3,3,7,7,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,5054099b,teacher,shatibiyyah,ok,0,1,0.867286,0.0296,flag,flag,2,2,7,7,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,975de6d6,teacher,shatibiyyah,ok,1,1,0.854482,0.0296,flag,flag,2,2,7,7,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,cd42369a,teacher,shatibiyyah,ok,0,1,0.839324,0.0296,flag,flag,3,3,4,4,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,d89c350a,teacher,shatibiyyah,ok,0,1,0.561002,0.0296,flag,flag,2,2,5,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8606edd7,teacher,shatibiyyah,ok,0,1,0.968068,0.0296,flag,flag,3,3,6,6,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1b10b55c,teacher,shatibiyyah,ok,0,1,0.97958,0.0296,flag,flag,3,3,10,10,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a16d8827,teacher,shatibiyyah,ok,0,1,4.1224e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,44705f2b,teacher,shatibiyyah,ok,0,1,4.61774e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1efb6717,teacher,shatibiyyah,ok,0,1,1.07053e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ea75c690,teacher,shatibiyyah,ok,0,1,4.09763e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,fc16b18f,teacher,shatibiyyah,ok,0,1,1.03655e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f9446648,teacher,shatibiyyah,ok,0,1,2.78874e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f098a077,teacher,shatibiyyah,ok,0,1,1.70416e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7e427410,teacher,shatibiyyah,ok,0,1,1.76245e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,fdb594ed,teacher,shatibiyyah,ok,0,1,7.85245e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,daccd4a5,teacher,shatibiyyah,ok,0,1,3.15665e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,9bc9e727,teacher,shatibiyyah,ok,0,1,3.27987e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,aef60613,teacher,shatibiyyah,ok,0,1,3.67102e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,09414ada,teacher,shatibiyyah,ok,0,1,4.65824e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6ff91d57,teacher,shatibiyyah,ok,0,1,0.974275,0.0296,unsure,flag,1,2,10,9,w9 madd_tabii too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,4c3909da,teacher,shatibiyyah,ok,0,1,0.98913,0.0296,flag,flag,2,2,7,7,w9 madd_tabii too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,5c2af7c6,teacher,shatibiyyah,ok,0,1,0.911294,0.0296,flag,flag,1,1,11,11,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,fc408fa4,teacher,shatibiyyah,ok,0,1,6.43412e-05,0.0296,unsure,unsure,0,0,7,7,,unsure,1
+qdat,2ce73733,teacher,shatibiyyah,ok,0,1,1.62263e-05,0.0296,unsure,unsure,0,0,5,5,,unsure,1
+qdat,abbe94e6,teacher,shatibiyyah,ok,0,1,0.998359,0.0296,flag,flag,1,1,2,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,e31592bd,teacher,shatibiyyah,ok,0,1,0.000192756,0.0296,unsure,unsure,0,0,6,6,,unsure,1
+qdat,420c1ea8,teacher,shatibiyyah,ok,0,1,8.76984e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,4d639a63,teacher,shatibiyyah,ok,0,1,9.51214e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,ad625b41,teacher,shatibiyyah,ok,0,1,1.90765e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1a28f240,teacher,shatibiyyah,ok,0,1,1.14297e-05,0.0296,ok,ok,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,d2c171b1,teacher,shatibiyyah,ok,0,1,2.18955e-06,0.0296,ok,ok,1,1,5,5,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,36612c80,teacher,shatibiyyah,ok,0,1,5.49293e-06,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,4317b838,teacher,shatibiyyah,ok,0,1,1.07386e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,2c61fd0e,teacher,shatibiyyah,ok,0,1,1.623e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1a01fae0,teacher,shatibiyyah,ok,0,1,6.52417e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,b6eb9116,teacher,shatibiyyah,ok,0,1,1.57359e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4c83d33e,teacher,shatibiyyah,ok,0,1,2.61733e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c00ac906,teacher,shatibiyyah,ok,0,1,1.64438e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,0f4d2512,teacher,shatibiyyah,ok,0,1,0.619535,0.0296,unsure,flag,0,1,2,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a0630063,teacher,shatibiyyah,ok,0,1,0.712442,0.0296,unsure,flag,1,2,4,3,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,9cd0b04b,teacher,shatibiyyah,ok,0,1,0.905264,0.0296,unsure,flag,0,1,1,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,52779efe,teacher,shatibiyyah,ok,0,1,0.0692312,0.0296,unsure,flag,0,1,2,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,e0e2b4a3,teacher,shatibiyyah,ok,0,1,1.8717e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,eea9f5f5,teacher,shatibiyyah,ok,0,1,1.04998e-05,0.0296,ok,ok,1,1,0,0,w8 madd_tabii too_short both seconds,ok,1
+qdat,ca19568c,teacher,shatibiyyah,ok,0,1,6.16992e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,97c4c660,teacher,shatibiyyah,ok,0,1,2.50162e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,52f1c17d,teacher,shatibiyyah,ok,0,1,0.000178192,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short both seconds,unsure,1
+qdat,4bdd05b9,teacher,shatibiyyah,ok,0,1,0.000192756,0.0296,unsure,unsure,0,0,6,6,,unsure,1
+qdat,8eeb68fa,teacher,shatibiyyah,ok,0,1,0.890604,0.0296,flag,flag,2,2,8,8,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b022c276,teacher,shatibiyyah,ok,0,1,0.966435,0.0296,flag,flag,2,2,6,6,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,87942d80,teacher,shatibiyyah,ok,0,1,0.863485,0.0296,flag,flag,3,3,5,5,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,89766c5e,teacher,shatibiyyah,ok,0,1,0.966825,0.0296,unsure,flag,1,2,10,9,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,fa06beba,teacher,shatibiyyah,ok,0,1,3.57208e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,24f59595,teacher,shatibiyyah,ok,0,1,0.000354806,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,dce37ce1,teacher,shatibiyyah,ok,0,1,3.98127e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,fa590062,teacher,shatibiyyah,ok,0,1,0.992289,0.0296,flag,flag,2,2,3,3,w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,30bbf584,teacher,shatibiyyah,ok,0,1,0.997435,0.0296,flag,flag,1,1,6,6,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,99426ab6,teacher,shatibiyyah,ok,0,1,0.680917,0.0296,flag,flag,1,1,9,9,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1ef04aa3,teacher,shatibiyyah,ok,0,1,1.18983e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5e2a4226,teacher,shatibiyyah,ok,0,1,2.0145e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,97ba935f,teacher,shatibiyyah,ok,0,1,1.94644e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,09a3dc66,teacher,shatibiyyah,ok,0,1,0.997675,0.0296,unsure,flag,1,2,2,1,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3e6ba3ed,teacher,shatibiyyah,ok,0,1,5.39094e-06,0.0296,ok,ok,1,1,3,3,w11 madd_munfasil too_short both seconds,ok,1
+qdat,15c6abfe,teacher,shatibiyyah,ok,0,1,0.998644,0.0296,flag,flag,1,1,8,8,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,5f1f85c7,teacher,shatibiyyah,ok,0,1,0.899161,0.0296,flag,flag,6,6,24,24,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds; w14 short_vowel wrong_phone acoustic gop_peak; w14 makharij wrong_phone acoustic gop_peak,flag,1
+qdat,ad49027e,teacher,shatibiyyah,ok,1,1,0.871461,0.0296,flag,flag,3,3,20,20,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds; w15 makharij wrong_phone acoustic gop_peak,flag,1
+qdat,42e47f12,teacher,shatibiyyah,ok,1,1,0.575429,0.0296,flag,flag,3,3,11,11,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,7292a7ed,teacher,shatibiyyah,ok,0,1,0.991893,0.0296,flag,flag,2,2,4,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,29f81c08,teacher,shatibiyyah,ok,0,1,0.813542,0.0296,flag,flag,3,3,6,6,w8 madd_tabii too_short acoustic seconds; w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,fb2fbccd,teacher,shatibiyyah,ok,0,1,0.775666,0.0296,unsure,flag,1,2,8,7,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,24cdec06,teacher,shatibiyyah,ok,0,1,0.000264062,0.0296,unsure,unsure,1,1,3,3,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,8a6ad61c,teacher,shatibiyyah,ok,0,1,0.00715602,0.0296,unsure,unsure,2,2,3,3,w8 madd_tabii too_short acoustic seconds; w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,39bf7919,teacher,shatibiyyah,ok,0,1,3.0409e-06,0.0296,ok,ok,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,f4a55a5c,teacher,shatibiyyah,ok,0,1,0.999886,0.0296,flag,flag,3,3,25,25,w11 short_vowel wrong_phone acoustic gop_peak; w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0ca8144b,teacher,shatibiyyah,ok,0,1,0.991756,0.0296,flag,flag,5,5,15,15,w8 madd_tabii too_long both seconds; w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,819f937f,teacher,shatibiyyah,ok,0,1,6.97437e-07,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,95ba8a24,teacher,shatibiyyah,ok,0,1,2.00596e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,1e9fb084,teacher,shatibiyyah,ok,0,1,1.0176e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,bfbf2c3d,teacher,shatibiyyah,ok,0,1,2.87065e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,2bc8ac84,teacher,shatibiyyah,ok,0,1,6.51416e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,abea9027,teacher,shatibiyyah,ok,0,1,2.4261e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1620943c,teacher,shatibiyyah,ok,0,1,1.36037e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8b2f195e,teacher,shatibiyyah,ok,0,1,2.51062e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e960d7f6,teacher,shatibiyyah,ok,0,1,1.44372e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,81466e67,teacher,shatibiyyah,ok,0,1,5.01246e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,163fa3d4,teacher,shatibiyyah,ok,0,1,3.56088e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e91d27da,teacher,shatibiyyah,ok,0,1,0.999534,0.0296,flag,flag,1,1,1,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,e700d6ac,teacher,shatibiyyah,ok,0,1,9.70508e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,036c6fff,teacher,shatibiyyah,ok,0,1,0.000816362,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,ee97ac6d,teacher,shatibiyyah,ok,0,1,0.997679,0.0296,unsure,flag,1,2,2,1,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,173b466d,teacher,shatibiyyah,ok,0,1,5.52211e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,89eeb4fb,teacher,shatibiyyah,ok,0,1,0.000288001,0.0296,unsure,unsure,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,811115e3,teacher,shatibiyyah,ok,0,1,0.999659,0.0296,unsure,flag,0,1,4,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,fec0c110,teacher,shatibiyyah,ok,0,1,0.999896,0.0296,flag,flag,1,1,6,6,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8affaaff,teacher,shatibiyyah,ok,0,1,0.999667,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,061a07a8,teacher,shatibiyyah,ok,0,1,0.978729,0.0296,unsure,flag,1,2,8,7,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,69faea93,teacher,shatibiyyah,ok,0,1,0.858254,0.0296,unsure,flag,2,3,12,11,w9 madd_tabii too_short both seconds; w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a665b30b,teacher,shatibiyyah,ok,0,1,0.541845,0.0296,unsure,flag,1,2,13,12,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,38108918,teacher,shatibiyyah,ok,0,1,2.26964e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,03c076f4,teacher,shatibiyyah,ok,0,1,1.81636e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,41223cd9,teacher,shatibiyyah,ok,0,1,1.34917e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,549700a1,teacher,shatibiyyah,ok,0,1,0.98662,0.0296,flag,flag,3,3,7,7,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,4a8c138b,teacher,shatibiyyah,ok,0,1,0.965171,0.0296,flag,flag,3,3,10,10,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b57ee055,teacher,shatibiyyah,ok,1,1,0.976116,0.0296,flag,flag,3,3,13,13,w8 madd_tabii too_short both seconds; w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2ff49033,teacher,shatibiyyah,ok,1,1,0.957974,0.0296,flag,flag,3,3,15,15,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,89f2b9a9,teacher,shatibiyyah,ok,0,1,6.06816e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a1c90686,teacher,shatibiyyah,ok,0,1,1.42946e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,99acd978,teacher,shatibiyyah,ok,0,1,5.10351e-06,0.0296,ok,ok,1,1,1,1,w8 madd_tabii too_short both seconds,ok,1
+qdat,80c0ced5,teacher,shatibiyyah,ok,0,1,6.06816e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,cedb1aa7,teacher,shatibiyyah,ok,0,1,1.42946e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,393860af,teacher,shatibiyyah,ok,0,1,5.10351e-06,0.0296,ok,ok,1,1,1,1,w8 madd_tabii too_short both seconds,ok,1
+qdat,41ecfa83,teacher,shatibiyyah,ok,0,1,0.999683,0.0296,flag,flag,1,1,1,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,847ca4bf,teacher,shatibiyyah,ok,0,1,1.53905e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,9055ea93,teacher,shatibiyyah,ok,0,1,1.30615e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8bc9b822,teacher,shatibiyyah,ok,0,1,2.49439e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,255ac03e,teacher,shatibiyyah,ok,0,1,2.5863e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,350ae01a,teacher,shatibiyyah,ok,0,1,2.1227e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e92b8abb,teacher,shatibiyyah,ok,0,1,1.96679e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2d47ce04,teacher,shatibiyyah,ok,0,1,4.91285e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,aac70377,teacher,shatibiyyah,ok,0,1,4.82696e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,831c87b7,teacher,shatibiyyah,ok,0,1,0.00045636,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9f343c66,teacher,shatibiyyah,ok,0,1,0.000837119,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,059a271f,teacher,shatibiyyah,ok,0,1,0.961018,0.0296,flag,flag,2,2,21,21,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,41bf85ad,teacher,shatibiyyah,ok,1,1,0.875527,0.0296,flag,flag,5,5,24,24,w9 madd_tabii too_short both seconds; w10 short_vowel wrong_phone acoustic gop_peak; w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1ba76914,teacher,shatibiyyah,ok,1,1,0.777318,0.0296,flag,flag,5,5,28,28,w10 makharij wrong_phone acoustic gop_peak; w10 short_vowel wrong_phone acoustic gop_peak; w11 madd_munfasil too_short_severe both seconds; w13 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,d1e6c45b,teacher,shatibiyyah,ok,0,1,1.6987e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,d3c4895e,teacher,shatibiyyah,ok,0,1,2.30988e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,63ed9c6e,teacher,shatibiyyah,ok,0,1,2.45857e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,07554ee3,teacher,shatibiyyah,ok,0,1,0.99857,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,75fd24de,teacher,shatibiyyah,ok,0,1,0.998992,0.0296,unsure,flag,1,2,1,0,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,64f845b7,teacher,shatibiyyah,ok,0,1,0.989496,0.0296,unsure,flag,1,2,1,0,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0b36ae9e,teacher,shatibiyyah,ok,0,1,0.999758,0.0296,unsure,flag,1,2,2,1,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b3eb6ebd,teacher,shatibiyyah,ok,0,1,0.00114215,0.0296,unsure,unsure,0,0,4,4,,unsure,1
+qdat,52e1cd83,teacher,shatibiyyah,ok,0,1,0.000314123,0.0296,unsure,unsure,1,1,3,3,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,88250f10,teacher,shatibiyyah,ok,0,1,0.000202282,0.0296,unsure,unsure,1,1,3,3,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,cb7df155,teacher,shatibiyyah,ok,0,1,1.3716e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,23231972,teacher,shatibiyyah,ok,0,1,6.672e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,681c1c27,teacher,shatibiyyah,ok,0,1,1.23838e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,209545b1,teacher,shatibiyyah,ok,0,1,0.993301,0.0296,flag,flag,2,2,5,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,be5a34d1,teacher,shatibiyyah,ok,1,1,0.000170716,0.0296,unsure,unsure,0,0,5,5,,unsure,1
+qdat,ad8f5e1d,teacher,shatibiyyah,ok,0,1,0.976728,0.0296,flag,flag,1,1,5,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f852c34f,teacher,shatibiyyah,ok,0,1,0.932381,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,08c8e368,teacher,shatibiyyah,ok,0,1,0.887824,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2543649c,teacher,shatibiyyah,ok,0,1,0.942012,0.0296,unsure,flag,0,1,2,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3aba9f9c,teacher,shatibiyyah,ok,0,1,0.832418,0.0296,unsure,flag,1,2,3,2,w9 madd_tabii too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8227c6ab,teacher,shatibiyyah,ok,0,1,0.940914,0.0296,unsure,flag,1,2,1,0,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8f9c313d,teacher,shatibiyyah,ok,0,1,2.46403e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1b5675cf,teacher,shatibiyyah,ok,0,1,1.91224e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,27b1d8d9,teacher,shatibiyyah,ok,0,1,2.13831e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1ee48cd6,teacher,shatibiyyah,ok,0,1,3.72018e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,5a7a5e5a,teacher,shatibiyyah,ok,0,1,5.32535e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,a6c02071,teacher,shatibiyyah,ok,0,1,8.24558e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,76546cb8,teacher,shatibiyyah,ok,0,1,0.696484,0.0296,flag,flag,2,2,9,9,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,12b607c4,teacher,shatibiyyah,ok,0,1,0.833743,0.0296,unsure,flag,1,2,7,6,w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0b6c3598,teacher,shatibiyyah,ok,0,1,0.972961,0.0296,flag,flag,2,2,5,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,7a0469bc,teacher,shatibiyyah,ok,0,1,0.82032,0.0296,unsure,flag,0,1,8,7,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,4407aa3f,teacher,shatibiyyah,ok,0,1,6.97453e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4a64bc04,teacher,shatibiyyah,ok,0,1,8.30178e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,8bf0d16c,teacher,shatibiyyah,ok,0,1,2.13831e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d436ef91,teacher,shatibiyyah,unassessable,0,0,,,,,0,0,0,0,,,
+qdat,94a34e95,teacher,shatibiyyah,unassessable,0,0,,,,,0,0,0,0,,,
+qdat,1130b544,teacher,shatibiyyah,ok,0,1,2.14529e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,b7d752bc,teacher,shatibiyyah,ok,0,1,1.18237e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,6fdae92c,teacher,shatibiyyah,ok,0,1,2.06405e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1598eb32,teacher,shatibiyyah,ok,0,1,2.59554e-06,0.0296,ok,ok,1,1,2,2,w8 madd_tabii too_short acoustic seconds,ok,1
+qdat,a1951596,teacher,shatibiyyah,ok,0,1,1.9249e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,4c3959b2,teacher,shatibiyyah,ok,0,1,2.16241e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,05665dc4,teacher,shatibiyyah,ok,0,1,1.41242e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d380091c,teacher,shatibiyyah,ok,0,1,2.71398e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,ef9ccefa,teacher,shatibiyyah,ok,0,1,1.5547e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,57a21d35,teacher,shatibiyyah,ok,0,1,0.993056,0.0296,unsure,flag,0,1,4,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ee5bb495,teacher,shatibiyyah,ok,0,1,0.961573,0.0296,unsure,flag,1,2,8,7,w8 madd_tabii too_short acoustic seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,c17fe57b,teacher,shatibiyyah,ok,0,1,0.00200953,0.0296,unsure,unsure,0,0,5,5,,unsure,1
+qdat,5fe3b98a,teacher,shatibiyyah,ok,0,1,0.961573,0.0296,unsure,flag,1,2,8,7,w8 madd_tabii too_short acoustic seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3ba37124,teacher,shatibiyyah,ok,0,1,0.996398,0.0296,unsure,flag,0,1,5,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,031b27f0,teacher,shatibiyyah,ok,0,1,0.994899,0.0296,unsure,flag,0,1,5,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3b1fc8dd,teacher,shatibiyyah,ok,0,1,0.818229,0.0296,unsure,flag,1,2,4,3,w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,082a23f9,teacher,shatibiyyah,ok,0,1,1.95048e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4eac9f58,teacher,shatibiyyah,ok,0,1,1.58995e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,731315b3,teacher,shatibiyyah,ok,0,1,0.914517,0.0296,unsure,flag,1,2,6,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,5b3e6d9c,teacher,shatibiyyah,ok,0,1,0.980238,0.0296,unsure,flag,1,2,5,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,fc028147,teacher,shatibiyyah,ok,0,1,0.914517,0.0296,unsure,flag,1,2,6,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,23df23e4,teacher,shatibiyyah,ok,0,1,6.78429e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ee4f6c86,teacher,shatibiyyah,ok,0,1,1.66045e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,d18495a4,teacher,shatibiyyah,ok,0,1,4.23276e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,3e62a56b,teacher,shatibiyyah,ok,0,1,1.78677e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,d7659d8d,teacher,shatibiyyah,ok,0,1,4.82696e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,bdb79db6,teacher,shatibiyyah,ok,0,1,7.31274e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4c5b3eac,teacher,shatibiyyah,ok,0,1,0.000837119,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c1b4d0ac,teacher,shatibiyyah,ok,0,1,1.33811e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9eb1ae3e,teacher,shatibiyyah,ok,0,1,0.000138663,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9e5d08da,teacher,shatibiyyah,ok,0,1,1.06979e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,873e3ca6,teacher,shatibiyyah,ok,0,1,6.64137e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,900bf301,teacher,shatibiyyah,ok,0,1,5.01125e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7f754950,teacher,shatibiyyah,ok,0,1,2.17721e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,446f0cc0,teacher,shatibiyyah,ok,0,1,0.00207418,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,062bf489,teacher,shatibiyyah,ok,0,1,4.53442e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,07e242a7,teacher,shatibiyyah,ok,0,1,0.000241333,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ab8429c6,teacher,shatibiyyah,ok,0,1,1.48531e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d24dc6e4,teacher,shatibiyyah,ok,0,1,1.28692e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f36435eb,teacher,shatibiyyah,ok,0,1,6.34847e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,a0f05568,teacher,shatibiyyah,ok,0,1,4.71367e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,766796ff,teacher,shatibiyyah,ok,0,1,3.13431e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6bb0a33d,teacher,shatibiyyah,ok,0,1,1.46558e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d9305cac,teacher,shatibiyyah,ok,0,1,5.95821e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,859d0460,teacher,shatibiyyah,ok,0,1,5.10351e-06,0.0296,ok,ok,1,1,1,1,w8 madd_tabii too_short both seconds,ok,1
+qdat,ed56b3f5,teacher,shatibiyyah,ok,0,1,1.64645e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,9d664a4d,teacher,shatibiyyah,ok,0,1,1.43927e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,96de4fb0,teacher,shatibiyyah,ok,0,1,3.6027e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,015adbc2,teacher,shatibiyyah,ok,0,1,3.3661e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,cd0b27a1,teacher,shatibiyyah,ok,0,1,1.37169e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9061b0e6,teacher,shatibiyyah,ok,0,1,2.39439e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,f696f31d,teacher,shatibiyyah,ok,0,1,1.77933e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,108a8d35,teacher,shatibiyyah,ok,0,1,3.74006e-06,0.0296,ok,ok,1,1,3,3,w8 madd_tabii too_short acoustic seconds,ok,1
+qdat,c812391c,teacher,shatibiyyah,ok,0,1,8.75198e-07,0.0296,ok,ok,1,1,1,1,w8 madd_tabii too_short both seconds,ok,1
+qdat,10ab4ab9,teacher,shatibiyyah,ok,0,1,0.707784,0.0296,flag,flag,1,1,6,6,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,5693fb3a,teacher,shatibiyyah,ok,0,1,0.979065,0.0296,unsure,flag,1,2,5,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,14305f55,teacher,shatibiyyah,ok,0,1,0.97834,0.0296,flag,flag,2,2,4,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,54bee16d,teacher,shatibiyyah,ok,0,1,1.44693e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2bdbdaae,teacher,shatibiyyah,ok,0,1,1.20116e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ef5dd83f,teacher,shatibiyyah,ok,0,1,1.6104e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,840fca92,teacher,shatibiyyah,ok,0,1,2.31298e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,55f305be,teacher,shatibiyyah,ok,0,1,1.90621e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,785e816f,teacher,shatibiyyah,ok,0,1,1.78733e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,eaa2bcb6,teacher,shatibiyyah,ok,0,1,5.11435e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,2ee60a0c,teacher,shatibiyyah,ok,0,1,8.68966e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8aafebec,teacher,shatibiyyah,ok,0,1,6.56662e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5ca8c881,teacher,shatibiyyah,ok,0,1,2.2458e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7c1378f6,teacher,shatibiyyah,ok,0,1,1.84973e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8d9b3a47,teacher,shatibiyyah,ok,0,1,0.999355,0.0296,flag,flag,2,2,12,12,w9 madd_tabii too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8b298484,teacher,shatibiyyah,ok,0,1,0.944036,0.0296,flag,flag,6,6,7,7,w8 madd_tabii too_short acoustic seconds; w9 madd_tabii too_short both seconds; w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds; w14 shaddah not_geminated both seconds,flag,1
+qdat,e644320a,teacher,shatibiyyah,ok,0,1,0.782118,0.0296,flag,flag,7,7,8,8,w8 madd_tabii too_short acoustic seconds; w8 madd_tabii too_short both seconds; w9 madd_tabii too_short both seconds; w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds; w15 madd_arid too_short both seconds,flag,1
+qdat,9f61e6b0,teacher,shatibiyyah,ok,0,1,6.64137e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7bf1dcba,teacher,shatibiyyah,ok,0,1,5.01125e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d49e00e7,teacher,shatibiyyah,ok,0,1,2.17721e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,55e34760,teacher,shatibiyyah,ok,0,1,3.31246e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,05275f1e,teacher,shatibiyyah,ok,0,1,3.26844e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,7cddc2ee,teacher,shatibiyyah,ok,0,1,7.77586e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f688e06b,teacher,shatibiyyah,ok,0,1,3.03749e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e7933b89,teacher,shatibiyyah,ok,0,1,2.91291e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a747d731,teacher,shatibiyyah,ok,0,1,5.15508e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c5e511f3,teacher,shatibiyyah,ok,0,1,3.34191e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b1da6c7e,teacher,shatibiyyah,ok,0,1,1.32e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,07643706,teacher,shatibiyyah,ok,0,1,2.44562e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e16cd707,teacher,shatibiyyah,ok,0,1,1.50207e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ab8bd8d3,teacher,shatibiyyah,ok,0,1,5.07553e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,35828cab,teacher,shatibiyyah,ok,0,1,1.48465e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,89e02b54,teacher,shatibiyyah,ok,0,1,2.66923e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,f930391d,teacher,shatibiyyah,ok,0,1,1.28678e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,dc1d8b18,teacher,shatibiyyah,ok,0,1,2.17453e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d9ea1272,teacher,shatibiyyah,ok,0,1,1.41043e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b7776071,teacher,shatibiyyah,ok,0,1,1.31365e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,518faa36,teacher,shatibiyyah,ok,0,1,1.31661e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6e10cdfc,teacher,shatibiyyah,ok,0,1,1.60146e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,13f24f8e,teacher,shatibiyyah,ok,0,1,1.48509e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,423b857c,teacher,shatibiyyah,ok,0,1,1.40429e-06,0.0296,ok,ok,1,1,3,3,w8 madd_tabii too_short acoustic seconds,ok,1
+qdat,2132f236,teacher,shatibiyyah,ok,0,1,2.77482e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,875e2341,teacher,shatibiyyah,ok,0,1,2.60152e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,7a001934,teacher,shatibiyyah,ok,0,1,0.303072,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,686078b2,teacher,shatibiyyah,ok,0,1,0.649295,0.0296,unsure,flag,1,2,2,1,w8 madd_tabii too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1854f0b5,teacher,shatibiyyah,ok,0,1,0.0880194,0.0296,unsure,flag,1,2,1,0,w8 madd_tabii too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,aa4e630d,teacher,shatibiyyah,ok,0,1,1.61855e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3b3ced67,teacher,shatibiyyah,ok,0,1,1.70057e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,5142f426,teacher,shatibiyyah,ok,0,1,1.84396e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7dde4820,teacher,shatibiyyah,ok,0,1,2.05531e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5090336a,teacher,shatibiyyah,ok,0,1,0.997868,0.0296,unsure,flag,0,1,1,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b29dcefb,teacher,shatibiyyah,ok,0,1,1.58429e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e34be16f,teacher,shatibiyyah,ok,0,1,1.29165e-05,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,f6abde29,teacher,shatibiyyah,ok,0,1,0.967928,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b29c51ac,teacher,shatibiyyah,ok,0,1,0.981042,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,bbebddc4,teacher,shatibiyyah,ok,0,1,0.994351,0.0296,unsure,flag,0,1,5,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2653114c,teacher,shatibiyyah,ok,0,1,0.00098411,0.0296,unsure,unsure,0,0,6,6,,unsure,1
+qdat,d6fed245,teacher,shatibiyyah,ok,0,1,2.65713e-05,0.0296,unsure,unsure,1,1,3,3,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,5bf661ab,teacher,shatibiyyah,ok,0,1,0.000124655,0.0296,unsure,unsure,1,1,3,3,w11 madd_munfasil too_short both seconds,unsure,1
+qdat,b6778b1e,teacher,shatibiyyah,ok,0,1,0.983736,0.0296,flag,flag,2,2,4,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,01fe0db7,teacher,shatibiyyah,ok,0,1,0.960827,0.0296,flag,flag,2,2,4,4,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,34e4e626,teacher,shatibiyyah,ok,0,1,0.99815,0.0296,unsure,flag,1,2,3,2,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,fa296e26,teacher,shatibiyyah,ok,0,1,2.46233e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,67b3f048,teacher,shatibiyyah,ok,0,1,1.8285e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,73cf5e4b,teacher,shatibiyyah,ok,0,1,1.76827e-06,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,37e6c346,teacher,shatibiyyah,ok,0,1,0.999438,0.0296,unsure,flag,0,1,6,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a0a26507,teacher,shatibiyyah,ok,0,1,0.787478,0.0296,flag,flag,1,1,8,8,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8a995842,teacher,shatibiyyah,ok,0,1,0.959221,0.0296,unsure,flag,0,1,4,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,7c20bfbe,teacher,shatibiyyah,ok,0,1,0.131413,0.0296,flag,flag,2,2,7,7,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1a9c4f94,teacher,shatibiyyah,ok,0,1,0.997868,0.0296,unsure,flag,0,1,1,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0013dae3,teacher,shatibiyyah,ok,0,1,1.58429e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8ab1ffde,teacher,shatibiyyah,ok,0,1,2.03054e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8c563e57,teacher,shatibiyyah,ok,0,1,4.24939e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,c5cdd222,teacher,shatibiyyah,ok,0,1,2.81427e-05,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,f7e3b4f3,teacher,shatibiyyah,ok,0,1,9.30469e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,314b7874,teacher,shatibiyyah,ok,0,1,0.590018,0.0296,flag,flag,3,3,9,9,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,aff1b4ff,teacher,shatibiyyah,ok,0,1,0.683728,0.0296,flag,flag,3,3,7,7,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,942d54b6,teacher,shatibiyyah,ok,1,1,0.734015,0.0296,flag,flag,3,3,8,8,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,e2c30c9b,teacher,shatibiyyah,ok,0,1,0.914942,0.0296,flag,flag,2,2,17,17,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,57c38de4,teacher,shatibiyyah,ok,0,1,0.955353,0.0296,flag,flag,2,2,12,12,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,cf5e9343,teacher,shatibiyyah,ok,0,1,0.904333,0.0296,flag,flag,3,3,9,9,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,d82406e1,teacher,shatibiyyah,ok,0,1,3.92127e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,989cd161,teacher,shatibiyyah,ok,1,1,2.53291e-05,0.0296,ok,ok,1,1,2,2,w8 madd_tabii too_short acoustic seconds,ok,1
+qdat,352e6f3d,teacher,shatibiyyah,ok,0,1,7.29268e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9eb9679e,teacher,shatibiyyah,ok,0,1,2.77887e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,22e73a83,teacher,shatibiyyah,ok,0,1,0.99995,0.0296,unsure,flag,1,2,3,2,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,7ea360b4,teacher,shatibiyyah,ok,0,1,0.999706,0.0296,unsure,flag,1,2,3,2,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0f4f3831,teacher,shatibiyyah,ok,0,1,0.999974,0.0296,unsure,flag,1,2,5,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,249f4ecb,teacher,shatibiyyah,ok,0,1,0.996968,0.0296,flag,flag,1,1,2,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,08e9f4c0,teacher,shatibiyyah,ok,0,1,0.997304,0.0296,unsure,flag,0,1,1,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,dcb102d1,teacher,shatibiyyah,ok,0,1,0.566987,0.0296,flag,flag,1,1,0,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,4152329e,teacher,shatibiyyah,ok,0,1,8.47325e-07,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,976602ff,teacher,shatibiyyah,ok,0,1,2.82211e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2cfd47c9,teacher,shatibiyyah,ok,0,1,5.35367e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,879e5ba9,teacher,shatibiyyah,ok,0,1,2.69126e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,73f2fa64,teacher,shatibiyyah,ok,0,1,2.25616e-05,0.0296,unsure,unsure,1,1,3,3,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,80b3dfa0,teacher,shatibiyyah,ok,0,1,3.52627e-06,0.0296,unsure,unsure,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,b9185e75,teacher,shatibiyyah,ok,0,1,1.10688e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,fbcb4f57,teacher,shatibiyyah,ok,0,1,1.70893e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6e1518d1,teacher,shatibiyyah,ok,0,1,1.28538e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d895b3b1,teacher,shatibiyyah,ok,0,1,4.23155e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,975c0d9e,teacher,shatibiyyah,ok,1,1,3.30787e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,39d88736,teacher,shatibiyyah,ok,0,1,2.43977e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c21ae06d,teacher,shatibiyyah,ok,0,1,2.32932e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c359f50f,teacher,shatibiyyah,ok,0,1,2.18596e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0d006a5b,teacher,shatibiyyah,ok,0,1,7.1709e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,23424aec,teacher,shatibiyyah,ok,0,1,7.4101e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a9f5eff0,teacher,shatibiyyah,ok,0,1,4.57321e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,0b97b0e1,teacher,shatibiyyah,ok,0,1,0.974198,0.0296,flag,flag,3,3,12,12,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,6c6c6183,teacher,shatibiyyah,ok,1,1,0.804522,0.0296,flag,flag,2,2,12,12,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,6b9a0c16,teacher,shatibiyyah,ok,0,1,0.417038,0.0296,unsure,flag,2,3,10,9,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,33321dae,teacher,shatibiyyah,ok,0,1,1.31838e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,48ae974c,teacher,shatibiyyah,ok,0,1,1.23471e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c9c6ae5c,teacher,shatibiyyah,ok,0,1,4.04976e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,62337bcc,teacher,shatibiyyah,ok,0,1,1.95152e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,de1c0143,teacher,shatibiyyah,ok,0,1,3.17888e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,cc0b2a92,teacher,shatibiyyah,ok,0,1,6.61169e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,9b5c4519,teacher,shatibiyyah,ok,0,1,3.66518e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,9da67a22,teacher,shatibiyyah,ok,0,1,2.27263e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e0db4a01,teacher,shatibiyyah,ok,0,1,0.999516,0.0296,unsure,flag,0,1,2,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,9e41b933,teacher,shatibiyyah,ok,0,1,7.52509e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,7c04a603,teacher,shatibiyyah,ok,0,1,0.980545,0.0296,unsure,flag,0,1,4,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,99269d18,teacher,shatibiyyah,ok,0,1,0.0594978,0.0296,unsure,flag,0,1,5,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,cb842f61,teacher,shatibiyyah,ok,0,1,0.681888,0.0296,flag,flag,2,2,2,2,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8543b3ce,teacher,shatibiyyah,ok,0,1,0.401335,0.0296,unsure,flag,1,2,4,3,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,9c3b06ce,teacher,shatibiyyah,ok,0,1,1.72515e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,fbd8089a,teacher,shatibiyyah,ok,0,1,2.9643e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,b8329c4e,teacher,shatibiyyah,ok,0,1,2.31264e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,5e207209,teacher,shatibiyyah,ok,0,1,1.2341e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,010878d2,teacher,shatibiyyah,ok,0,1,1.33344e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,c7940d00,teacher,shatibiyyah,ok,0,1,3.32173e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,9ca47705,teacher,shatibiyyah,ok,0,1,6.90787e-06,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,8dc0d68e,teacher,shatibiyyah,ok,0,1,3.58912e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e60b0092,teacher,shatibiyyah,ok,0,1,7.73451e-06,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,c2ea8cbf,teacher,shatibiyyah,ok,0,1,7.44991e-06,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,877bbd09,teacher,shatibiyyah,ok,0,1,4.43022e-06,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,88fba71f,teacher,shatibiyyah,ok,0,1,7.33988e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,c01b3f5f,teacher,shatibiyyah,ok,0,1,6.553e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f666180b,teacher,shatibiyyah,ok,0,1,0.000744901,0.0296,unsure,unsure,0,0,7,7,,unsure,1
+qdat,b203abde,teacher,shatibiyyah,ok,0,1,0.00010147,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,72c066bd,teacher,shatibiyyah,ok,0,1,0.0141079,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3e47380d,teacher,shatibiyyah,ok,0,1,1.48966e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,a327820d,teacher,shatibiyyah,ok,0,1,2.06708e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,95933133,teacher,shatibiyyah,ok,0,1,9.08678e-07,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9f6519ad,teacher,shatibiyyah,ok,0,1,1.40601e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,917f01f1,teacher,shatibiyyah,ok,0,1,1.56708e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a4c9b6f1,teacher,shatibiyyah,ok,0,1,9.95204e-07,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,fa4334db,teacher,shatibiyyah,ok,0,1,2.49735e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4522bafa,teacher,shatibiyyah,ok,0,1,3.43941e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b336fcd7,teacher,shatibiyyah,ok,0,1,1.99948e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1e1c4d03,teacher,shatibiyyah,ok,0,1,9.41855e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,cbf7cd1a,teacher,shatibiyyah,ok,0,1,0.000904077,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,023f64bc,teacher,shatibiyyah,ok,0,1,1.46073e-05,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,4937446d,teacher,shatibiyyah,ok,0,1,7.20353e-05,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,78a5ed88,teacher,shatibiyyah,ok,0,1,2.47232e-05,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,a03a23f8,teacher,shatibiyyah,ok,0,1,1.55927e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1e68226b,teacher,shatibiyyah,ok,0,1,5.97635e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4cda8623,teacher,shatibiyyah,ok,0,1,4.61397e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,587c7406,teacher,shatibiyyah,ok,0,1,2.12041e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9eb1bd4b,teacher,shatibiyyah,ok,0,1,4.02793e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3e0001e7,teacher,shatibiyyah,ok,0,1,1.85972e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8fc7c215,teacher,shatibiyyah,ok,0,1,3.6027e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,c5de0d96,teacher,shatibiyyah,ok,0,1,3.3661e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,a3852d27,teacher,shatibiyyah,ok,0,1,1.37169e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,890c4adc,teacher,shatibiyyah,ok,0,1,2.5764e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4656f58e,teacher,shatibiyyah,ok,0,1,1.32174e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,052b579f,teacher,shatibiyyah,ok,0,1,1.11598e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e2763678,teacher,shatibiyyah,ok,0,1,1.28425e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f3ef6d1e,teacher,shatibiyyah,ok,0,1,3.36134e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9897d481,teacher,shatibiyyah,ok,0,1,2.22561e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,03c08816,teacher,shatibiyyah,ok,0,1,1.86241e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,b70c9113,teacher,shatibiyyah,ok,0,1,0.974801,0.0296,unsure,flag,1,2,13,12,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8eb04084,teacher,shatibiyyah,ok,0,1,0.851753,0.0296,unsure,flag,2,3,8,7,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,870a9889,teacher,shatibiyyah,ok,0,1,0.871308,0.0296,flag,flag,4,4,11,11,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,bca968da,teacher,shatibiyyah,ok,0,1,1.64234e-05,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,1183baae,teacher,shatibiyyah,ok,0,1,0.000844994,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,3303a1cc,teacher,shatibiyyah,ok,0,1,5.68481e-05,0.0296,unsure,unsure,0,0,4,4,,unsure,1
+qdat,800713aa,teacher,shatibiyyah,ok,0,1,3.65297e-06,0.0296,unsure,unsure,0,0,4,4,,unsure,1
+qdat,7f62b1f5,teacher,shatibiyyah,ok,0,1,2.37182e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,5cbcd549,teacher,shatibiyyah,ok,0,1,3.04749e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,26aaf5af,teacher,shatibiyyah,ok,0,1,7.41857e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,5e5a5fb1,teacher,shatibiyyah,ok,1,1,0.973832,0.0296,unsure,flag,1,2,4,3,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ac9bd7a9,teacher,shatibiyyah,ok,0,1,0.994683,0.0296,unsure,flag,1,2,5,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,85f1ff81,teacher,shatibiyyah,ok,0,1,0.595284,0.0296,unsure,flag,1,2,5,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,67813888,teacher,shatibiyyah,ok,0,1,0.998454,0.0296,unsure,flag,0,1,1,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,84cdbf26,teacher,shatibiyyah,ok,0,1,0.999686,0.0296,flag,flag,1,1,0,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,693df07f,teacher,shatibiyyah,ok,0,1,0.999491,0.0296,unsure,flag,0,1,1,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,559ef03a,teacher,shatibiyyah,ok,0,1,6.98641e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b54aa126,teacher,shatibiyyah,ok,0,1,3.90596e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,fc894109,teacher,shatibiyyah,ok,0,1,5.56458e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6303e18c,teacher,shatibiyyah,ok,0,1,1.85709e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,67c8b88a,teacher,shatibiyyah,ok,0,1,3.37952e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,3f373f10,teacher,shatibiyyah,ok,0,1,9.14039e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,839a0383,teacher,shatibiyyah,ok,0,1,3.08072e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,82a1d739,teacher,shatibiyyah,ok,0,1,2.71908e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,b9287059,teacher,shatibiyyah,ok,0,1,2.90942e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f62c1b7a,teacher,shatibiyyah,ok,0,1,5.39131e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,40d0428f,teacher,shatibiyyah,ok,0,1,2.59675e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5a40158c,teacher,shatibiyyah,ok,0,1,2.90206e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,44e43326,teacher,shatibiyyah,ok,0,1,1.27408e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,c6e3e449,teacher,shatibiyyah,ok,0,1,9.61351e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,fae06fcc,teacher,shatibiyyah,ok,0,1,1.2361e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,2ffc8bc3,teacher,shatibiyyah,ok,0,1,1.18354e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,8002b31d,teacher,shatibiyyah,ok,0,1,9.87113e-07,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,dcfc879d,teacher,shatibiyyah,ok,0,1,1.71785e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2fa0807d,teacher,shatibiyyah,ok,0,1,0.000104068,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,e9c2fbfb,teacher,shatibiyyah,ok,0,1,2.72417e-06,0.0296,ok,ok,0,0,4,4,,ok,1
+qdat,6bcea555,teacher,shatibiyyah,ok,0,1,2.30212e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,45cafcb6,teacher,shatibiyyah,ok,0,1,4.69722e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a6ba5965,teacher,shatibiyyah,ok,0,1,2.19782e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,59f81ee2,teacher,shatibiyyah,ok,0,1,3.60709e-06,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,e1414630,teacher,shatibiyyah,ok,0,1,5.65891e-06,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,3bd623c1,teacher,shatibiyyah,ok,0,1,2.34072e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5d34085a,teacher,shatibiyyah,ok,0,1,1.25755e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,09defa85,teacher,shatibiyyah,ok,0,1,2.09921e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,cbc8dd3c,teacher,shatibiyyah,ok,0,1,7.67293e-06,0.0296,ok,ok,0,0,4,4,,ok,1
+qdat,7e2ca366,teacher,shatibiyyah,ok,0,1,0.996497,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,fb53f847,teacher,shatibiyyah,ok,0,1,0.999551,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,9d3cd451,teacher,shatibiyyah,ok,0,1,1.19012e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a43d6d09,teacher,shatibiyyah,ok,0,1,3.81901e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,1f9e1dc1,teacher,shatibiyyah,ok,0,1,2.97665e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ebefff1c,teacher,shatibiyyah,ok,0,1,5.13918e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0ab8f259,teacher,shatibiyyah,ok,0,1,0.999249,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3c61561e,teacher,shatibiyyah,ok,0,1,0.999383,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a298aab2,teacher,shatibiyyah,ok,0,1,0.999057,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0088066b,teacher,shatibiyyah,ok,0,1,2.3852e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f13a7d5b,teacher,shatibiyyah,ok,0,1,8.08842e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1f66db8b,teacher,shatibiyyah,ok,0,1,1.79991e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,da7dd80d,teacher,shatibiyyah,ok,0,1,9.94983e-07,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f6322fad,teacher,shatibiyyah,ok,0,1,2.62538e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,72781e8e,teacher,shatibiyyah,ok,0,1,7.93963e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,36322d6d,teacher,shatibiyyah,ok,0,1,1.86513e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,19f18f56,teacher,shatibiyyah,ok,0,1,2.42167e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,dfda63e3,teacher,shatibiyyah,ok,0,1,1.39811e-05,0.0296,unsure,unsure,0,0,4,4,,unsure,1
+qdat,2d67876a,teacher,shatibiyyah,ok,0,1,3.37554e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,56c98b13,teacher,shatibiyyah,ok,0,1,2.82507e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,cde9c234,teacher,shatibiyyah,ok,0,1,1.46677e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,73c488ff,teacher,shatibiyyah,ok,0,1,1.29138e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,67a21d26,teacher,shatibiyyah,ok,0,1,1.05661e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,b7e105fb,teacher,shatibiyyah,ok,0,1,1.14073e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,37f50c39,teacher,shatibiyyah,ok,0,1,2.40255e-05,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,36fc7a5c,teacher,shatibiyyah,ok,1,1,4.07277e-06,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,5851eb12,teacher,shatibiyyah,ok,0,1,6.1639e-06,0.0296,unsure,unsure,1,1,3,3,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,3d6ec593,teacher,shatibiyyah,ok,0,1,0.000101467,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a6a36a24,teacher,shatibiyyah,ok,0,1,7.93335e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ddcc8c87,teacher,shatibiyyah,ok,0,1,7.46789e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e3bac318,teacher,shatibiyyah,ok,0,1,3.69353e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f6567dd9,teacher,shatibiyyah,ok,0,1,9.16474e-06,0.0296,ok,ok,1,1,1,1,w8 madd_tabii too_short both seconds,ok,1
+qdat,41dfdff2,teacher,shatibiyyah,ok,0,1,1.13832e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0ba88aba,teacher,shatibiyyah,ok,0,1,9.823e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,86e2c178,teacher,shatibiyyah,ok,0,1,1.40641e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,58e7112b,teacher,shatibiyyah,ok,0,1,2.68241e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d52d6699,teacher,shatibiyyah,ok,0,1,2.34593e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,79835c51,teacher,shatibiyyah,ok,0,1,1.13694e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9ede55e4,teacher,shatibiyyah,ok,0,1,6.52877e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f29e454b,teacher,shatibiyyah,ok,0,1,2.62652e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6aa5278a,teacher,shatibiyyah,ok,0,1,2.58009e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,18078f8a,teacher,shatibiyyah,ok,0,1,2.00887e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ff84928a,teacher,shatibiyyah,ok,0,1,3.40122e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f7c99848,teacher,shatibiyyah,ok,0,1,2.44584e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,758c2d7c,teacher,shatibiyyah,ok,0,1,3.8461e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,62dd77ac,teacher,shatibiyyah,ok,0,1,6.34134e-05,0.0296,ok,ok,1,1,2,2,w8 madd_tabii too_short acoustic seconds,ok,1
+qdat,ff1ac363,teacher,shatibiyyah,ok,0,1,7.35428e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c4ab57b5,teacher,shatibiyyah,ok,0,1,1.49844e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5897e397,teacher,shatibiyyah,ok,0,1,1.48399e-05,0.0296,ok,ok,1,1,0,0,w8 madd_tabii too_short both seconds,ok,1
+qdat,28ced1c6,teacher,shatibiyyah,ok,0,1,4.63809e-05,0.0296,ok,ok,1,1,0,0,w8 madd_tabii too_short both seconds,ok,1
+qdat,2f60ca80,teacher,shatibiyyah,ok,0,1,0.000396719,0.0296,ok,ok,1,1,11,11,w8 madd_tabii too_short both seconds,ok,1
+qdat,c95e003b,teacher,shatibiyyah,ok,0,1,0.998752,0.0296,flag,flag,1,1,6,6,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,342919fc,teacher,shatibiyyah,ok,1,1,0.998679,0.0296,flag,flag,1,1,5,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,baf97c3d,teacher,shatibiyyah,ok,0,1,0.931853,0.0296,unsure,flag,1,2,8,7,w8 madd_tabii too_short acoustic seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b5bde197,teacher,shatibiyyah,ok,0,1,1.32093e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3d6b3183,teacher,shatibiyyah,ok,0,1,2.65597e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ff871ca8,teacher,shatibiyyah,ok,0,1,1.14045e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,02dee2fb,teacher,shatibiyyah,ok,0,1,6.06037e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3e969494,teacher,shatibiyyah,ok,0,1,1.81733e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,0499f7cc,teacher,shatibiyyah,ok,0,1,3.30926e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,3a9d597b,teacher,shatibiyyah,ok,0,1,4.08856e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,dde46eba,teacher,shatibiyyah,ok,0,1,9.65578e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,d17dfccf,teacher,shatibiyyah,ok,0,1,9.80174e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,6b785035,teacher,shatibiyyah,ok,0,1,8.94569e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,25f36ffd,teacher,shatibiyyah,ok,0,1,0.000373117,0.0296,ok,ok,1,1,1,1,w8 madd_tabii too_short both seconds,ok,1
+qdat,18615bcd,teacher,shatibiyyah,ok,0,1,8.06121e-05,0.0296,unsure,unsure,1,1,2,2,w8 madd_tabii too_short both seconds,unsure,1
+qdat,54b29dec,teacher,shatibiyyah,ok,0,1,1.18916e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,9c948666,teacher,shatibiyyah,ok,0,1,2.06835e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d498a287,teacher,shatibiyyah,ok,0,1,1.36145e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,4e7506be,teacher,shatibiyyah,ok,0,1,1.58702e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,927ce830,teacher,shatibiyyah,ok,0,1,0.730543,0.0296,flag,flag,2,2,8,8,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b7172a95,teacher,shatibiyyah,ok,0,1,0.976472,0.0296,flag,flag,4,4,4,4,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a963c2a6,teacher,shatibiyyah,ok,0,1,0.374497,0.0296,flag,flag,3,3,8,8,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,6d8234ae,teacher,shatibiyyah,ok,0,1,0.340212,0.0296,flag,flag,2,2,13,13,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,874f9434,teacher,shatibiyyah,ok,0,1,0.981622,0.0296,flag,flag,2,2,5,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,902a9087,teacher,shatibiyyah,ok,0,1,0.875098,0.0296,flag,flag,3,3,10,10,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f009e695,teacher,shatibiyyah,ok,0,1,2.1011e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,91d80b3d,teacher,shatibiyyah,ok,0,1,3.40383e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,6e05a467,teacher,shatibiyyah,ok,0,1,1.4065e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2c985d41,teacher,shatibiyyah,ok,0,1,2.09457e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,89c3d596,teacher,shatibiyyah,ok,0,1,1.21392e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3ce8c427,teacher,shatibiyyah,ok,0,1,1.01366e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,fee5e139,teacher,shatibiyyah,ok,0,1,1.55422e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,447e8ec3,teacher,shatibiyyah,ok,0,1,6.45485e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6bcac474,teacher,shatibiyyah,ok,0,1,1.42276e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4acce1d9,teacher,shatibiyyah,ok,0,1,0.000192407,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3cca16e5,teacher,shatibiyyah,ok,0,1,1.55508e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,53487ae6,teacher,shatibiyyah,ok,0,1,3.44491e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,cb71d300,teacher,shatibiyyah,ok,0,1,2.92419e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ad601ff4,teacher,shatibiyyah,ok,0,1,5.26623e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c4b0e378,teacher,shatibiyyah,ok,0,1,0.983624,0.0296,flag,flag,2,2,8,8,w9 madd_tabii too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,188ae6b6,teacher,shatibiyyah,ok,0,1,0.911294,0.0296,flag,flag,1,1,11,11,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,bef21744,teacher,shatibiyyah,ok,0,1,0.996096,0.0296,unsure,flag,0,1,10,9,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,e36f4a5a,teacher,shatibiyyah,ok,0,1,2.50162e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,22c28c86,teacher,shatibiyyah,ok,0,1,0.000178192,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short both seconds,unsure,1
+qdat,c0f16635,teacher,shatibiyyah,ok,0,1,1.64947e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,ef62e986,teacher,shatibiyyah,ok,0,1,7.55573e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,7fc3b0d9,teacher,shatibiyyah,ok,0,1,5.26288e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,248d73be,teacher,shatibiyyah,ok,0,1,3.12837e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7ab719d1,teacher,shatibiyyah,ok,0,1,1.41318e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,25909a3c,teacher,shatibiyyah,ok,0,1,7.54913e-05,0.0296,unsure,unsure,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,586e1782,teacher,shatibiyyah,ok,0,1,4.39823e-05,0.0296,ok,ok,1,1,4,4,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,336b9437,teacher,shatibiyyah,ok,0,1,2.61865e-05,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,375d9822,teacher,shatibiyyah,ok,0,1,8.21409e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,691a2a9e,teacher,shatibiyyah,ok,0,1,1.69034e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,19011e89,teacher,shatibiyyah,ok,0,1,4.90527e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,50c0e08a,teacher,shatibiyyah,ok,0,1,1.47653e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,5e85c967,teacher,shatibiyyah,ok,0,1,3.79608e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5a4192b3,teacher,shatibiyyah,ok,0,1,3.47235e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b206222f,teacher,shatibiyyah,ok,0,1,0.992822,0.0296,flag,flag,2,2,2,2,w8 madd_tabii too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,5bbb6309,teacher,shatibiyyah,ok,0,1,0.694621,0.0296,unsure,flag,0,1,6,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,620380e1,teacher,shatibiyyah,ok,0,1,2.18715e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f0c20abf,teacher,shatibiyyah,ok,0,1,1.24952e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,be7fb675,teacher,shatibiyyah,ok,0,1,4.90403e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8560e80e,teacher,shatibiyyah,ok,0,1,7.22513e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,56aab4e4,teacher,shatibiyyah,ok,0,1,0.00012097,0.0296,ok,ok,2,2,1,1,w8 madd_tabii too_short acoustic seconds; w8 madd_tabii too_short both seconds,ok,1
+qdat,1784714b,teacher,shatibiyyah,ok,0,1,5.50184e-06,0.0296,unsure,unsure,1,1,6,6,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,723a6655,teacher,shatibiyyah,ok,0,1,9.45465e-06,0.0296,unsure,unsure,0,0,6,6,,unsure,1
+qdat,0c2c0923,teacher,shatibiyyah,ok,0,1,1.02956e-05,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,c369432e,teacher,shatibiyyah,ok,0,1,0.993088,0.0296,flag,flag,2,2,9,9,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,4bbee652,teacher,shatibiyyah,ok,0,1,0.973835,0.0296,flag,flag,2,2,9,9,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,96c83313,teacher,shatibiyyah,ok,0,1,0.991555,0.0296,unsure,flag,2,3,9,8,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,cc0bf040,teacher,shatibiyyah,ok,0,1,4.95583e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c71ac753,teacher,shatibiyyah,ok,0,1,4.84161e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f1cc8378,teacher,shatibiyyah,ok,0,1,4.90762e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,681fe2ba,teacher,shatibiyyah,ok,0,1,0.971613,0.0296,unsure,flag,0,1,9,8,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,4c288922,teacher,shatibiyyah,ok,0,1,0.979768,0.0296,unsure,flag,0,1,8,7,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,bcaf4226,teacher,shatibiyyah,ok,0,1,0.985605,0.0296,flag,flag,2,2,7,7,w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f3fe5709,teacher,shatibiyyah,ok,0,1,1.84079e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,38c6ac6d,teacher,shatibiyyah,ok,0,1,1.44173e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,082eedb0,teacher,shatibiyyah,ok,0,1,1.74583e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ad99f2a3,teacher,shatibiyyah,ok,0,1,1.27569e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,25c7801b,teacher,shatibiyyah,ok,0,1,0.00420753,0.0296,unsure,unsure,0,0,7,7,,unsure,1
+qdat,0cf9aa91,teacher,shatibiyyah,ok,0,1,0.918354,0.0296,unsure,flag,0,1,8,7,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,68e6cefa,teacher,shatibiyyah,ok,0,1,0.998644,0.0296,flag,flag,1,1,8,8,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f5287e22,teacher,shatibiyyah,ok,1,1,0.372809,0.0296,flag,flag,4,4,12,12,w11 makharij wrong_phone acoustic gop_peak; w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,90e3efdd,teacher,shatibiyyah,ok,0,1,0.4749,0.0296,flag,flag,3,3,27,27,w11 madd_munfasil too_short_severe both seconds; w13 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f6b9fb34,teacher,shatibiyyah,ok,1,1,0.788858,0.0296,flag,flag,2,2,14,14,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,04aeaebc,teacher,shatibiyyah,ok,1,1,0.819776,0.0296,unsure,flag,2,3,11,10,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa no_nasal phonemes phonemes; w15 madd_arid too_short both seconds,flag,1
+qdat,b8f70e00,teacher,shatibiyyah,ok,1,1,0.873867,0.0296,flag,flag,3,3,12,12,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,802225ae,teacher,shatibiyyah,ok,0,1,0.654674,0.0296,flag,flag,2,2,6,6,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,91fd19a2,teacher,shatibiyyah,ok,0,1,0.993914,0.0296,flag,flag,2,2,4,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,23075d50,teacher,shatibiyyah,ok,0,1,5.61212e-06,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,65796674,teacher,shatibiyyah,ok,0,1,1.90383e-05,0.0296,unsure,unsure,1,1,5,5,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,74645aa8,teacher,shatibiyyah,ok,0,1,0.972363,0.0296,flag,flag,2,2,20,20,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,54b3bac9,teacher,shatibiyyah,ok,0,1,0.968808,0.0296,flag,flag,3,3,15,15,w11 makharij wrong_phone acoustic gop_peak; w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f16382da,teacher,shatibiyyah,ok,0,1,1.11515e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c5f90f8c,teacher,shatibiyyah,ok,0,1,1.939e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4e7a7b36,teacher,shatibiyyah,ok,0,1,3.71096e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,20d8404a,teacher,shatibiyyah,ok,0,1,1.21737e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,233745a1,teacher,shatibiyyah,ok,0,1,5.41464e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,37736c53,teacher,shatibiyyah,ok,0,1,1.07449e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,eba0c449,teacher,shatibiyyah,ok,0,1,3.65729e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,93aa6277,teacher,shatibiyyah,ok,0,1,2.51062e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,45fe30c9,teacher,shatibiyyah,ok,0,1,4.24078e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,7c9bbba8,teacher,shatibiyyah,ok,0,1,2.52255e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,164aeaf2,teacher,shatibiyyah,ok,0,1,0.999275,0.0296,unsure,flag,0,1,2,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f86edf3c,teacher,shatibiyyah,ok,0,1,0.998944,0.0296,flag,flag,1,1,1,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,90a66fa9,teacher,shatibiyyah,ok,0,1,0.000257098,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,51ab495c,teacher,shatibiyyah,ok,0,1,1.49738e-05,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,99181b9a,teacher,shatibiyyah,ok,0,1,3.47231e-06,0.0296,ok,ok,0,0,4,4,,ok,1
+qdat,e250e98e,teacher,shatibiyyah,ok,0,1,5.52211e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,303c279f,teacher,shatibiyyah,ok,0,1,0.000288001,0.0296,unsure,unsure,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,4ffb58af,teacher,shatibiyyah,ok,0,1,0.999944,0.0296,flag,flag,1,1,5,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,215f618d,teacher,shatibiyyah,ok,0,1,0.999935,0.0296,unsure,flag,0,1,4,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,99819217,teacher,shatibiyyah,ok,0,1,0.999828,0.0296,flag,flag,1,1,2,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,48c11a6d,teacher,shatibiyyah,ok,0,1,0.895046,0.0296,unsure,flag,1,2,8,7,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2a647943,teacher,shatibiyyah,ok,1,1,0.978113,0.0296,flag,flag,3,3,13,13,w11 madd_munfasil too_short_severe both seconds; w13 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,33fe539c,teacher,shatibiyyah,ok,0,1,0.920666,0.0296,flag,flag,3,3,13,13,w8 madd_tabii too_short both seconds; w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,96166c14,teacher,shatibiyyah,ok,0,1,2.05426e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,396d4967,teacher,shatibiyyah,ok,0,1,1.22456e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,65eb7814,teacher,shatibiyyah,ok,0,1,2.03939e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,090bd3de,teacher,shatibiyyah,ok,0,1,0.971988,0.0296,flag,flag,4,4,14,14,w9 madd_tabii too_short both seconds; w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3e9dd804,teacher,shatibiyyah,ok,0,1,0.948367,0.0296,flag,flag,3,3,11,11,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1cf11d3a,teacher,shatibiyyah,ok,0,1,0.961996,0.0296,flag,flag,3,3,18,18,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f237076b,teacher,shatibiyyah,ok,0,1,1.1168e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,0483033a,teacher,shatibiyyah,ok,0,1,2.5913e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0ab5296e,teacher,shatibiyyah,ok,0,1,3.81469e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,de0d85d8,teacher,shatibiyyah,ok,0,1,1.1168e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f5755261,teacher,shatibiyyah,ok,0,1,2.5913e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3528d55c,teacher,shatibiyyah,ok,0,1,3.81469e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,449bd916,teacher,shatibiyyah,ok,0,1,0.999289,0.0296,flag,flag,1,1,0,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,d112377b,teacher,shatibiyyah,ok,0,1,0.99815,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,71f190ad,teacher,shatibiyyah,ok,0,1,9.31544e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,99702420,teacher,shatibiyyah,ok,0,1,2.49256e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,127dfb57,teacher,shatibiyyah,ok,0,1,6.87966e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,31dbd260,teacher,shatibiyyah,ok,0,1,1.56215e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0849303b,teacher,shatibiyyah,ok,0,1,3.10881e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b6ddba16,teacher,shatibiyyah,ok,0,1,4.69261e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d02919ca,teacher,shatibiyyah,ok,0,1,1.78677e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,ee702d51,teacher,shatibiyyah,ok,0,1,2.64016e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,cbf4c115,teacher,shatibiyyah,ok,0,1,2.46139e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2c4426b4,teacher,shatibiyyah,ok,0,1,0.977975,0.0296,flag,flag,3,3,16,16,w11 short_vowel wrong_phone acoustic gop_peak; w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,48fdc1bc,teacher,shatibiyyah,ok,0,1,0.507598,0.0296,flag,flag,4,4,6,6,w9 madd_tabii too_short both seconds; w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0a20df41,teacher,shatibiyyah,ok,0,1,0.851323,0.0296,flag,flag,2,2,14,14,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,864aa858,teacher,shatibiyyah,ok,1,1,0.809061,0.0296,flag,flag,4,4,19,19,w11 short_vowel wrong_phone acoustic gop_peak; w11 makharij wrong_phone acoustic gop_peak; w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2a35f34f,teacher,shatibiyyah,ok,0,1,8.93232e-06,0.0296,ok,ok,1,1,2,2,w8 madd_tabii too_short both seconds,ok,1
+qdat,a834a547,teacher,shatibiyyah,ok,0,1,6.59987e-06,0.0296,ok,ok,1,1,1,1,w8 madd_tabii too_short both seconds,ok,1
+qdat,4d03ed88,teacher,shatibiyyah,ok,0,1,1.32243e-06,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,a5b90346,teacher,shatibiyyah,ok,0,1,0.998658,0.0296,flag,flag,2,2,2,2,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,601438d5,teacher,shatibiyyah,ok,0,1,0.998153,0.0296,unsure,flag,1,2,1,0,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,91e7bd55,teacher,shatibiyyah,ok,0,1,0.999722,0.0296,unsure,flag,1,2,2,1,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,04c4d67a,teacher,shatibiyyah,ok,0,1,4.57605e-05,0.0296,unsure,unsure,0,0,5,5,,unsure,1
+qdat,d4cda467,teacher,shatibiyyah,ok,0,1,4.10332e-05,0.0296,unsure,unsure,1,1,2,2,w11 madd_munfasil too_short both seconds,unsure,1
+qdat,24273829,teacher,shatibiyyah,ok,0,1,0.000284405,0.0296,unsure,unsure,1,1,3,3,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,e3653efa,teacher,shatibiyyah,ok,0,1,4.04963e-05,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,3c45edb8,teacher,shatibiyyah,ok,0,1,1.55927e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,71778bfb,teacher,shatibiyyah,ok,0,1,5.97635e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d148d646,teacher,shatibiyyah,ok,0,1,4.61397e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ec0f0f43,teacher,shatibiyyah,ok,0,1,3.14719e-05,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,ffcafe76,teacher,shatibiyyah,ok,0,1,0.00021646,0.0296,ok,ok,0,0,5,5,,ok,1
+qdat,ffb23067,teacher,shatibiyyah,ok,0,1,0.00014054,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,c37b84be,teacher,shatibiyyah,ok,0,1,0.990613,0.0296,flag,flag,1,1,5,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,e1bc925f,teacher,shatibiyyah,ok,0,1,0.675994,0.0296,flag,flag,1,1,2,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1b8032ec,teacher,shatibiyyah,ok,0,1,0.972157,0.0296,flag,flag,1,1,1,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a17c0248,teacher,shatibiyyah,ok,0,1,0.0115199,0.0296,unsure,unsure,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,5bd941ad,teacher,shatibiyyah,ok,0,1,0.999502,0.0296,flag,flag,2,2,3,3,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,71b16abb,teacher,shatibiyyah,ok,0,1,6.97453e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,21b42da5,teacher,shatibiyyah,ok,0,1,8.30178e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,44a00b6f,teacher,shatibiyyah,ok,0,1,2.40175e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4b399e2a,teacher,shatibiyyah,ok,0,1,7.39521e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,cd364616,teacher,shatibiyyah,ok,0,1,1.95335e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ba944199,teacher,shatibiyyah,ok,0,1,2.08757e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d80c3cba,teacher,shatibiyyah,ok,0,1,0.704703,0.0296,unsure,flag,0,1,5,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ae9029ab,teacher,shatibiyyah,ok,0,1,0.846219,0.0296,flag,flag,2,2,4,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b35c600a,teacher,shatibiyyah,ok,0,1,0.796624,0.0296,flag,flag,2,2,6,6,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,42e5b1a7,teacher,shatibiyyah,ok,0,1,2.46403e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,76afefbe,teacher,shatibiyyah,ok,0,1,1.32229e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9d66bbd2,teacher,shatibiyyah,ok,0,1,4.57464e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,abdb3c3b,teacher,shatibiyyah,ok,0,1,2.40175e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ff470ebe,teacher,shatibiyyah,ok,1,1,0.86621,0.0296,flag,flag,1,1,9,9,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b9392916,teacher,shatibiyyah,ok,0,1,1.79933e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f0d0b55e,teacher,shatibiyyah,ok,0,1,4.55201e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,140b5f11,teacher,shatibiyyah,ok,0,1,8.71293e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9e726a3f,teacher,shatibiyyah,ok,0,1,1.73057e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,da148bbc,teacher,shatibiyyah,ok,0,1,4.82496e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,a0e17ff8,teacher,shatibiyyah,ok,0,1,1.93705e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,c5be17db,teacher,shatibiyyah,ok,0,1,2.385e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8e02c950,teacher,shatibiyyah,ok,0,1,1.30579e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,86c213b0,teacher,shatibiyyah,ok,0,1,1.85878e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,caff6897,teacher,shatibiyyah,ok,0,1,1.6176e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a965d8ce,teacher,shatibiyyah,ok,0,1,0.992877,0.0296,unsure,flag,0,1,5,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,193e4b2c,teacher,shatibiyyah,ok,0,1,0.992877,0.0296,unsure,flag,0,1,5,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,216d432b,teacher,shatibiyyah,ok,0,1,0.999511,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,50183645,teacher,shatibiyyah,ok,0,1,0.998585,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,753b5849,teacher,shatibiyyah,ok,0,1,0.910173,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8ba1e56f,teacher,shatibiyyah,ok,0,1,0.94639,0.0296,flag,flag,2,2,2,2,w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,12810fb2,teacher,shatibiyyah,ok,0,1,0.9976,0.0296,unsure,flag,1,2,4,3,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3be7ebf1,teacher,shatibiyyah,ok,0,1,3.3366e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b592ff74,teacher,shatibiyyah,ok,0,1,1.44393e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2f9d9c66,teacher,shatibiyyah,ok,0,1,0.991783,0.0296,flag,flag,2,2,5,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,468528b1,teacher,shatibiyyah,ok,0,1,0.98209,0.0296,unsure,flag,0,1,7,6,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,99cfe03b,teacher,shatibiyyah,ok,0,1,0.00336829,0.0296,unsure,unsure,1,1,7,7,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,e6ba41df,teacher,shatibiyyah,ok,0,1,3.28552e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,8874893a,teacher,shatibiyyah,ok,0,1,1.11196e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,21a8e8bc,teacher,shatibiyyah,ok,0,1,1.2964e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,5d0943fb,teacher,shatibiyyah,ok,0,1,1.7282e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ab73e0f6,teacher,shatibiyyah,ok,0,1,1.84387e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,1ca0f586,teacher,shatibiyyah,ok,0,1,0.00045636,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7aa01ace,teacher,shatibiyyah,ok,0,1,1.34222e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6dd1f92e,teacher,shatibiyyah,ok,0,1,1.38768e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,781cd588,teacher,shatibiyyah,ok,0,1,1.06258e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,c0d51a7d,teacher,shatibiyyah,ok,0,1,2.99017e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,3f7ddc7b,teacher,shatibiyyah,ok,0,1,7.15593e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,67f2d780,teacher,shatibiyyah,ok,0,1,1.85522e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9d722587,teacher,shatibiyyah,ok,0,1,1.47912e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3b23d9a0,teacher,shatibiyyah,ok,0,1,1.19898e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ef165ea1,teacher,shatibiyyah,ok,0,1,4.33129e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b3aacf63,teacher,shatibiyyah,ok,0,1,0.000411708,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2a2b12ec,teacher,shatibiyyah,ok,0,1,4.25168e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,fbd7a8fd,teacher,shatibiyyah,ok,0,1,1.01853e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c0d4482e,teacher,shatibiyyah,ok,0,1,3.6888e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,253e6d86,teacher,shatibiyyah,ok,0,1,2.11171e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,01a25895,teacher,shatibiyyah,ok,0,1,0.00014968,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,24808599,teacher,shatibiyyah,ok,0,1,2.3689e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9c891b6b,teacher,shatibiyyah,ok,0,1,1.10074e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e7438b3c,teacher,shatibiyyah,ok,0,1,2.49006e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b7a66365,teacher,shatibiyyah,ok,0,1,1.91541e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,3326fe71,teacher,shatibiyyah,ok,0,1,5.60744e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a6442735,teacher,shatibiyyah,ok,0,1,1.19447e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,64e2742a,teacher,shatibiyyah,ok,0,1,1.7755e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,e6b24344,teacher,shatibiyyah,ok,0,1,1.76253e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3b9346d9,teacher,shatibiyyah,ok,0,1,8.77849e-07,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,fab236ff,teacher,shatibiyyah,ok,0,1,1.14376e-05,0.0296,ok,ok,2,2,2,2,w8 madd_tabii too_short acoustic seconds; w8 madd_tabii too_short both seconds,ok,1
+qdat,ce67772a,teacher,shatibiyyah,ok,0,1,1.31125e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,7da08a35,teacher,shatibiyyah,ok,0,1,0.802892,0.0296,unsure,flag,1,2,6,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a850ccc5,teacher,shatibiyyah,ok,0,1,0.987279,0.0296,unsure,flag,1,2,4,3,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,e1d4fe5c,teacher,shatibiyyah,ok,0,1,0.980279,0.0296,unsure,flag,1,2,5,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a317f98d,teacher,shatibiyyah,ok,0,1,0.738968,0.0296,unsure,flag,0,1,5,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,27d6e33e,teacher,shatibiyyah,ok,0,1,2.22154e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2ae651ca,teacher,shatibiyyah,ok,0,1,1.48503e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,078074b6,teacher,shatibiyyah,ok,0,1,6.49005e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f86689bf,teacher,shatibiyyah,ok,0,1,2.31298e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,272fea57,teacher,shatibiyyah,ok,0,1,8.10214e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,d974538c,teacher,shatibiyyah,ok,0,1,9.1034e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,d5506fe5,teacher,shatibiyyah,ok,0,1,3.9277e-06,0.0296,ok,ok,0,0,4,4,,ok,1
+qdat,9eac4ab2,teacher,shatibiyyah,ok,0,1,0.960929,0.0296,unsure,flag,0,1,1,0,w13 noon_ikhfa no_nasal phonemes phonemes,flag,1
+qdat,d698a35f,teacher,shatibiyyah,ok,0,1,4.659e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0529e248,teacher,shatibiyyah,ok,0,1,2.00849e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1be2b177,teacher,shatibiyyah,ok,0,1,0.872507,0.0296,unsure,flag,2,3,19,18,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,afecb4fc,teacher,shatibiyyah,ok,0,1,0.584637,0.0296,flag,flag,3,3,25,25,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,28cbf7ae,teacher,shatibiyyah,ok,0,1,0.971077,0.0296,unsure,flag,2,3,25,24,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,7245b2be,teacher,shatibiyyah,ok,0,1,4.17437e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c218df76,teacher,shatibiyyah,ok,0,1,7.15593e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9e103eb2,teacher,shatibiyyah,ok,0,1,1.85522e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,189f9553,teacher,shatibiyyah,ok,0,1,1.47912e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7879f0b2,teacher,shatibiyyah,ok,0,1,1.94566e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3fba587b,teacher,shatibiyyah,ok,0,1,5.60833e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,4a558655,teacher,shatibiyyah,ok,0,1,2.81684e-06,0.0296,ok,ok,1,1,0,0,w8 madd_tabii too_short both seconds,ok,1
+qdat,00e6e516,teacher,shatibiyyah,ok,0,1,5.76285e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e2d32b04,teacher,shatibiyyah,ok,0,1,1.23545e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,13646e4d,teacher,shatibiyyah,ok,0,1,3.8995e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ea296130,teacher,shatibiyyah,ok,0,1,3.11497e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d9e53292,teacher,shatibiyyah,ok,0,1,4.58772e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a1fbfe9b,teacher,shatibiyyah,ok,0,1,2.44562e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a025479a,teacher,shatibiyyah,ok,0,1,1.66801e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1c0b81b0,teacher,shatibiyyah,ok,0,1,1.38893e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,614cd039,teacher,shatibiyyah,ok,0,1,0.999989,0.0296,flag,flag,1,1,7,7,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,5805c340,teacher,shatibiyyah,ok,0,1,7.20101e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,5c041895,teacher,shatibiyyah,ok,0,1,3.25848e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,300fa2db,teacher,shatibiyyah,ok,0,1,9.59822e-07,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,74e37682,teacher,shatibiyyah,ok,0,1,0.000903645,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f290ffee,teacher,shatibiyyah,ok,0,1,1.61958e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e9ae5e01,teacher,shatibiyyah,ok,0,1,1.44442e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a64e2b5e,teacher,shatibiyyah,ok,0,1,2.06719e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,13d563a0,teacher,shatibiyyah,ok,0,1,1.73316e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,bd89b3aa,teacher,shatibiyyah,ok,0,1,1.69634e-06,0.0296,ok,ok,1,1,0,0,w8 madd_tabii too_short acoustic seconds,ok,1
+qdat,2fe56590,teacher,shatibiyyah,ok,0,1,1.12471e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,068450e8,teacher,shatibiyyah,ok,0,1,1.62853e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,15389942,teacher,shatibiyyah,ok,0,1,0.923503,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,728c7c42,teacher,shatibiyyah,ok,0,1,0.000365516,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,1aafcfe1,teacher,shatibiyyah,ok,0,1,3.70628e-06,0.0296,ok,ok,1,1,4,4,w8 madd_tabii too_short both seconds,ok,1
+qdat,1fc271c4,teacher,shatibiyyah,ok,0,1,5.25493e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,158d9d2f,teacher,shatibiyyah,ok,0,1,4.33446e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6012263e,teacher,shatibiyyah,ok,0,1,1.13919e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,a9d84356,teacher,shatibiyyah,ok,0,1,4.18539e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c231b277,teacher,shatibiyyah,ok,0,1,6.32109e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d9dca2ba,teacher,shatibiyyah,ok,0,1,5.24539e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,873e3bb6,teacher,shatibiyyah,ok,0,1,2.03054e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a52a7c1c,teacher,shatibiyyah,ok,0,1,0.000556679,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1cf76bf3,teacher,shatibiyyah,ok,0,1,0.998811,0.0296,flag,flag,1,1,2,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f4cb062f,teacher,shatibiyyah,ok,0,1,0.954632,0.0296,flag,flag,2,2,5,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,e2de680a,teacher,shatibiyyah,ok,0,1,0.367404,0.0296,flag,flag,1,1,5,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8b6df2aa,teacher,shatibiyyah,ok,0,1,0.000109749,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short both seconds,unsure,1
+qdat,9f39c5c0,teacher,shatibiyyah,ok,0,1,0.995688,0.0296,flag,flag,2,2,5,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,04163fc3,teacher,shatibiyyah,ok,0,1,0.878654,0.0296,flag,flag,2,2,4,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,d2c7345d,teacher,shatibiyyah,ok,0,1,0.997775,0.0296,flag,flag,2,2,4,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b1dc08ec,teacher,shatibiyyah,ok,0,1,0.997403,0.0296,flag,flag,2,2,2,2,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8959f541,teacher,shatibiyyah,ok,0,1,1.34112e-06,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,c9a84cb7,teacher,shatibiyyah,ok,0,1,3.16432e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,ddfb4123,teacher,shatibiyyah,ok,0,1,2.29999e-06,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,0fd55bf4,teacher,shatibiyyah,ok,0,1,0.94958,0.0296,flag,flag,2,2,6,6,w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,50c6e628,teacher,shatibiyyah,ok,0,1,0.967394,0.0296,flag,flag,1,1,5,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,95279ecc,teacher,shatibiyyah,ok,0,1,0.982107,0.0296,flag,flag,2,2,7,7,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2c97ccec,teacher,shatibiyyah,ok,0,1,4.18539e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,408419f3,teacher,shatibiyyah,ok,0,1,6.32109e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3480d2a3,teacher,shatibiyyah,ok,0,1,5.24539e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,dcd84849,teacher,shatibiyyah,ok,0,1,2.03054e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4834d143,teacher,shatibiyyah,ok,0,1,8.43146e-06,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,a6e0be15,teacher,shatibiyyah,ok,0,1,1.1736e-05,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,8b188067,teacher,shatibiyyah,ok,0,1,0.820702,0.0296,flag,flag,1,1,8,8,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,91bd23f8,teacher,shatibiyyah,ok,0,1,0.898937,0.0296,flag,flag,3,3,7,7,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,db308636,teacher,shatibiyyah,ok,1,1,0.694445,0.0296,unsure,flag,1,2,11,10,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2b3408da,teacher,shatibiyyah,ok,0,1,0.747779,0.0296,flag,flag,3,3,7,7,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ab324a6b,teacher,shatibiyyah,ok,0,1,0.903614,0.0296,flag,flag,3,3,12,12,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8b4edc4a,teacher,shatibiyyah,ok,0,1,0.93388,0.0296,unsure,flag,1,2,14,13,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,67b515e9,teacher,shatibiyyah,ok,1,1,0.877978,0.0296,flag,flag,6,6,14,14,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w12 ghunnah_mushaddadah not_geminated both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds; w13 makharij wrong_phone acoustic gop_peak,flag,1
+qdat,ce3dbff4,teacher,shatibiyyah,ok,0,1,5.255e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,196d7fad,teacher,shatibiyyah,ok,0,1,3.22953e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,89f08322,teacher,shatibiyyah,ok,0,1,3.486e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2a98cdd1,teacher,shatibiyyah,ok,0,1,0.99982,0.0296,flag,flag,2,2,3,3,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,7dacda8a,teacher,shatibiyyah,ok,0,1,0.9999,0.0296,flag,flag,2,2,2,2,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3507101c,teacher,shatibiyyah,ok,0,1,0.99988,0.0296,flag,flag,2,2,5,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,33a36abf,teacher,shatibiyyah,ok,0,1,0.99989,0.0296,unsure,flag,1,2,5,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,e382627d,teacher,shatibiyyah,ok,0,1,0.00206696,0.0296,flag,flag,1,1,1,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2026b959,teacher,shatibiyyah,ok,0,1,0.995152,0.0296,flag,flag,1,1,1,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1564d626,teacher,shatibiyyah,ok,0,1,0.984486,0.0296,flag,flag,1,1,2,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,9547aef1,teacher,shatibiyyah,ok,0,1,4.80693e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,aeaf6575,teacher,shatibiyyah,ok,0,1,2.23193e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b7914fa7,teacher,shatibiyyah,ok,0,1,3.31706e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a7c97e34,teacher,shatibiyyah,ok,0,1,0.000192945,0.0296,unsure,unsure,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,4e93ac46,teacher,shatibiyyah,ok,0,1,4.38627e-06,0.0296,unsure,unsure,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,e2eafff0,teacher,shatibiyyah,ok,0,1,1.10688e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,0b4be2ed,teacher,shatibiyyah,ok,0,1,1.06186e-05,0.0296,unsure,unsure,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,a7ff8bad,teacher,shatibiyyah,ok,0,1,1.52024e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0a0dba75,teacher,shatibiyyah,ok,0,1,1.89793e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8c94c5bd,teacher,shatibiyyah,ok,0,1,1.41895e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1354ddec,teacher,shatibiyyah,ok,0,1,2.6633e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,928d518d,teacher,shatibiyyah,ok,0,1,2.22045e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8188c4ec,teacher,shatibiyyah,ok,0,1,2.36433e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f5733032,teacher,shatibiyyah,ok,0,1,1.36492e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,c9cd8145,teacher,shatibiyyah,ok,0,1,2.98718e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,afb18198,teacher,shatibiyyah,ok,0,1,2.40207e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,dc1edb7f,teacher,shatibiyyah,ok,0,1,6.81872e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2e974275,teacher,shatibiyyah,ok,1,1,0.973524,0.0296,flag,flag,4,4,17,17,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ac091293,teacher,shatibiyyah,ok,1,1,0.911615,0.0296,flag,flag,5,5,16,16,w11 makharij wrong_phone acoustic gop_peak; w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,303ca254,teacher,shatibiyyah,ok,0,1,0.86751,0.0296,flag,flag,2,2,7,7,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,303c4cfc,teacher,shatibiyyah,ok,0,1,1.22306e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b2097f37,teacher,shatibiyyah,ok,0,1,1.69172e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6aa31c6b,teacher,shatibiyyah,ok,0,1,4.76866e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ed4f42ab,teacher,shatibiyyah,ok,0,1,8.43699e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1c244c0e,teacher,shatibiyyah,ok,0,1,4.15127e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,9c242175,teacher,shatibiyyah,ok,0,1,3.38144e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,c5c15ecd,teacher,shatibiyyah,ok,0,1,1.25183e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,0bf6c0d9,teacher,shatibiyyah,ok,0,1,0.999583,0.0296,unsure,flag,0,1,1,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8a5c0f66,teacher,shatibiyyah,ok,0,1,4.42058e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,6c6e9b3e,teacher,shatibiyyah,ok,0,1,4.11043e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,d603f8a9,teacher,shatibiyyah,ok,0,1,0.996824,0.0296,flag,flag,2,2,2,2,w11 madd_munfasil too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,7b7bca13,teacher,shatibiyyah,ok,0,1,0.992262,0.0296,flag,flag,1,1,4,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8a895da3,teacher,shatibiyyah,ok,0,1,0.918422,0.0296,flag,flag,1,1,2,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f9306349,teacher,shatibiyyah,ok,0,1,2.24635e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a5c1b567,teacher,shatibiyyah,ok,0,1,5.98003e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2708f08f,teacher,shatibiyyah,ok,0,1,1.10698e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,88f86de6,teacher,shatibiyyah,ok,0,1,0.820732,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,9b9ebf19,teacher,shatibiyyah,ok,0,1,9.52304e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,b622599f,teacher,shatibiyyah,ok,0,1,1.20857e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,832fd7ba,teacher,shatibiyyah,ok,0,1,1.35561e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,8d0cd83c,teacher,shatibiyyah,ok,0,1,1.12927e-05,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,617fda2b,teacher,shatibiyyah,ok,0,1,9.6621e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,bfde3ec9,teacher,shatibiyyah,ok,0,1,3.29487e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9e7b19b2,teacher,shatibiyyah,ok,0,1,5.25458e-06,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,bdfe7b12,teacher,shatibiyyah,ok,0,1,7.2916e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,288d319b,teacher,shatibiyyah,ok,0,1,0.000182694,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,4a3c510d,teacher,shatibiyyah,ok,0,1,6.94085e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,23bc46c6,teacher,shatibiyyah,ok,0,1,2.75705e-06,0.0296,unsure,unsure,0,0,4,4,,unsure,1
+qdat,9a16955c,teacher,shatibiyyah,ok,0,1,2.12172e-05,0.0296,unsure,unsure,0,0,6,6,,unsure,1
+qdat,aea455d2,teacher,shatibiyyah,ok,0,1,2.52909e-05,0.0296,unsure,unsure,0,0,5,5,,unsure,1
+qdat,d7840980,teacher,shatibiyyah,ok,0,1,1.29589e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,23a55e82,teacher,shatibiyyah,ok,0,1,1.10711e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f9e2946c,teacher,shatibiyyah,ok,0,1,3.97154e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,aa00b0a1,teacher,shatibiyyah,ok,0,1,8.12023e-07,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5a02974e,teacher,shatibiyyah,ok,0,1,1.67456e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,1e821e7b,teacher,shatibiyyah,ok,0,1,1.55118e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9d3d1690,teacher,shatibiyyah,ok,0,1,2.66475e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8929a0fc,teacher,shatibiyyah,ok,0,1,7.53631e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,88db291f,teacher,shatibiyyah,ok,0,1,6.49599e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c86abc93,teacher,shatibiyyah,ok,0,1,5.98017e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,1ad96749,teacher,shatibiyyah,ok,0,1,3.09741e-06,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,950e911b,teacher,shatibiyyah,ok,0,1,1.79328e-05,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,8a9e070c,teacher,shatibiyyah,ok,0,1,4.71786e-06,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,e617614e,teacher,shatibiyyah,ok,0,1,2.67661e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,09bb567f,teacher,shatibiyyah,ok,0,1,6.47222e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5a43c726,teacher,shatibiyyah,ok,0,1,3.72776e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c151b77b,teacher,shatibiyyah,ok,0,1,5.22043e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9feb98da,teacher,shatibiyyah,ok,0,1,8.5091e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,ee41d133,teacher,shatibiyyah,ok,0,1,1.59275e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5afb6f74,teacher,shatibiyyah,ok,0,1,3.39e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4a27497d,teacher,shatibiyyah,ok,0,1,1.19447e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,3557a32c,teacher,shatibiyyah,ok,0,1,1.7755e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,bd9d5521,teacher,shatibiyyah,ok,0,1,1.76253e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9edc7580,teacher,shatibiyyah,ok,0,1,1.60562e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ea9c439d,teacher,shatibiyyah,ok,0,1,1.07166e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7cdc6dad,teacher,shatibiyyah,ok,0,1,4.54291e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4bb9d014,teacher,shatibiyyah,ok,0,1,2.78132e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,bed6044a,teacher,shatibiyyah,ok,0,1,6.90684e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f431f960,teacher,shatibiyyah,ok,0,1,2.08464e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ee1201a0,teacher,shatibiyyah,ok,0,1,1.85651e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9cfa5f96,teacher,shatibiyyah,ok,0,1,0.985147,0.0296,unsure,flag,1,2,10,9,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,25ed37ac,teacher,shatibiyyah,ok,0,1,0.955481,0.0296,flag,flag,2,2,12,12,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2a38a026,teacher,shatibiyyah,ok,0,1,0.985306,0.0296,flag,flag,1,1,11,11,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8f2b368f,teacher,shatibiyyah,ok,0,1,0.00994083,0.0296,unsure,unsure,0,0,5,5,,unsure,1
+qdat,5d0500cd,teacher,shatibiyyah,ok,0,1,0.996149,0.0296,unsure,flag,0,1,5,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,5cf7a013,teacher,shatibiyyah,ok,0,1,3.93602e-05,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,349d3297,teacher,shatibiyyah,ok,0,1,1.76848e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,49030b98,teacher,shatibiyyah,ok,0,1,0.00417021,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,e3df7eb8,teacher,shatibiyyah,ok,0,1,3.5876e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,7ca5d9a2,teacher,shatibiyyah,ok,0,1,0.00102642,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,0199c2ea,teacher,shatibiyyah,ok,0,1,0.0317706,0.0296,unsure,flag,0,1,5,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,98d5921e,teacher,shatibiyyah,ok,0,1,0.965607,0.0296,unsure,flag,1,2,6,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,39792342,teacher,shatibiyyah,ok,0,1,0.999821,0.0296,flag,flag,1,1,0,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0f01e865,teacher,shatibiyyah,ok,0,1,0.999788,0.0296,flag,flag,2,2,0,0,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,7b40119e,teacher,shatibiyyah,ok,0,1,0.999358,0.0296,unsure,flag,0,1,1,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,71d78601,teacher,shatibiyyah,ok,0,1,7.35164e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4e77b8fd,teacher,shatibiyyah,ok,0,1,2.86723e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9ce6be92,teacher,shatibiyyah,ok,0,1,8.72448e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,68df1719,teacher,shatibiyyah,ok,0,1,2.24098e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,09139bb7,teacher,shatibiyyah,ok,0,1,2.82414e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,2589c7d9,teacher,shatibiyyah,ok,0,1,0.913691,0.0296,unsure,flag,0,1,2,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,deba11ad,teacher,shatibiyyah,ok,0,1,9.86268e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,f051ab91,teacher,shatibiyyah,ok,0,1,7.94927e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,95a101e4,teacher,shatibiyyah,ok,0,1,2.82711e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,52898cbd,teacher,shatibiyyah,ok,0,1,3.57294e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,8f24c17c,teacher,shatibiyyah,ok,0,1,1.70133e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f18e2e83,teacher,shatibiyyah,ok,0,1,1.15151e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e5eda34a,teacher,shatibiyyah,ok,0,1,1.43831e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,85a9e578,teacher,shatibiyyah,ok,0,1,0.000157653,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,ddad4348,teacher,shatibiyyah,ok,0,1,3.79124e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,c8f5947a,teacher,shatibiyyah,ok,0,1,4.71248e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,7cc3d3ce,teacher,shatibiyyah,ok,0,1,3.67999e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,ce8f1360,teacher,shatibiyyah,ok,0,1,2.02684e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b4b683c3,teacher,shatibiyyah,ok,0,1,1.14562e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,966f3b80,teacher,shatibiyyah,ok,0,1,1.86424e-06,0.0296,ok,ok,0,0,4,4,,ok,1
+qdat,5e2b477f,teacher,shatibiyyah,ok,0,1,1.94407e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,de31a748,teacher,shatibiyyah,ok,0,1,2.35722e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,49a90ebc,teacher,shatibiyyah,ok,0,1,4.31335e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,4ba2a35a,teacher,shatibiyyah,ok,0,1,5.28824e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,29384bdf,teacher,shatibiyyah,ok,0,1,4.97227e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d8c5c2e3,teacher,shatibiyyah,ok,0,1,2.34072e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9a35803b,teacher,shatibiyyah,ok,0,1,2.47505e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a5c34253,teacher,shatibiyyah,ok,0,1,1.75507e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0b37882c,teacher,shatibiyyah,ok,0,1,2.52697e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,329cd8cd,teacher,shatibiyyah,ok,0,1,3.7987e-05,0.0296,ok,ok,0,0,4,4,,ok,1
+qdat,656c3afd,teacher,shatibiyyah,ok,0,1,0.678577,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b40efbcd,teacher,shatibiyyah,ok,0,1,0.989926,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2cff50ed,teacher,shatibiyyah,ok,0,1,3.02023e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5497f00f,teacher,shatibiyyah,ok,0,1,1.34588e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,23ce33da,teacher,shatibiyyah,ok,0,1,3.12025e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8ae47b05,teacher,shatibiyyah,ok,0,1,0.999497,0.0296,unsure,flag,0,1,4,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ba383c55,teacher,shatibiyyah,ok,0,1,0.999383,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3d45ca96,teacher,shatibiyyah,ok,0,1,0.99835,0.0296,flag,flag,1,1,5,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ce3381d8,teacher,shatibiyyah,ok,0,1,0.980412,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,53fa93d6,teacher,shatibiyyah,ok,0,1,2.50279e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,feb567b0,teacher,shatibiyyah,ok,0,1,2.89527e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,0a31bccc,teacher,shatibiyyah,ok,0,1,1.28413e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,2d1b5f00,teacher,shatibiyyah,ok,0,1,1.2397e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,32dfcbef,teacher,shatibiyyah,ok,0,1,1.95374e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,7fa1fda3,teacher,shatibiyyah,ok,0,1,1.45635e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,042494c8,teacher,shatibiyyah,ok,0,1,8.8526e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2a16ddcd,teacher,shatibiyyah,ok,0,1,3.63212e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3d5a69d3,teacher,shatibiyyah,ok,0,1,6.57462e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e6e474f4,teacher,shatibiyyah,ok,0,1,4.85398e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,689b699e,teacher,shatibiyyah,ok,0,1,1.43587e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,0cf9fd45,teacher,shatibiyyah,ok,0,1,1.38869e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,dc9033c6,teacher,shatibiyyah,ok,0,1,1.16998e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,44d64e90,teacher,shatibiyyah,ok,0,1,2.15337e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,749de95e,teacher,shatibiyyah,ok,0,1,2.56432e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,093b5186,teacher,shatibiyyah,ok,0,1,3.11211e-06,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,5113fb25,teacher,shatibiyyah,ok,0,1,8.38129e-06,0.0296,ok,ok,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,ceb88f72,teacher,shatibiyyah,ok,0,1,0.000106165,0.0296,ok,ok,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,9fe8691f,teacher,shatibiyyah,ok,0,1,2.92381e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d8541689,teacher,shatibiyyah,ok,0,1,4.79571e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,55ea2887,teacher,shatibiyyah,ok,0,1,3.68745e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6f3167af,teacher,shatibiyyah,ok,0,1,5.72999e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,e0fbd0a7,teacher,shatibiyyah,ok,0,1,7.37696e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,771bd1bb,teacher,shatibiyyah,ok,0,1,1.17983e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8b90df62,teacher,shatibiyyah,ok,0,1,4.23488e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,87c9fe30,teacher,shatibiyyah,ok,0,1,2.928e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,21f9e9e6,teacher,shatibiyyah,ok,0,1,2.20368e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,20b16886,teacher,shatibiyyah,ok,0,1,5.80995e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9632ad7f,teacher,shatibiyyah,ok,0,1,2.00608e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,58d11f25,teacher,shatibiyyah,ok,0,1,1.09943e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,26caa309,teacher,shatibiyyah,ok,0,1,2.1312e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,fd48a12c,teacher,shatibiyyah,ok,0,1,3.8925e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f3a72a80,teacher,shatibiyyah,ok,0,1,2.28992e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0ff938a1,teacher,shatibiyyah,ok,0,1,1.97666e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e27ddd60,teacher,shatibiyyah,ok,0,1,0.998034,0.0296,flag,flag,1,1,0,0,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0b379998,teacher,shatibiyyah,ok,0,1,1.22953e-05,0.0296,ok,ok,1,1,1,1,w8 madd_tabii too_short acoustic seconds,ok,1
+qdat,6e238a12,teacher,shatibiyyah,ok,0,1,6.90081e-05,0.0296,ok,ok,1,1,0,0,w8 madd_tabii too_short both seconds,ok,1
+qdat,9536c4f0,teacher,shatibiyyah,ok,0,1,1.9859e-05,0.0296,ok,ok,2,2,1,1,w8 madd_tabii too_short both seconds; w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,ef2f51ca,teacher,shatibiyyah,ok,0,1,0.000206227,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,175a6326,teacher,shatibiyyah,ok,0,1,1.48399e-05,0.0296,ok,ok,1,1,0,0,w8 madd_tabii too_short both seconds,ok,1
+qdat,16a67f85,teacher,shatibiyyah,ok,0,1,1.49844e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8e238551,teacher,shatibiyyah,ok,0,1,0.994959,0.0296,unsure,flag,0,1,7,6,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,c682b31f,teacher,shatibiyyah,ok,0,1,0.978416,0.0296,unsure,flag,0,1,7,6,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3ae0c84f,teacher,shatibiyyah,ok,0,1,0.987628,0.0296,unsure,flag,2,3,8,7,w8 madd_tabii too_short acoustic seconds; w8 madd_tabii too_short both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0b465ddb,teacher,shatibiyyah,ok,0,1,1.98577e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,467f514f,teacher,shatibiyyah,ok,0,1,3.3044e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7ffba322,teacher,shatibiyyah,ok,0,1,2.43082e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,52069ad5,teacher,shatibiyyah,ok,0,1,2.13532e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8d5aa0ff,teacher,shatibiyyah,ok,0,1,2.85165e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,80b9c689,teacher,shatibiyyah,ok,0,1,2.73937e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,66ee573e,teacher,shatibiyyah,ok,0,1,2.99706e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7299562e,teacher,shatibiyyah,ok,0,1,1.18753e-05,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,b99f2dd3,teacher,shatibiyyah,ok,0,1,9.97822e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,aab3287b,teacher,shatibiyyah,ok,0,1,5.63104e-06,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,85d912a8,teacher,shatibiyyah,ok,0,1,1.24083e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6d665d43,teacher,shatibiyyah,ok,0,1,2.96137e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6c2ff76a,teacher,shatibiyyah,ok,0,1,4.41824e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,876ad789,teacher,shatibiyyah,ok,0,1,1.51492e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a894b87d,teacher,shatibiyyah,ok,0,1,1.34779e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,c8df8d5d,teacher,shatibiyyah,ok,0,1,1.67302e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3f674993,teacher,shatibiyyah,ok,0,1,0.572742,0.0296,flag,flag,3,3,11,11,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,030d16ac,teacher,shatibiyyah,ok,0,1,0.707955,0.0296,flag,flag,2,2,9,9,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,def4ce32,teacher,shatibiyyah,ok,0,1,0.589874,0.0296,flag,flag,3,3,12,12,w10 makharij wrong_phone acoustic gop_peak; w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ae606ad9,teacher,shatibiyyah,ok,0,1,0.797129,0.0296,unsure,flag,2,3,7,6,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,15106352,teacher,shatibiyyah,ok,0,1,0.664552,0.0296,flag,flag,3,3,4,4,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8eed1c1a,teacher,shatibiyyah,ok,0,1,0.985358,0.0296,flag,flag,4,4,4,4,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,7db2f492,teacher,shatibiyyah,ok,0,1,0.900742,0.0296,unsure,flag,2,3,9,8,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,9a118d2b,teacher,shatibiyyah,ok,0,1,1.40629e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a7b76f3a,teacher,shatibiyyah,ok,0,1,4.66448e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,fef2f543,teacher,shatibiyyah,ok,0,1,2.40121e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f6f73fa4,teacher,shatibiyyah,ok,0,1,1.22704e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6d8a5158,teacher,shatibiyyah,ok,0,1,2.50202e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0dc4eed1,teacher,shatibiyyah,ok,0,1,1.89829e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8235b35c,teacher,shatibiyyah,ok,0,1,9.06438e-07,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2f67d6d5,teacher,shatibiyyah,ok,0,1,1.8816e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,e236c1ce,teacher,shatibiyyah,ok,0,1,2.20448e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f716b8f1,teacher,shatibiyyah,ok,0,1,5.01335e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,161a098e,teacher,shatibiyyah,ok,0,1,5.87172e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,996d55f5,teacher,shatibiyyah,ok,0,1,1.45726e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d09ca1eb,teacher,shatibiyyah,ok,0,1,1.93915e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6816ff0a,teacher,shatibiyyah,ok,0,1,0.995344,0.0296,unsure,flag,1,2,11,10,w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,cc2ae77e,teacher,shatibiyyah,ok,0,1,0.991813,0.0296,unsure,flag,2,3,8,7,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f90092d3,teacher,shatibiyyah,ok,0,1,0.911294,0.0296,flag,flag,1,1,11,11,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,357b21aa,teacher,shatibiyyah,ok,0,1,0.993482,0.0296,unsure,flag,1,2,8,7,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a38b8120,teacher,shatibiyyah,ok,0,1,5.50184e-06,0.0296,unsure,unsure,1,1,6,6,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,7038ef8c,teacher,shatibiyyah,ok,0,1,9.45465e-06,0.0296,unsure,unsure,0,0,6,6,,unsure,1
+qdat,b01bdf47,teacher,shatibiyyah,ok,0,1,1.02956e-05,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,d34e5124,teacher,shatibiyyah,ok,0,1,4.66135e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5f3e97a8,teacher,shatibiyyah,ok,0,1,5.61863e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ba7960c8,teacher,shatibiyyah,ok,0,1,8.62914e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d044fb45,teacher,shatibiyyah,ok,0,1,7.26151e-06,0.0296,ok,ok,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,a70e48a0,teacher,shatibiyyah,ok,0,1,4.12408e-05,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,9765e145,teacher,shatibiyyah,ok,0,1,7.2725e-06,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,8b28f355,teacher,shatibiyyah,ok,0,1,5.49551e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,3b309240,teacher,shatibiyyah,ok,0,1,1.31717e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,dca4be95,teacher,shatibiyyah,ok,0,1,7.24493e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,955d8c97,teacher,shatibiyyah,ok,0,1,1.57012e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,dcde661a,teacher,shatibiyyah,ok,0,1,2.91643e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2269610e,teacher,shatibiyyah,ok,0,1,6.55302e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,95975417,teacher,shatibiyyah,ok,0,1,0.0751601,0.0296,unsure,flag,0,1,7,6,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,329da63b,teacher,shatibiyyah,ok,0,1,0.768467,0.0296,unsure,flag,0,1,7,6,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,84d0873c,teacher,shatibiyyah,ok,0,1,0.714226,0.0296,unsure,flag,0,1,2,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,28771d87,teacher,shatibiyyah,ok,0,1,0.000174424,0.0296,unsure,unsure,0,0,2,2,,unsure,1
+qdat,3a491e2b,teacher,shatibiyyah,ok,0,1,3.42195e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0d21ba28,teacher,shatibiyyah,ok,0,1,0.000110362,0.0296,ok,ok,1,1,2,2,w8 madd_tabii too_short acoustic seconds,ok,1
+qdat,12eb0bef,teacher,shatibiyyah,ok,0,1,0.000137197,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,66ec0180,teacher,shatibiyyah,ok,0,1,6.43412e-05,0.0296,unsure,unsure,0,0,7,7,,unsure,1
+qdat,eb1d2ec4,teacher,shatibiyyah,ok,0,1,1.62263e-05,0.0296,unsure,unsure,0,0,5,5,,unsure,1
+qdat,35554fa7,teacher,shatibiyyah,ok,0,1,0.998359,0.0296,flag,flag,1,1,2,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,c95ce936,teacher,shatibiyyah,ok,0,1,1.64947e-05,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,e799b244,teacher,shatibiyyah,ok,0,1,0.991528,0.0296,unsure,flag,2,3,8,7,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b48aba73,teacher,shatibiyyah,ok,0,1,0.941544,0.0296,unsure,flag,2,3,11,10,w9 madd_tabii too_short acoustic seconds; w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,defa3d94,teacher,shatibiyyah,ok,0,1,0.919818,0.0296,unsure,flag,2,3,7,6,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,79af3ca0,teacher,shatibiyyah,ok,0,1,0.000164745,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b94d7ded,teacher,shatibiyyah,ok,0,1,6.52904e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,55e7b283,teacher,shatibiyyah,ok,0,1,5.94049e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,cebe351e,teacher,shatibiyyah,ok,0,1,0.93897,0.0296,unsure,flag,0,1,8,7,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,72d79ab5,teacher,shatibiyyah,ok,0,1,0.984795,0.0296,flag,flag,1,1,6,6,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,6bb35adf,teacher,shatibiyyah,ok,0,1,0.98367,0.0296,flag,flag,1,1,8,8,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f087b221,teacher,shatibiyyah,ok,0,1,2.18305e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,de09ad63,teacher,shatibiyyah,ok,0,1,1.21826e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f3b208b2,teacher,shatibiyyah,ok,0,1,1.39379e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,22b07cbd,teacher,shatibiyyah,ok,0,1,0.997417,0.0296,unsure,flag,0,1,6,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,bf04c397,teacher,shatibiyyah,ok,0,1,0.945794,0.0296,unsure,flag,1,2,4,3,w8 madd_tabii too_short acoustic seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0be9d5c2,teacher,shatibiyyah,ok,0,1,0.998644,0.0296,flag,flag,1,1,8,8,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,63f1f42b,teacher,shatibiyyah,ok,0,1,0.948542,0.0296,flag,flag,1,1,6,6,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,1d98ed18,teacher,shatibiyyah,ok,0,1,0.751321,0.0296,flag,flag,3,3,6,6,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8a6292c6,teacher,shatibiyyah,ok,1,1,0.599679,0.0296,unsure,flag,1,2,18,17,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ed2b76c2,teacher,shatibiyyah,ok,1,1,0.5788,0.0296,unsure,flag,2,3,13,12,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,74f9140e,teacher,shatibiyyah,ok,1,1,0.832787,0.0296,unsure,flag,2,3,12,11,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,e385b161,teacher,shatibiyyah,ok,1,1,0.884862,0.0296,flag,flag,3,3,12,12,w11 madd_munfasil too_short_severe both seconds; w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,6a5aa572,teacher,shatibiyyah,ok,0,1,0.15264,0.0296,unsure,flag,0,1,8,7,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a64bdfcd,teacher,shatibiyyah,ok,0,1,1.5116e-06,0.0296,ok,ok,1,1,5,5,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,c77ff357,teacher,shatibiyyah,ok,0,1,5.86551e-06,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,b79cd663,teacher,shatibiyyah,ok,0,1,0.967348,0.0296,unsure,flag,1,2,5,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,0b28d177,teacher,shatibiyyah,ok,0,1,0.977518,0.0296,unsure,flag,2,3,19,18,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ace48b08,teacher,shatibiyyah,ok,0,1,2.41063e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,be38c22c,teacher,shatibiyyah,ok,0,1,1.08758e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e30c5020,teacher,shatibiyyah,ok,0,1,1.45706e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,dd72333c,teacher,shatibiyyah,ok,0,1,1.05493e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,eb26be16,teacher,shatibiyyah,ok,0,1,1.50563e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,49b092d9,teacher,shatibiyyah,ok,0,1,4.44263e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,d8dfb5fa,teacher,shatibiyyah,ok,0,1,8.73811e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,19203454,teacher,shatibiyyah,ok,0,1,4.85451e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,16d27a5b,teacher,shatibiyyah,ok,0,1,6.35207e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,ac8d2cea,teacher,shatibiyyah,ok,0,1,5.67077e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,466ffbec,teacher,shatibiyyah,ok,0,1,2.45912e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c6e66939,teacher,shatibiyyah,ok,0,1,0.856599,0.0296,unsure,flag,0,1,2,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a95a69dd,teacher,shatibiyyah,ok,0,1,0.998997,0.0296,flag,flag,1,1,1,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2cbe30db,teacher,shatibiyyah,ok,0,1,0.000357946,0.0296,ok,ok,1,1,0,0,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,9ce141f8,teacher,shatibiyyah,ok,0,1,2.56897e-06,0.0296,ok,ok,1,1,1,1,w11 madd_munfasil too_short_severe both seconds,ok,1
+qdat,56d0b4a1,teacher,shatibiyyah,ok,0,1,0.981374,0.0296,unsure,flag,1,2,4,3,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,08b7af89,teacher,shatibiyyah,ok,0,1,0.00103568,0.0296,unsure,unsure,1,1,2,2,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,fce34125,teacher,shatibiyyah,ok,0,1,0.999258,0.0296,flag,flag,1,1,2,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b60b7d5b,teacher,shatibiyyah,ok,0,1,0.999898,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,110f69c6,teacher,shatibiyyah,ok,0,1,0.999501,0.0296,flag,flag,1,1,4,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,af5f3a50,teacher,shatibiyyah,ok,0,1,0.999747,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,163d9c10,teacher,shatibiyyah,ok,0,1,0.975792,0.0296,flag,flag,2,2,11,11,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f9f95073,teacher,shatibiyyah,ok,0,1,0.931588,0.0296,flag,flag,2,2,18,18,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,470c5d04,teacher,shatibiyyah,ok,0,1,2.24428e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,dae3f1f4,teacher,shatibiyyah,ok,0,1,2.10335e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,457bd338,teacher,shatibiyyah,ok,0,1,1.59091e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,bb420c43,teacher,shatibiyyah,ok,0,1,3.18661e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a941cb25,teacher,shatibiyyah,ok,0,1,0.9657,0.0296,flag,flag,3,3,11,11,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,666dc367,teacher,shatibiyyah,ok,0,1,0.977916,0.0296,flag,flag,3,3,13,13,w11 madd_munfasil too_short_severe both seconds; w12 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,6621cc8f,teacher,shatibiyyah,ok,0,1,0.772416,0.0296,flag,flag,3,3,26,26,w11 madd_munfasil too_short_severe both seconds; w13 short_vowel wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f719f407,teacher,shatibiyyah,ok,0,1,2.56051e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,1152a8d3,teacher,shatibiyyah,ok,0,1,3.28666e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,4574b9ae,teacher,shatibiyyah,ok,0,1,1.10074e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,42131e5e,teacher,shatibiyyah,ok,0,1,2.56051e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,51ba3d7e,teacher,shatibiyyah,ok,0,1,3.28666e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,39724948,teacher,shatibiyyah,ok,0,1,1.10074e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f11d0b0e,teacher,shatibiyyah,ok,0,1,0.441652,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ce98e983,teacher,shatibiyyah,ok,0,1,0.778731,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,49f117c9,teacher,shatibiyyah,ok,0,1,2.73292e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5cb028ec,teacher,shatibiyyah,ok,0,1,7.6327e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,c17a9403,teacher,shatibiyyah,ok,0,1,2.00087e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,862d8ef5,teacher,shatibiyyah,ok,0,1,2.98756e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,20b5c7f1,teacher,shatibiyyah,ok,0,1,4.1105e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,70cb2161,teacher,shatibiyyah,ok,0,1,9.55899e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,da83e10e,teacher,shatibiyyah,ok,0,1,1.49562e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,311de257,teacher,shatibiyyah,ok,0,1,7.31274e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f29c4bae,teacher,shatibiyyah,ok,0,1,1.7282e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0bf8ccb8,teacher,shatibiyyah,ok,0,1,0.985498,0.0296,unsure,flag,2,3,24,23,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds; w15 makharij wrong_phone acoustic gop_peak,flag,1
+qdat,68488a9d,teacher,shatibiyyah,ok,1,1,0.579482,0.0296,flag,flag,2,2,12,12,w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,101ad77e,teacher,shatibiyyah,ok,0,1,0.834862,0.0296,flag,flag,3,3,14,14,w11 madd_munfasil too_short_severe both seconds; w12 makharij wrong_phone acoustic gop_peak; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,5e307625,teacher,shatibiyyah,ok,0,1,2.2086e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,08fb8957,teacher,shatibiyyah,ok,0,1,1.22884e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,a22235d5,teacher,shatibiyyah,ok,0,1,5.95301e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9e12d76f,teacher,shatibiyyah,ok,0,1,2.50294e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,624493a9,teacher,shatibiyyah,ok,0,1,0.997569,0.0296,unsure,flag,0,1,2,1,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,bfd65030,teacher,shatibiyyah,ok,0,1,0.997783,0.0296,unsure,flag,1,2,2,1,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,85fdc90c,teacher,shatibiyyah,ok,0,1,0.997206,0.0296,unsure,flag,1,2,3,2,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,7977fa42,teacher,shatibiyyah,ok,0,1,6.13706e-05,0.0296,unsure,unsure,0,0,3,3,,unsure,1
+qdat,5f274540,teacher,shatibiyyah,ok,0,1,0.000320111,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,d7f4aeee,teacher,shatibiyyah,ok,0,1,0.00058802,0.0296,unsure,unsure,1,1,4,4,w11 madd_munfasil too_short_severe both seconds,unsure,1
+qdat,6930ebee,teacher,shatibiyyah,ok,0,1,2.67661e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,342eb3db,teacher,shatibiyyah,ok,0,1,6.47222e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,f7d380c1,teacher,shatibiyyah,ok,0,1,3.72776e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5d9394c5,teacher,shatibiyyah,ok,0,1,1.38161e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,127a45a2,teacher,shatibiyyah,ok,0,1,0.000372399,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,3237d55d,teacher,shatibiyyah,ok,0,1,0.997474,0.0296,flag,flag,1,1,4,4,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,c6c6ad7b,teacher,shatibiyyah,ok,0,1,2.4618e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,8e57705a,teacher,shatibiyyah,ok,0,1,0.996321,0.0296,flag,flag,1,1,5,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,db6476ac,teacher,shatibiyyah,ok,0,1,0.991539,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,2d18995f,teacher,shatibiyyah,ok,0,1,0.979901,0.0296,flag,flag,1,1,2,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,aaeb08e3,teacher,shatibiyyah,ok,0,1,0.987475,0.0296,unsure,flag,1,2,3,2,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,3eb6fbd5,teacher,shatibiyyah,ok,0,1,0.98907,0.0296,unsure,flag,1,2,1,0,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,b8619f5e,teacher,shatibiyyah,ok,0,1,1.32229e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,613bfd21,teacher,shatibiyyah,ok,0,1,1.95151e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,aedc7e46,teacher,shatibiyyah,ok,0,1,2.99655e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,44c34d77,teacher,shatibiyyah,ok,0,1,8.03132e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,61cafbea,teacher,shatibiyyah,ok,0,1,1.71603e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,62c98be1,teacher,shatibiyyah,ok,0,1,5.63293e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,55e4dcad,teacher,shatibiyyah,ok,0,1,0.376225,0.0296,unsure,flag,1,2,12,11,w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,f9abed79,teacher,shatibiyyah,ok,0,1,0.933817,0.0296,flag,flag,2,2,4,4,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,cf91491d,teacher,shatibiyyah,ok,0,1,0.99462,0.0296,flag,flag,2,2,7,7,w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a1408aa1,teacher,shatibiyyah,ok,0,1,2.99655e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b2c20bc6,teacher,shatibiyyah,ok,0,1,1.91224e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,53823755,teacher,shatibiyyah,ok,0,1,1.95151e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,140ba812,teacher,shatibiyyah,unassessable,0,0,,,,,0,0,0,0,,,
+qdat,68a9b9e1,teacher,shatibiyyah,unassessable,0,0,,,,,0,0,0,0,,,
+qdat,704c94a9,teacher,shatibiyyah,ok,0,1,2.21851e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,d36a27ea,teacher,shatibiyyah,ok,0,1,6.30375e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,b716bc31,teacher,shatibiyyah,ok,0,1,4.80526e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,df608ce7,teacher,shatibiyyah,ok,0,1,2.49232e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,1ff4e981,teacher,shatibiyyah,ok,0,1,4.6985e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,48c28671,teacher,shatibiyyah,ok,0,1,2.23137e-06,0.0296,ok,ok,0,0,3,3,,ok,1
+qdat,9041d7c3,teacher,shatibiyyah,ok,0,1,1.65997e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,efaea5cf,teacher,shatibiyyah,ok,0,1,1.11675e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,c62a3fa4,teacher,shatibiyyah,ok,0,1,3.57419e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,eb271218,teacher,shatibiyyah,ok,0,1,2.8302e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,3bec844d,teacher,shatibiyyah,ok,0,1,0.959841,0.0296,unsure,flag,0,1,6,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,beb28852,teacher,shatibiyyah,ok,0,1,0.993056,0.0296,unsure,flag,0,1,4,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,a507875e,teacher,shatibiyyah,ok,0,1,0.959841,0.0296,unsure,flag,0,1,6,5,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,cb7bd2ab,teacher,shatibiyyah,ok,0,1,0.85255,0.0296,unsure,flag,1,2,3,2,w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8afc068d,teacher,shatibiyyah,ok,0,1,0.993744,0.0296,flag,flag,1,1,3,3,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,43c51e05,teacher,shatibiyyah,ok,0,1,0.999335,0.0296,unsure,flag,1,2,4,3,w12 ghunnah_mushaddadah not_geminated both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,aae698bd,teacher,shatibiyyah,ok,0,1,1.72263e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,484bffb0,teacher,shatibiyyah,ok,0,1,1.57923e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,5d9e908f,teacher,shatibiyyah,ok,1,1,0.620533,0.0296,flag,flag,2,2,6,6,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,ccd69312,teacher,shatibiyyah,ok,0,1,0.947819,0.0296,flag,flag,2,2,6,6,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,be19f6af,teacher,shatibiyyah,ok,0,1,0.954491,0.0296,unsure,flag,1,2,8,7,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,812c59ec,teacher,shatibiyyah,ok,0,1,0.922424,0.0296,unsure,flag,1,2,6,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,070d67c1,teacher,shatibiyyah,ok,0,1,1.10377e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,6a5fb951,teacher,shatibiyyah,ok,0,1,6.06769e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7ba2d276,teacher,shatibiyyah,ok,0,1,1.32378e-05,0.0296,unsure,unsure,0,0,1,1,,unsure,1
+qdat,9c6d6d2e,teacher,shatibiyyah,ok,0,1,1.49562e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,bc1b2277,teacher,shatibiyyah,ok,0,1,2.64016e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9caba765,teacher,shatibiyyah,ok,0,1,2.46139e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,72663dcc,teacher,shatibiyyah,ok,0,1,1.95417e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7ca5da37,teacher,shatibiyyah,ok,0,1,0.000138663,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,592537f8,teacher,shatibiyyah,ok,0,1,6.39033e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,fffe3a85,teacher,shatibiyyah,ok,0,1,4.17437e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,531fb970,teacher,shatibiyyah,ok,0,1,3.99264e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,9b472473,teacher,shatibiyyah,ok,0,1,5.26189e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,498d301e,teacher,shatibiyyah,ok,0,1,5.14626e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2847721f,teacher,shatibiyyah,ok,0,1,4.33844e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,e64c9672,teacher,shatibiyyah,ok,0,1,6.06378e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,fe6d62ec,teacher,shatibiyyah,ok,0,1,9.96592e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,01d5112b,teacher,shatibiyyah,ok,0,1,2.45674e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,e7a60f7c,teacher,shatibiyyah,ok,0,1,1.01853e-05,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,805473e1,teacher,shatibiyyah,ok,0,1,4.10124e-06,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,8bcac2a2,teacher,shatibiyyah,ok,0,1,0.00014401,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,a817e772,teacher,shatibiyyah,ok,0,1,1.29048e-05,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,fc351ee4,teacher,shatibiyyah,ok,0,1,0.00223048,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,eda1e2b8,teacher,shatibiyyah,ok,0,1,1.76289e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,7facef74,teacher,shatibiyyah,ok,0,1,2.96682e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,8edb457e,teacher,shatibiyyah,ok,0,1,3.55303e-05,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,d43c2742,teacher,shatibiyyah,ok,0,1,2.1183e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,0f9266dd,teacher,shatibiyyah,ok,0,1,1.92205e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,64b6c48c,teacher,shatibiyyah,ok,0,1,8.78377e-07,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,1da12f80,teacher,shatibiyyah,ok,0,1,2.72599e-06,0.0296,ok,ok,0,0,1,1,,ok,1
+qdat,7bff94fc,teacher,shatibiyyah,ok,0,1,2.30011e-06,0.0296,ok,ok,1,1,3,3,w8 madd_tabii too_short both seconds,ok,1
+qdat,b2c1c10b,teacher,shatibiyyah,ok,0,1,2.30634e-05,0.0296,ok,ok,1,1,0,0,w8 madd_tabii too_short both seconds,ok,1
+qdat,3e7ddd63,teacher,shatibiyyah,ok,0,1,0.000190625,0.0296,ok,ok,0,0,2,2,,ok,1
+qdat,248b901e,teacher,shatibiyyah,ok,0,1,0.69959,0.0296,unsure,flag,0,1,3,2,w13 noon_ikhfa too_short both seconds,flag,1
+qdat,7ac4b5f3,teacher,shatibiyyah,ok,0,1,0.961177,0.0296,flag,flag,2,2,5,5,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,8af50b94,teacher,shatibiyyah,ok,0,1,0.991864,0.0296,unsure,flag,1,2,3,2,w11 madd_munfasil too_short_severe both seconds; w13 noon_ikhfa too_short both seconds,flag,1
+qdat,bdffdf79,teacher,shatibiyyah,ok,0,1,1.58702e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,2a3ea494,teacher,shatibiyyah,ok,0,1,1.47651e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,71bef8e1,teacher,shatibiyyah,ok,0,1,1.17563e-06,0.0296,ok,ok,0,0,0,0,,ok,1
+qdat,96c51fec,teacher,shatibiyyah,ok,0,1,2.32339e-06,0.0296,ok,ok,0,0,0,0,,ok,1

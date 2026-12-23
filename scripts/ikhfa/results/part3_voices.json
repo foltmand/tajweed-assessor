@@ -1,0 +1,470 @@
+{
+ "what": "voice groups of part 3 against readers whose id is known; percentiles are 5, 25, 50, 75, 95",
+ "recordings": 985,
+ "at_frozen": {
+  "threshold": 0.32,
+  "groups": 285,
+  "largest": [
+   236,
+   76,
+   38,
+   26,
+   19,
+   18,
+   16,
+   15,
+   14,
+   13
+  ],
+  "recordings_alone": 173,
+  "recordings_in_groups_of_10_or_more": 515,
+  "half_of_the_recordings_come_from": 12
+ },
+ "at_the_check_thresholds": [
+  {
+   "threshold": 0.32,
+   "groups": 285,
+   "largest": [
+    236,
+    76,
+    38,
+    26,
+    19,
+    18,
+    16,
+    15,
+    14,
+    13
+   ],
+   "recordings_alone": 173,
+   "recordings_in_groups_of_10_or_more": 515,
+   "half_of_the_recordings_come_from": 12
+  },
+  {
+   "threshold": 0.34,
+   "groups": 256,
+   "largest": [
+    258,
+    79,
+    38,
+    36,
+    23,
+    20,
+    18,
+    18,
+    15,
+    14
+   ],
+   "recordings_alone": 150,
+   "recordings_in_groups_of_10_or_more": 541,
+   "half_of_the_recordings_come_from": 9
+  }
+ ],
+ "groups_by_size": {
+  "1": 173,
+  "2": 53,
+  "3": 19,
+  "4": 12,
+  "5": 4,
+  "6": 4,
+  "7": 6,
+  "10": 2,
+  "12": 2,
+  "13": 1,
+  "14": 1,
+  "15": 1,
+  "16": 1,
+  "18": 1,
+  "19": 1,
+  "26": 1,
+  "38": 1,
+  "76": 1,
+  "236": 1
+ },
+ "places": 1132,
+ "all_recordings": {
+  "distance_between_any_two": [
+   0.28,
+   0.72,
+   0.83,
+   0.91,
+   1.01
+  ],
+  "pitch_spread_semitones": {
+   "middle_half": 5.85,
+   "middle_nine_tenths": 15.07
+  }
+ },
+ "largest_groups": [
+  {
+   "group": "v001",
+   "recordings": 236,
+   "distance_between_its_recordings": [
+    0.17,
+    0.22,
+    0.26,
+    0.31,
+    0.38
+   ],
+   "distance_to_other_recordings": [
+    0.31,
+    0.72,
+    0.85,
+    0.93,
+    1.02
+   ],
+   "pitch_spread_semitones": {
+    "middle_half": 2.49,
+    "middle_nine_tenths": 5.59
+   },
+   "pitch_spread_of_random_draws_of_its_size_middle_half": [
+    5.08,
+    6.75
+   ],
+   "places": 284,
+   "stored_formats": {
+    "44100 Hz, 2 ch": 236
+   }
+  },
+  {
+   "group": "v002",
+   "recordings": 76,
+   "distance_between_its_recordings": [
+    0.16,
+    0.21,
+    0.25,
+    0.3,
+    0.36
+   ],
+   "distance_to_other_recordings": [
+    0.29,
+    0.43,
+    0.81,
+    0.91,
+    1.01
+   ],
+   "pitch_spread_semitones": {
+    "middle_half": 3.06,
+    "middle_nine_tenths": 5.27
+   },
+   "pitch_spread_of_random_draws_of_its_size_middle_half": [
+    4.22,
+    7.51
+   ],
+   "places": 94,
+   "stored_formats": {
+    "48000 Hz, 2 ch": 76
+   }
+  },
+  {
+   "group": "v003",
+   "recordings": 38,
+   "distance_between_its_recordings": [
+    0.16,
+    0.23,
+    0.27,
+    0.32,
+    0.38
+   ],
+   "distance_to_other_recordings": [
+    0.49,
+    0.75,
+    0.82,
+    0.89,
+    0.98
+   ],
+   "pitch_spread_semitones": {
+    "middle_half": 2.58,
+    "middle_nine_tenths": 7.02
+   },
+   "pitch_spread_of_random_draws_of_its_size_middle_half": [
+    3.48,
+    8.39
+   ],
+   "places": 43,
+   "stored_formats": {
+    "16000 Hz, 1 ch": 38
+   }
+  },
+  {
+   "group": "v004",
+   "recordings": 26,
+   "distance_between_its_recordings": [
+    0.19,
+    0.25,
+    0.29,
+    0.33,
+    0.38
+   ],
+   "distance_to_other_recordings": [
+    0.39,
+    0.71,
+    0.79,
+    0.86,
+    0.96
+   ],
+   "pitch_spread_semitones": {
+    "middle_half": 1.83,
+    "middle_nine_tenths": 5.3
+   },
+   "pitch_spread_of_random_draws_of_its_size_middle_half": [
+    3.2,
+    8.86
+   ],
+   "places": 27,
+   "stored_formats": {
+    "16000 Hz, 1 ch": 26
+   }
+  },
+  {
+   "group": "v005",
+   "recordings": 19,
+   "distance_between_its_recordings": [
+    0.17,
+    0.21,
+    0.26,
+    0.3,
+    0.35
+   ],
+   "distance_to_other_recordings": [
+    0.61,
+    0.7,
+    0.77,
+    0.85,
+    0.97
+   ],
+   "pitch_spread_semitones": {
+    "middle_half": 1.89,
+    "middle_nine_tenths": 2.6
+   },
+   "pitch_spread_of_random_draws_of_its_size_middle_half": [
+    2.77,
+    9.13
+   ],
+   "places": 21,
+   "stored_formats": {
+    "16000 Hz, 1 ch": 19
+   }
+  },
+  {
+   "group": "v006",
+   "recordings": 18,
+   "distance_between_its_recordings": [
+    0.21,
+    0.26,
+    0.29,
+    0.31,
+    0.35
+   ],
+   "distance_to_other_recordings": [
+    0.28,
+    0.4,
+    0.77,
+    0.9,
+    1.0
+   ],
+   "pitch_spread_semitones": {
+    "middle_half": 1.49,
+    "middle_nine_tenths": 2.68
+   },
+   "pitch_spread_of_random_draws_of_its_size_middle_half": [
+    2.64,
+    9.38
+   ],
+   "places": 19,
+   "stored_formats": {
+    "44100 Hz, 2 ch": 18
+   }
+  },
+  {
+   "group": "v007",
+   "recordings": 16,
+   "distance_between_its_recordings": [
+    0.16,
+    0.24,
+    0.28,
+    0.32,
+    0.38
+   ],
+   "distance_to_other_recordings": [
+    0.7,
+    0.88,
+    0.93,
+    0.98,
+    1.03
+   ],
+   "pitch_spread_semitones": {
+    "middle_half": 1.61,
+    "middle_nine_tenths": 3.66
+   },
+   "pitch_spread_of_random_draws_of_its_size_middle_half": [
+    2.49,
+    9.76
+   ],
+   "places": 20,
+   "stored_formats": {
+    "44100 Hz, 2 ch": 16
+   }
+  },
+  {
+   "group": "v008",
+   "recordings": 15,
+   "distance_between_its_recordings": [
+    0.15,
+    0.21,
+    0.25,
+    0.29,
+    0.35
+   ],
+   "distance_to_other_recordings": [
+    0.27,
+    0.4,
+    0.82,
+    0.93,
+    1.03
+   ],
+   "pitch_spread_semitones": {
+    "middle_half": 0.57,
+    "middle_nine_tenths": 3.44
+   },
+   "pitch_spread_of_random_draws_of_its_size_middle_half": [
+    2.49,
+    9.65
+   ],
+   "places": 19,
+   "stored_formats": {
+    "44100 Hz, 2 ch": 15
+   }
+  },
+  {
+   "group": "v009",
+   "recordings": 14,
+   "distance_between_its_recordings": [
+    0.2,
+    0.23,
+    0.27,
+    0.31,
+    0.36
+   ],
+   "distance_to_other_recordings": [
+    0.59,
+    0.79,
+    0.88,
+    0.94,
+    1.0
+   ],
+   "pitch_spread_semitones": {
+    "middle_half": 2.64,
+    "middle_nine_tenths": 5.42
+   },
+   "pitch_spread_of_random_draws_of_its_size_middle_half": [
+    2.42,
+    9.94
+   ],
+   "places": 15,
+   "stored_formats": {
+    "48000 Hz, 2 ch": 14
+   }
+  },
+  {
+   "group": "v010",
+   "recordings": 13,
+   "distance_between_its_recordings": [
+    0.19,
+    0.24,
+    0.27,
+    0.3,
+    0.35
+   ],
+   "distance_to_other_recordings": [
+    0.61,
+    0.79,
+    0.86,
+    0.92,
+    0.99
+   ],
+   "pitch_spread_semitones": {
+    "middle_half": 1.25,
+    "middle_nine_tenths": 2.29
+   },
+   "pitch_spread_of_random_draws_of_its_size_middle_half": [
+    2.05,
+    10.74
+   ],
+   "places": 18,
+   "stored_formats": {
+    "16000 Hz, 1 ch": 13
+   }
+  }
+ ],
+ "recordings_alone": {
+  "n": 173,
+  "distance_to_the_nearest_other_recording": [
+   0.24,
+   0.31,
+   0.41,
+   0.52,
+   0.58
+  ]
+ },
+ "known_readers": {
+  "recordings": 169,
+  "readers": 36,
+  "distance_between_recordings_of_one_reader": [
+   0.12,
+   0.19,
+   0.25,
+   0.31,
+   0.49
+  ],
+  "distance_between_recordings_of_two_readers": [
+   0.27,
+   0.74,
+   0.84,
+   0.92,
+   1.02
+  ],
+  "pitch_spread_semitones_by_reader": [
+   {
+    "recordings": 60,
+    "middle_half": 1.7,
+    "middle_nine_tenths": 5.4
+   },
+   {
+    "recordings": 60,
+    "middle_half": 1.6,
+    "middle_nine_tenths": 3.86
+   },
+   {
+    "recordings": 60,
+    "middle_half": 1.05,
+    "middle_nine_tenths": 4.25
+   },
+   {
+    "recordings": 56,
+    "middle_half": 2.36,
+    "middle_nine_tenths": 4.71
+   },
+   {
+    "recordings": 49,
+    "middle_half": 3.04,
+    "middle_nine_tenths": 8.05
+   },
+   {
+    "recordings": 39,
+    "middle_half": 4.26,
+    "middle_nine_tenths": 6.38
+   },
+   {
+    "recordings": 29,
+    "middle_half": 0.37,
+    "middle_nine_tenths": 1.18
+   },
+   {
+    "recordings": 26,
+    "middle_half": 1.17,
+    "middle_nine_tenths": 3.02
+   }
+  ]
+ }
+}

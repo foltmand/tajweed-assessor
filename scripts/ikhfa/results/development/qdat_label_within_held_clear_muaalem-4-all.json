@@ -1,0 +1,34 @@
+{
+ "spec": "muaalem:4:all",
+ "kind": "held_clear",
+ "clips": 253,
+ "people": {
+  "all_wrong": 14,
+  "all_correct": 13,
+  "mixed": 2
+ },
+ "every_clip": {
+  "auc": 0.5628446115288221,
+  "lo": 0.3752765080742026,
+  "hi": 0.733583678057554,
+  "wrong": 133,
+  "correct": 120,
+  "people": 29
+ },
+ "annotated_clips": {
+  "auc": 0.4866071428571429,
+  "lo": 0.25229314802844216,
+  "hi": 0.7083600427350425,
+  "wrong": 16,
+  "correct": 14,
+  "people": 29
+ },
+ "per_person_mean": {
+  "auc": 0.6098901098901099,
+  "lo": 0.38887254901960777,
+  "hi": 0.8131868131868132,
+  "wrong": 14,
+  "correct": 13,
+  "people": 27
+ }
+}

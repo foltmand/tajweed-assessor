@@ -1,0 +1,74 @@
+{
+ "note": "N scored once on the sealed speakers of the held-noon study, after prelabel_frozen.json was pushed.  These speakers had been scored before with the systems A, B and M of that study.",
+ "auc_held_against_hidden": 0.9363636363636364,
+ "lo": 0.8416653726708074,
+ "hi": 0.99375,
+ "annotated_learner_clips": 53,
+ "kappa_kind_against_qdat_bench": {
+  "kappa": 0.8301282051282051,
+  "lo": 0.6724054285438217,
+  "hi": 0.969159594853545,
+  "agree": 47
+ },
+ "kappa_clear_or_hidden_against_qdat_bench": {
+  "kappa": 0.7605421686746988,
+  "lo": 0.543778801843318,
+  "hi": 0.9406629452239595,
+  "agree": 47
+ },
+ "calls": {
+  "certified: called hidden": 22,
+  "held_clear: called held_clear": 14,
+  "held_clear: called hidden": 1,
+  "hidden: called held_clear": 5,
+  "hidden: called hidden": 17,
+  "short_clear: called short_clear": 16
+ },
+ "pre_labels": {
+  "certified: hidden": 22,
+  "held_clear: uncertain": 15,
+  "hidden: hidden": 12,
+  "hidden: uncertain": 10,
+  "short_clear: clear": 15,
+  "short_clear: uncertain": 1
+ },
+ "confident": {
+  "clips": 27,
+  "of": 53,
+  "agree_with_qdat_bench": 27
+ },
+ "scores": {
+  "held_clear": {
+   "n": 15,
+   "min": 0.2770468342403253,
+   "q25": 1.1226891720351473,
+   "median": 1.4494162181988008,
+   "q75": 1.6824841536453148,
+   "max": 2.1875118810942373
+  },
+  "hidden": {
+   "n": 22,
+   "min": -1.0616080117468212,
+   "q25": -0.7651523731083643,
+   "median": -0.028867669546745498,
+   "q75": 0.6733326857472086,
+   "max": 1.380722062652278
+  },
+  "short_clear": {
+   "n": 16,
+   "min": 0.3908483252609057,
+   "q25": 0.5988514858572456,
+   "median": 0.7758993265076612,
+   "q75": 1.2715006435593266,
+   "max": 1.7105378542873446
+  },
+  "certified": {
+   "n": 22,
+   "min": -1.757508508766364,
+   "q25": -1.5194411776517185,
+   "median": -1.2852964974332937,
+   "q75": -0.8637324945505238,
+   "max": -0.19154944403301966
+  }
+ }
+}
