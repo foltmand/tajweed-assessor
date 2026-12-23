@@ -137,6 +137,17 @@ So the group behaves as one known reader does. That is not proof. The speaker mo
 
 Nothing of section 5 was read for this. Pitch is taken from the start of a recording, not at any place, and the result file holds no recording and no reader id.
 
+**A3, 23 Dec. The pages record how each clip is played, and say so. Made after the set was built and before any zip of it went to anyone. It changes no task, clip, name, order, repeat, key or rule, and nothing of section 5 was read for it.**
+
+The owner of the project chose, for the second teacher's copy of the earlier sets, that the pages record how each clip is played and that the teacher is told. On the request of the project's coordinator the same is applied to this set before its first teacher gets it. The owner was told, so that he can have it taken out again before the set is sent.
+
+- **What changes.** `scripts/ikhfa/reissue.py add-listening` writes each of the four zips again. The page counts, for every clip, how often it was started and how many seconds of it were played, and saves the two numbers as two more columns of the label file (`plays`, `seconds_played`). The page says so in English and in Arabic, and so does a line added at the end of both instruction files. The page sends nothing anywhere: the record travels only in the file the teacher returns.
+- **What does not change.** Every other file of each zip is copied byte for byte: the clips, `tasks.csv`, `labels_TEMPLATE.csv`, the credits and the font licence. In the page, the list of clips and their order, the words shown, the answers offered, the storage key and the name of the label file are the same. A comparison by separate code finds eight insertions in each page and nothing removed. The private key, the voice groups, the counts and the copy of the recordings are untouched.
+- **What the record is.** A description of how the page was used. It is no label and no part of any score: `kit3_score.py` prints the same with and without the two columns. `reissue.py listening` reads it when a file returns: the clips never started, those played for less than half or less than the whole of their length, and the same by quarter of the page. A clip played in another player leaves no record, and the record does not say how well anyone listened.
+- **No label is left out because of it under these rules.** If labels are ever to be left out or weighted by the record, the rule for that is written here as an amendment before any system is scored on this set, so that it cannot be chosen with a result in view.
+- **Every teacher of this set gets these pages**, so that they work under the same condition.
+- **Checked.** On each of the four pages in a browser: a clip played once to its end is recorded with one start and its length to within 0.01 s (5.66, 5.20, 3.39 and 5.25 s), played twice with twice its length, and about one second of playing as 0.9 s. A clip answered without being played has no record. The record is kept over a reload and comes back from a saved file. A note with a line break leaves every row of the file with its seven columns. There was no page error, and a second run of the tool gives the same zips.
+
 ## 13. Commands
 
 ```sh
@@ -151,4 +162,6 @@ python scripts/ikhfa/voices_look.py pitch AUDIO LIST.json PITCH.json [TOP CAP]  
 python scripts/ikhfa/voices_look.py report VOICES.json EMB.npz PITCH.json KNOWN_EMB.npz KNOWN_PITCH.json OUT.json LIST.json FETCHED.json
 python scripts/ikhfa/kit3.py OUT SITES AUDIO scripts/ikhfa/part3_list.json --voices VOICES.json --zips
 python scripts/ikhfa/kit3_score.py OUT/_analyst/PRIVATE_key.csv A.csv [B.csv]    # teachers against themselves and each other only
+python scripts/ikhfa/reissue.py add-listening OUT-set1_HOLD_until-approved.zip NEW.zip             # amendment A3: the same zip with a record of listening
+python scripts/ikhfa/reissue.py listening labels3_appusers-1_A.csv NEW.zip                          # amendment A3: what was played, by quarter of the page
 ```

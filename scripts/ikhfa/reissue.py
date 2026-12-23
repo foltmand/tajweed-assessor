@@ -18,7 +18,8 @@ exist (kit_kappa.py, kit2_score.py, `tajweed kappa`).
     python scripts/ikhfa/reissue.py build OUT --copy 2 --seed 20261224 --order anta,first,more,r5 \
         --anta ZIP KEY --first ZIP KEY --more ZIP KEY --r5 ZIP KEY [--avoid EARLIER_MAP.csv ...] [--listen]
     python scripts/ikhfa/reissue.py translate OUT/_analyst/MAP_PRIVATE.csv RETURNED.csv TRANSLATED.csv
-    python scripts/ikhfa/reissue.py listening OUT/_analyst/MAP_PRIVATE.csv RETURNED.csv OUT/teacher<copy>-set<n>.zip
+    python scripts/ikhfa/reissue.py listening [OUT/_analyst/MAP_PRIVATE.csv] RETURNED.csv SET.zip
+    python scripts/ikhfa/reissue.py add-listening SET.zip OUT.zip
 
 ZIP is a set's zip as the first teacher received it, KEY its private key.  `build` writes into OUT
 
@@ -35,6 +36,12 @@ the instructions.  Without it the pages are the first copy's pages.  `listening`
 a returned file beside the lengths of the set's clips: how many clips were never started, how many
 were played for less than half or less than the whole of their length, and the same by quarter of the
 page.  The record counts what was played in the page.  It does not say how well anyone listened.
+SET.zip is the set as the teacher received it; with the map of a copy made here, the clips are also
+checked against it.
+
+`add-listening` writes a set's zip again with that record added, for a set that was not made here (a
+set of kit.py, kit2.py, kit3.py or the all-rules kit): the page and the two instruction files change
+as under `--listen`, and every other file is copied byte for byte.
 
 A third copy passes the second copy's map with --avoid, so that its repeats are new again.
 """
@@ -230,6 +237,18 @@ def sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
+def page_listens(kit, page):
+    """The page with the record of listening."""
+    for old, new in LISTEN[kit]:
+        page = swap(page, old, new, kit + " page, record of listening")
+    return page
+
+
+def text_listens(name, text):
+    """The instructions with the line that says what the page records."""
+    return text.rstrip("\n") + "\n" + (LISTEN_AR if name.endswith("_ar.md") else LISTEN_EN)
+
+
 def swap(text, old, new, what):
     """Replace old by new; old must stand in the text exactly once."""
     if text.count(old) != 1:
@@ -372,8 +391,7 @@ def build_set(kit, zip_path, key_path, n, of, copy, prefix, seed, avoid, listen)
     page = swap(page, src["title"], "<title>" + f"Set {n} of {of}: " + ("Tajweed labelling" if kit == "r5" else "blind labelling") + "</title>", kit + " page")
     page = swap(page, src["head"][0], src["head"][1].format(**fmt), kit + " page")
     if listen:
-        for old, new in LISTEN[kit]:
-            page = swap(page, old, new, kit + " page, record of listening")
+        page = page_listens(kit, page)
     out["label.html"] = page.encode("utf-8")
     # the instructions
     for name, pairs_ in TEXTS[kit].items():
@@ -381,7 +399,7 @@ def build_set(kit, zip_path, key_path, n, of, copy, prefix, seed, avoid, listen)
         for old, new in pairs_:
             text = swap(text, old, new.format(**fmt), f"{kit} {name}")
         if listen:
-            text = text.rstrip("\n") + "\n" + (LISTEN_AR if name.endswith("_ar.md") else LISTEN_EN)
+            text = text_listens(name, text)
         out[name] = text.encode("utf-8")
     # the list of clips and the empty label file, as the source wrote them
     rows, nl = read_csv(files["tasks.csv"])
@@ -492,32 +510,67 @@ def translate(a):
         print(f"  missing from the file: {len(expected - set(seen))} clips")
 
 
+def add_listening(a):
+    """A set's zip again, with the record of listening in its page and its instructions and nothing else changed."""
+    with zipfile.ZipFile(a.zip) as z:
+        files = {i.filename: z.read(i) for i in z.infolist() if not i.is_dir()}
+    pages = [n for n in files if n.endswith(".html")]
+    if len(pages) != 1:
+        sys.exit("the zip must hold exactly one page")
+    page = files[pages[0]].decode("utf-8")
+    if "seconds_played" in page:
+        sys.exit("the page records listening already")
+    kits = [k for k in ("anta", "first", "r5") if LISTEN[k][0][0] in page]
+    if len(kits) != 1:
+        sys.exit("the page is none of the three kinds of page this tool knows")
+    folder = pages[0][:pages[0].rfind("/") + 1]
+    texts = sorted(n for n in files if n.startswith(folder + "PROTOCOL") and n.endswith(".md"))
+    if len(texts) != 2 or sum(n.endswith("_ar.md") for n in texts) != 1:
+        sys.exit("the zip must hold the instructions in English and in Arabic beside the page")
+    files[pages[0]] = page_listens(kits[0], page).encode("utf-8")
+    for n in texts:
+        files[n] = text_listens(n, files[n].decode("utf-8")).encode("utf-8")
+    blob = zip_bytes(files)
+    Path(a.out).write_bytes(blob)
+    print(f"{Path(a.zip).name}: a page of the kind '{kits[0]}', {sum('/clips/' in '/' + n for n in files)} clips; the page and {len(texts)} instruction "
+          f"files now carry the record of listening, {len(files) - 3} other files copied unchanged; {a.out}, sha256 {sha(blob)[:16]}")
+
+
 def listening(a):
     """What the record of listening in a returned file says, against the lengths of the set's clips."""
-    rows = list(csv.DictReader(open(a.map, encoding="utf-8", newline="")))
-    back = {r["task_id"]: r for r in rows}
-    src = list(csv.DictReader(open(a.returned, encoding="utf-8-sig", newline="")))
+    if len(a.files) not in (2, 3):
+        sys.exit("give [MAP_PRIVATE.csv] RETURNED.csv SET.zip")
+    map_path, returned, zip_path = a.files if len(a.files) == 3 else [None] + a.files
+    src = list(csv.DictReader(open(returned, encoding="utf-8-sig", newline="")))
     if not src or "plays" not in src[0] or "seconds_played" not in src[0]:
-        sys.exit("the file holds no record of listening: its page was built without --listen, or the file was filled in by hand")
-    unknown = [r["task_id"] for r in src if r["task_id"] not in back and not r["task_id"].startswith("g_")]
-    if unknown:
-        sys.exit(f"{len(unknown)} names are not of this copy (give the file as it was returned, before translate), the first: {unknown[:5]}")
-    body = [r for r in src if r["task_id"] in back]
-    sets = {back[r["task_id"]]["set"] for r in body}
-    if len(sets) != 1:
-        sys.exit(f"the file must hold clips of exactly one set, found sets {sorted(sets)}")
-    (n,) = sets
-    of_set = [r for r in rows if r["set"] == n]
-    length = {}
-    with zipfile.ZipFile(a.zip) as z:
-        inside = set(z.namelist())
-        for r in of_set:
-            name = f"set{n}/clips/{r['task_id']}.wav"
-            clip = z.read(name) if name in inside else b""
-            if sha(clip) != r["sha256"]:
-                sys.exit(f"the zip is not this copy's zip of set {n}")
+        sys.exit("the file holds no record of listening: its page did not keep one, or the file was filled in by hand")
+    length, shas = {}, {}
+    with zipfile.ZipFile(zip_path) as z:
+        pages = [n for n in z.namelist() if n.endswith(".html")]
+        if len(pages) != 1:
+            sys.exit("the zip must hold exactly one page")
+        html = z.read(pages[0]).decode("utf-8")
+        m = re.search(r"^const TASKS = (\[.*\]);$", html, re.M)        # the all-rules page; else a page of the noon
+        autoplay = m is not None
+        order = [t["task_id"] for t in json.loads(m.group(1))] if m else json.loads(re.search(r"const TASKS=(\[[^\]]*\]), KINDS=", html).group(1))
+        unknown = [r["task_id"] for r in src if r["task_id"] not in order and not r["task_id"].startswith("g_")]
+        if unknown:
+            sys.exit(f"{len(unknown)} names are not on this zip's page (give the file as it was returned, before translate, "
+                     f"and the zip of its set), the first: {unknown[:5]}")
+        folder = pages[0][:pages[0].rfind("/") + 1]
+        for t in order:
+            clip = z.read(f"{folder}clips/{t}.wav")
+            shas[t] = sha(clip)
             with wave.open(io.BytesIO(clip)) as w:
-                length[r["task_id"]] = w.getnframes() / w.getframerate()
+                length[t] = w.getnframes() / w.getframerate()
+    what = Path(zip_path).name
+    if map_path:
+        back = {r["task_id"]: r for r in csv.DictReader(open(map_path, encoding="utf-8", newline=""))}
+        if any(t not in back or back[t]["sha256"] != shas[t] for t in order):
+            sys.exit("the zip is not a set of the copy this map belongs to")
+        what = f"set {back[order[0]]['set']} ({back[order[0]]['kit']})"
+    pos = {t: i + 1 for i, t in enumerate(order)}
+    body = [r for r in src if r["task_id"] in pos]
 
     def num(x):
         try:
@@ -532,13 +585,14 @@ def listening(a):
             return "half"
         return "whole" if c["secs"] >= c["length"] - SHORT else "part"
 
-    clips = [dict(t=r["task_id"], pos=int(back[r["task_id"]]["position"]), plays=num(r["plays"]), secs=num(r["seconds_played"]),
+    clips = [dict(t=r["task_id"], pos=pos[r["task_id"]], plays=num(r["plays"]), secs=num(r["seconds_played"]),
                   length=length[r["task_id"]], answered=any((r.get(c) or "").strip() for c in ("kind", "verdict", "label")))
              for r in body]
+    if len({c["t"] for c in clips}) != len(clips):
+        sys.exit("a clip stands in the file twice")
     for c in clips:
         c["kind"] = kind(c)
-    kit = of_set[0]["kit"]
-    print(f"set {n} ({kit}): {len(clips)} of {len(of_set)} clips in the file, {sum(c['answered'] for c in clips)} answered")
+    print(f"{what}: {len(clips)} of {len(order)} clips in the file, {sum(c['answered'] for c in clips)} answered")
     for k, text in (("never", "never started in the page"), ("half", "played for less than half of the clip"),
                     ("part", "played for half or more, but less than the whole clip"), ("whole", "played for the whole clip or longer")):
         some = [c for c in clips if c["kind"] == k]
@@ -554,7 +608,7 @@ def listening(a):
           f"starts per clip: median {statistics.median(c['plays'] for c in clips):g}, most {max(c['plays'] for c in clips):g}")
     print("  by quarter of the page, in the order of the page:")
     for q in range(4):
-        lo, hi = q * len(of_set) // 4 + 1, (q + 1) * len(of_set) // 4
+        lo, hi = q * len(order) // 4 + 1, (q + 1) * len(order) // 4
         part = [c for c in clips if lo <= c["pos"] <= hi]
         if part:
             print(f"    clips {lo:>3} to {hi:>3}: never started {sum(c['kind'] == 'never' for c in part):>3}, under half "
@@ -562,7 +616,7 @@ def listening(a):
                   f"median starts {statistics.median(c['plays'] for c in part):g}")
     print(f"  Seconds are what the page counted while a clip played in it; up to about {SHORT} s can be missing when a clip is left while it plays.")
     print("  A clip played in another player leaves no record, so an empty record does not show that a clip was not heard.")
-    if kit == "r5":
+    if autoplay:
         print("  On this page \"Next\" starts the clip by itself, so every clip that was opened has at least one start.")
 
 
@@ -580,9 +634,11 @@ def main():
     t = sub.add_parser("translate")
     t.add_argument("map"); t.add_argument("returned"); t.add_argument("out")
     h = sub.add_parser("listening")
-    h.add_argument("map"); h.add_argument("returned"); h.add_argument("zip")
+    h.add_argument("files", nargs="+", metavar="FILE", help="[MAP_PRIVATE.csv] RETURNED.csv SET.zip")
+    g = sub.add_parser("add-listening")
+    g.add_argument("zip"); g.add_argument("out")
     a = ap.parse_args()
-    {"build": build, "translate": translate, "listening": listening}[a.cmd](a)
+    {"build": build, "translate": translate, "listening": listening, "add-listening": add_listening}[a.cmd](a)
 
 
 if __name__ == "__main__":
