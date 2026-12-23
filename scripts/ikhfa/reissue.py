@@ -18,6 +18,7 @@ exist (kit_kappa.py, kit2_score.py, `tajweed kappa`).
     python scripts/ikhfa/reissue.py build OUT --copy 2 --seed 20261224 --order anta,first,more,r5 \
         --anta ZIP KEY --first ZIP KEY --more ZIP KEY --r5 ZIP KEY [--avoid EARLIER_MAP.csv ...] [--listen]
     python scripts/ikhfa/reissue.py translate OUT/_analyst/MAP_PRIVATE.csv RETURNED.csv TRANSLATED.csv
+    python scripts/ikhfa/reissue.py listening OUT/_analyst/MAP_PRIVATE.csv RETURNED.csv OUT/teacher<copy>-set<n>.zip
 
 ZIP is a set's zip as the first teacher received it, KEY its private key.  `build` writes into OUT
 
@@ -30,11 +31,14 @@ ZIP is a set's zip as the first teacher received it, KEY its private key.  `buil
 
 `--listen` adds a record of listening to the pages (how often each clip was started and how many
 seconds of it were played), saved as two more columns of the label file and stated on the page and in
-the instructions.  Without it the pages are the first copy's pages.
+the instructions.  Without it the pages are the first copy's pages.  `listening` reads that record in
+a returned file beside the lengths of the set's clips: how many clips were never started, how many
+were played for less than half or less than the whole of their length, and the same by quarter of the
+page.  The record counts what was played in the page.  It does not say how well anyone listened.
 
 A third copy passes the second copy's map with --avoid, so that its repeats are new again.
 """
-import argparse, collections, csv, hashlib, io, json, re, sys, zipfile
+import argparse, collections, csv, hashlib, io, json, re, statistics, sys, wave, zipfile
 from pathlib import Path
 
 import numpy as np
@@ -42,6 +46,7 @@ import numpy as np
 GAP = 10                                 # the two hearings of a repeated clip are at least this many clips apart
 KITS = ("anta", "first", "more", "r5")   # fixed order: a set's draw does not depend on where the set comes
 STAMP = (2026, 12, 24, 0, 0, 0)          # one time for every zip entry, so a second build gives the same zips
+SHORT = 0.3                              # seconds a record may fall short of a clip's length and still count as the whole clip
 AR = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 # What a set's zip looks like: its folder inside the zip, its page, and the column of the private key by
@@ -208,7 +213,8 @@ LISTEN = {
          '      }\n    });\n    keepListen();\n'),
         ("if (TASKS.length) show(state.at || 0, false);\n</script>", LISTEN_R5 + "if (TASKS.length) show(state.at || 0, false);\n</script>"),
         ("download the file when you finish (or at any time, as a backup).</p>",
-         "download the file when you finish (or at any time, as a backup)." + NOTE_EN + ' <span class="ar">' + NOTE_AR.strip() + "</span></p>"),
+         "download the file when you finish (or at any time, as a backup)." + NOTE_EN
+         + '<span class="ar" dir="rtl" style="display:block">' + NOTE_AR.strip() + "</span></p>"),
     ],
 }
 for _k in ("anta", "first"):
@@ -486,6 +492,80 @@ def translate(a):
         print(f"  missing from the file: {len(expected - set(seen))} clips")
 
 
+def listening(a):
+    """What the record of listening in a returned file says, against the lengths of the set's clips."""
+    rows = list(csv.DictReader(open(a.map, encoding="utf-8", newline="")))
+    back = {r["task_id"]: r for r in rows}
+    src = list(csv.DictReader(open(a.returned, encoding="utf-8-sig", newline="")))
+    if not src or "plays" not in src[0] or "seconds_played" not in src[0]:
+        sys.exit("the file holds no record of listening: its page was built without --listen, or the file was filled in by hand")
+    unknown = [r["task_id"] for r in src if r["task_id"] not in back and not r["task_id"].startswith("g_")]
+    if unknown:
+        sys.exit(f"{len(unknown)} names are not of this copy (give the file as it was returned, before translate), the first: {unknown[:5]}")
+    body = [r for r in src if r["task_id"] in back]
+    sets = {back[r["task_id"]]["set"] for r in body}
+    if len(sets) != 1:
+        sys.exit(f"the file must hold clips of exactly one set, found sets {sorted(sets)}")
+    (n,) = sets
+    of_set = [r for r in rows if r["set"] == n]
+    length = {}
+    with zipfile.ZipFile(a.zip) as z:
+        inside = set(z.namelist())
+        for r in of_set:
+            name = f"set{n}/clips/{r['task_id']}.wav"
+            clip = z.read(name) if name in inside else b""
+            if sha(clip) != r["sha256"]:
+                sys.exit(f"the zip is not this copy's zip of set {n}")
+            with wave.open(io.BytesIO(clip)) as w:
+                length[r["task_id"]] = w.getnframes() / w.getframerate()
+
+    def num(x):
+        try:
+            return float(x or 0)
+        except ValueError:
+            return 0.0
+
+    def kind(c):
+        if not c["plays"] and not c["secs"]:
+            return "never"
+        if c["secs"] < 0.5 * c["length"]:
+            return "half"
+        return "whole" if c["secs"] >= c["length"] - SHORT else "part"
+
+    clips = [dict(t=r["task_id"], pos=int(back[r["task_id"]]["position"]), plays=num(r["plays"]), secs=num(r["seconds_played"]),
+                  length=length[r["task_id"]], answered=any((r.get(c) or "").strip() for c in ("kind", "verdict", "label")))
+             for r in body]
+    for c in clips:
+        c["kind"] = kind(c)
+    kit = of_set[0]["kit"]
+    print(f"set {n} ({kit}): {len(clips)} of {len(of_set)} clips in the file, {sum(c['answered'] for c in clips)} answered")
+    for k, text in (("never", "never started in the page"), ("half", "played for less than half of the clip"),
+                    ("part", "played for half or more, but less than the whole clip"), ("whole", "played for the whole clip or longer")):
+        some = [c for c in clips if c["kind"] == k]
+        line = f"  {text + ':':<56}{len(some):>5}"
+        if k != "whole" and some:
+            ans = sorted((c for c in some if c["answered"]), key=lambda c: c["pos"])
+            line += f"   of them answered: {len(ans)}"
+            if ans and k == "never":
+                line += "  (" + " ".join(c["t"] for c in ans[:12]) + (" ..." if len(ans) > 12 else "") + ")"
+        print(line)
+    total, played = sum(c["length"] for c in clips), sum(c["secs"] for c in clips)
+    print(f"  the clips last {total:.0f} s together; {played:.0f} s were played in the page ({played / total:.2f} times the audio); "
+          f"starts per clip: median {statistics.median(c['plays'] for c in clips):g}, most {max(c['plays'] for c in clips):g}")
+    print("  by quarter of the page, in the order of the page:")
+    for q in range(4):
+        lo, hi = q * len(of_set) // 4 + 1, (q + 1) * len(of_set) // 4
+        part = [c for c in clips if lo <= c["pos"] <= hi]
+        if part:
+            print(f"    clips {lo:>3} to {hi:>3}: never started {sum(c['kind'] == 'never' for c in part):>3}, under half "
+                  f"{sum(c['kind'] == 'half' for c in part):>3}, {sum(c['secs'] for c in part) / sum(c['length'] for c in part):.2f} times the audio, "
+                  f"median starts {statistics.median(c['plays'] for c in part):g}")
+    print(f"  Seconds are what the page counted while a clip played in it; up to about {SHORT} s can be missing when a clip is left while it plays.")
+    print("  A clip played in another player leaves no record, so an empty record does not show that a clip was not heard.")
+    if kit == "r5":
+        print("  On this page \"Next\" starts the clip by itself, so every clip that was opened has at least one start.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -499,8 +579,10 @@ def main():
     b.add_argument("--listen", action="store_true", help="the pages record how often and how long each clip was played")
     t = sub.add_parser("translate")
     t.add_argument("map"); t.add_argument("returned"); t.add_argument("out")
+    h = sub.add_parser("listening")
+    h.add_argument("map"); h.add_argument("returned"); h.add_argument("zip")
     a = ap.parse_args()
-    build(a) if a.cmd == "build" else translate(a)
+    {"build": build, "translate": translate, "listening": listening}[a.cmd](a)
 
 
 if __name__ == "__main__":

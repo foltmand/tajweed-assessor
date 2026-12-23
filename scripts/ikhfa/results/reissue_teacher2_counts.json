@@ -8,7 +8,7 @@
   "more",
   "r5"
  ],
- "record_of_listening": false,
+ "record_of_listening": true,
  "sets": {
   "1": {
    "kit": "anta",
@@ -29,7 +29,7 @@
    "label_file": "set1_labels_<name>.csv",
    "storage_key": "tajweed-copy2-set1",
    "zip": "teacher2-set1.zip",
-   "zip_sha256": "0d9a7600383fd97e9807e53eafb1f9199d8e7a355a4c2622042fc63100d75fe7",
+   "zip_sha256": "209b9f37353fc1068ce5a57ebebba401a423fbc941806e65cbb2da23007b03d9",
    "zip_megabytes": 33.0
   },
   "2": {
@@ -47,7 +47,7 @@
    "label_file": "set2_labels_<name>.csv",
    "storage_key": "tajweed-copy2-set2",
    "zip": "teacher2-set2.zip",
-   "zip_sha256": "fad24a78048da08406e9598fff7b071968f30629bdb2acfded67cfbe5a2e04ef",
+   "zip_sha256": "14bd7f15a8505a630a839b9b72acf314795ede4a06808f6148453b16ee2d5ae0",
    "zip_megabytes": 46.0
   },
   "3": {
@@ -65,7 +65,7 @@
    "label_file": "set3_labels_<name>.csv",
    "storage_key": "tajweed-copy2-set3",
    "zip": "teacher2-set3.zip",
-   "zip_sha256": "f87ffdfb53fa30ed75884901911fdf505bee497ef084289f94f8a7f442310b70",
+   "zip_sha256": "341958c8ae10c117107e475035ebe8ea0231cd39ab7e55e6e87112c892f3d9eb",
    "zip_megabytes": 62.0
   },
   "4": {
@@ -83,7 +83,7 @@
    "label_file": "set4_labels_<name>.csv",
    "storage_key": "tajweed-labels-copy2-set4",
    "zip": "teacher2-set4.zip",
-   "zip_sha256": "b1bd061e840ee26523801ea85f60b02929a645ac0375349773e92ce6aee09f3c",
+   "zip_sha256": "ebba546afac09592f4047a55b594cfa5a5cb2d80d9d2e8181cdd211a709d780c",
    "zip_megabytes": 37.7
   }
  },
